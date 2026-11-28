@@ -18,7 +18,7 @@ const intentWords = {
     lastTen: "العشر الاواخر|اخر عشر ليالي|اواخر رمضان",
     wudu: "الوضوء|وضوء|الوضو|وضوي|وضوئي|اتوضا|اتوضا للصلاه",
     shoes: "الخف|خف|الخفين|خفين|خفه|عالخفين|عالخف|بالخفين|الشراب|شراب|عالشراب|بالشراب|شرابي|جورب|الجورب|الجوربين|جوربين|الجوارب|جوارب|عالجوارب|عالجورب|بالجوارب",
-    wipe: "المسح|مسح|امسح|يمسح|نمسح|تمسح|ماسح|امسحهم|المسحه|يمسحون",
+    wipe: "المسح|مسح|مسحت|امسح|يمسح|نمسح|تمسح|ماسح|امسحهم|المسحه|يمسحون",
     steps: "كيف|كيفيه|شلون|الطريقه|طريقه|الصفه|صفه|وش اسوي|عمل|خطوات|الخطوات|اسوي|ابدا|ابدأ|ابدي|الترتيب|ترتيب|وين ابدا",
     wipePlace: "ظاهر|الظاهر|باطن|الباطن|فوق|تحت|اعلى|اسفل|وجه|الوجه|الكف|يد|يدي|القدم|قدم|اليد|الكفين|اليمنى|اليسرى|الرجل|رجولي|اليمين|اليسار|ولا|او|ام",
     wipeTime: "مده|المده|ساعه|ساعات|كم يوم|ايام|متى|متي|وقت|الوقت|تبدا|يبدا|ابتداء|البدايه|بدء|يطول|يطوّل|صلاحية|التوقيت|استمر",
@@ -181,6 +181,8 @@ const intentTopics = [
     prompt: "هل تسأل عن عدد الأركان، أم عن معنى ركنٍ بعينه؟"}
 ];
 
+const broadTopicGroups = ["request", "address", "ramadan", ...new Set(intentTopics.flatMap(topic => topic.groups))];
+
 const guardedIntents = {
   vow: "نذر|نذرت|انذر|نذري|النذر|انذرت|كفاره نذر|vow|vowed|voeu|voto",
   money: "علي دين|عليّ دين|علي دَين|ديني|ديون|قرض|مديون|مديونية|دين قديم|دين واجب|عندي دين|عندي دَين|تقسيط|debt|loan|dette|deuda",
@@ -193,6 +195,14 @@ const caseReferral = {
   en: "A detail in your question may change the ruling. Share the circumstances with a qualified religious adviser.",
   fr: "Un détail de votre situation peut changer la réponse. Présentez votre cas à une autorité religieuse qualifiée.",
   es: "Un detalle de tu caso puede cambiar la respuesta. Describe la situación a una autoridad religiosa cualificada."
+};
+
+const caseQuestions = {
+  vow: "ما اللفظ الذي تلفّظت به، وهل علّقته على شرط؟ اذكر اللفظ كما قلته عند مراجعة جهة إفتاء موثوقة.",
+  zakat: "عن أي مال تسأل، وهل الدَّين عليك أم لك؟ اذكر هذه التفاصيل لجهة إفتاء موثوقة.",
+  khuff: "هل تسأل عن الجورب نفسه، أم عن حالة الطهارة عند لبسه؟ وضّح ما وقع لجهة إفتاء موثوقة.",
+  ablution: "هل يتعلق سؤالك بكيفية الوضوء في هذه الحالة أم بما حدث بعد الوضوء؟ صف ما حدث لجهة إفتاء موثوقة.",
+  fasting: "ما الذي حدث أثناء الصيام، وهل كان عمدًا أم نسيانًا؟ اعرض التفاصيل المؤثرة على جهة إفتاء موثوقة."
 };
 
 let compiledQuestionIntents;
@@ -210,7 +220,8 @@ function compileQuestionIntents() {
         vocabulary: new Set([...required, ...optional, "request", "address"]
           .flatMap(group => (terms[group] || []).flatMap(phrase => phrase.split(" "))))
       }));
-    return [language, {terms, rules}];
+    const broadVocabulary = new Set(broadTopicGroups.flatMap(group => (terms[group] || []).flatMap(term => term.split(" "))));
+    return [language, {terms, rules, broadVocabulary}];
   }));
 }
 
@@ -253,7 +264,7 @@ function resolveQuestionIntent(question, previousTopic) {
   const language = questionLanguage(normalized);
   const compiled = compiledQuestionIntents[language];
   if (!compiled) return null;
-  const {terms, rules} = compiled;
+  const {terms, rules, broadVocabulary} = compiled;
   const key = " " + normalized + " ";
   const topic = intentTopics.find(entry => entry.groups.every(group => isIntentPhrasePresent(key, terms[group])));
   const has = group => isIntentPhrasePresent(key, terms[group]);
@@ -268,8 +279,9 @@ function resolveQuestionIntent(question, previousTopic) {
   const religiousScope = topic || has("faith") || has("testimony")
     || (has("wipe") && isIntentPhrasePresent(key, ["الجبيره", "جبيره", "الجباير"]));
   if (religiousScope && (guarded("personal") || guarded("vow") || (has("zakat") && guarded("money")))) {
+    const caseType = guarded("vow") ? "vow" : topic?.topic;
     return {kind: "refer", topic: topic?.topic, ids: [], language,
-      prompt: caseReferral[language]};
+      prompt: (language === "ar" && caseQuestions[caseType]) || caseReferral[language]};
   }
 
   const words = normalized.split(" ");
@@ -288,7 +300,9 @@ function resolveQuestionIntent(question, previousTopic) {
   }
 
   if (topic && language === "ar") {
-    return {kind: "clarify", topic: topic.topic, ids: topic.ids, prompt: topic.prompt, language};
+    const broad = words.every(word => broadVocabulary.has(word) ||
+      (word.startsWith("و") && broadVocabulary.has(word.slice(1))));
+    return {kind: "clarify", topic: topic.topic, ids: topic.ids, prompt: topic.prompt, language, broad};
   }
   return null;
 }

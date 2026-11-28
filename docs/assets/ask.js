@@ -8,6 +8,7 @@ const askStatus = document.querySelector("#ask-status");
 const askResult = document.querySelector("#ask-result");
 const askQuestion = document.querySelector("#ask-question");
 const askTitle = document.querySelector("#ask-answer-heading");
+const askAttribution = document.querySelector("#ask-attribution");
 const askAnswer = document.querySelector("#ask-answer");
 const askSources = document.querySelector("#ask-sources");
 const askRelated = document.querySelector("#ask-related");
@@ -98,7 +99,7 @@ function reviewedAnswer(key) {
     return {
       status: askMessage("excerpt", "مقتطف من فتوى") + " " + scholarLabel(fatwa.scholar),
       title: fatwa.title,
-      sources: [[fatwa.title + " · " + askMessage("fullFatwa", "اقرأ الفتوى كاملة"), fatwa.url]],
+      sources: [[fatwa.title + " · " + askMessage("fullFatwa", "اقرأ الفتوى كاملة"), fatwa.url, fatwa.scholar]],
       answer: fatwa.excerpt.text,
       language: "ar"
     };
@@ -196,11 +197,34 @@ function relevantFatwas(key, authors) {
 let submittedQuestion = "";
 let previousTopic;
 
+function showFatwaAttribution(container, sources) {
+  const scholars = new Map();
+  for (const [, url, scholar] of sources) {
+    if (Object.hasOwn(fatwaScholars, scholar) && !scholars.has(scholar)) scholars.set(scholar, url);
+  }
+  container.replaceChildren();
+  container.hidden = !scholars.size;
+  if (container.hidden) return;
+
+  const label = document.createElement("span");
+  label.textContent = askMessage("fatwaSource", "مصدر الفتوى");
+  container.lang = askLocale;
+  container.dir = "auto";
+  container.append(label);
+  for (const [scholar, url] of scholars) {
+    const link = document.createElement("a");
+    link.textContent = scholarLabel(scholar);
+    link.href = url;
+    container.append(link);
+  }
+}
+
 function showResult(status, title, sources, answer = "", language = askLocale) {
   askStatus.textContent = status;
   askQuestion.textContent = submittedQuestion;
   askTitle.textContent = title;
   askTitle.dir = "auto";
+  showFatwaAttribution(askAttribution, []);
   askAnswer.textContent = answer;
   askAnswer.hidden = !answer;
   askAnswer.lang = language;
@@ -221,6 +245,7 @@ function showResult(status, title, sources, answer = "", language = askLocale) {
 
 function showReviewed(match) {
   showResult(match.status, match.title, match.sources, match.answer, match.language);
+  if (!match.needsDetails) showFatwaAttribution(askAttribution, match.sources);
   previousTopic = match.needsDetails ? undefined : match.id;
 }
 
@@ -234,13 +259,16 @@ function showParts(parts) {
     const heading = document.createElement("h4");
     const body = document.createElement("p");
     const citation = document.createElement("small");
+    const attribution = document.createElement("div");
     part.className = "ask-part";
     part.lang = match.language;
     part.dir = "auto";
     heading.textContent = question;
     body.textContent = match.answer;
     citation.textContent = match.sources.map(([label]) => label).join(" · ");
-    part.append(heading, body, citation);
+    attribution.className = "ask-attribution";
+    showFatwaAttribution(attribution, match.sources);
+    part.append(heading, attribution, body, citation);
     askAnswer.append(part);
   }
   previousTopic = parts.at(-1).match.id;
@@ -443,7 +471,7 @@ function mayUseAgent(question, key, topic) {
       followUpIndex.has(topic + ":" + key.replace(questionIntro, ""))) return false;
   if (["ur", "zh"].includes(questionLanguage(key))) return false;
   const intent = resolveQuestionIntent(question, topic);
-  return intent?.kind !== "refer" && !askEvidence[intent?.id]?.clarification;
+  return intent?.kind !== "refer" && !intent?.broad && !askEvidence[intent?.id]?.clarification;
 }
 
 async function requestAgentAnswer(question, controller) {
@@ -542,6 +570,12 @@ async function answerFromLibrary(question, key, topic) {
     return;
   }
 
+  const topics = authors.length ? [] : relatedTopics(key);
+  if (!authors.length && intent?.kind === "clarify" && intent.broad) {
+    showIntent(intent, topics);
+    return;
+  }
+
   let officialSearch, relatedOnline;
   if (questionLanguage(key) === "ar" && (!authors.length || namedBinBaz && subject !== key) &&
       questionParts(question).length === 1) {
@@ -558,15 +592,16 @@ async function answerFromLibrary(question, key, topic) {
       finishLookupAfterAgent();
       if (result?.direct) {
         const { title, url, answer } = result.direct;
+        const sources = [[askMessage("officialRead", "اقرأ الفتوى كاملةً في موقع الشيخ"), url, "ibn-baz"]];
         showResult(askMessage("officialExcerpt", "مقتطف من بداية جواب الشيخ عبد العزيز بن باز"), title,
-          [[askMessage("officialRead", "اقرأ الفتوى كاملةً في موقع الشيخ"), url]], answer, "ar");
+          sources, answer, "ar");
+        showFatwaAttribution(askAttribution, sources);
         return;
       }
       relatedOnline = result?.related;
     }
   }
 
-  const topics = authors.length ? [] : relatedTopics(key);
   const references = relevantFatwas(key, authors);
   if (intent?.kind === "clarify") {
     const ordinarySources = new Set((intent.ids || []).flatMap(id => (askEvidence[id]?.sources || []).map(([, url]) => url)));

@@ -351,6 +351,12 @@ def public_cases(suite, browser, device):
         expect(times).to_have_count(5, timeout=12_000)
         expect(page.locator("#home-prayer-status")).to_contain_text("الرياض")
         assert all(re.fullmatch(r"\d{2}:\d{2}", value) for value in times.all_text_contents())
+        upcoming = page.locator("#home-prayer-next")
+        expect(upcoming.locator("[data-next-prayer-time]")).to_be_visible(timeout=12_000)
+        expect(upcoming.locator("[data-next-prayer-name]")).to_have_text(
+            re.compile("الفجر|الظهر|العصر|المغرب|العشاء")
+        )
+        expect(upcoming.locator("[data-next-prayer-countdown]")).to_have_text(re.compile(r"\S"))
     suite.run("عام | ظهور مواقيت الرياض في الرئيسية تلقائيًا",
               lambda: visit("", home_prayer_live, device=device))
     suite.run("عام | دعم روابط الواجهة القديمة للجولة والأسئلة والدليل",
@@ -360,6 +366,19 @@ def public_cases(suite, browser, device):
               lambda: visit("quran", verify_menu, device=device))
     suite.run("عام | صفحات الأذكار المستقلة ومصادرها والرجوع إلى الفهرس",
               lambda: visit("adhkar", verify_adhkar_navigation, device=device))
+
+    def dhikr_counter_persistence(page):
+        counter = page.locator("[data-dhikr-counter][data-target='3']").first
+        expect(counter.locator("progress")).to_have_attribute("value", "0")
+        counter.locator("[data-count-increment]").click()
+        expect(counter.locator("progress")).to_have_attribute("value", "1")
+        page.reload(wait_until="domcontentloaded")
+        expect(counter.locator("progress")).to_have_attribute("value", "1")
+        counter.locator("[data-count-reset]").click()
+        expect(counter.locator("progress")).to_have_attribute("value", "0")
+        without_overflow(page)
+    suite.run("عام | عدّ ذكر موثّق وحفظ التقدّم بعد التحميل وإعادة الضبط",
+              lambda: visit("adhkar/morning", dhikr_counter_persistence, device=device))
     suite.run("عام | جميع مرشحات الفتاوى وفتح كل سؤال", lambda: visit("faq", faq_filters))
     suite.run("عام | إكمال جميع السور والحفظ والتراجع وإعادة الضبط", lambda: visit("reading", reading_cycle))
     suite.run("عام | تبديل لغة الموقع مع البقاء في الصفحة نفسها", lambda: visit("", language_navigation, device=device))
@@ -565,9 +584,37 @@ def independent_question_parts(page):
         expect(parts).to_have_count(2)
         expect(parts.nth(0)).to_contain_text(first)
         expect(parts.nth(1)).to_contain_text(second)
-        for source in sources:
+        for index, source in enumerate(sources):
             expect(page.locator(f'#ask-result a[href*="{source}"]').first).to_be_visible()
+            attribution = parts.nth(index).locator(".ask-attribution")
+            if source.startswith("/fatwas/"):
+                expect(attribution.get_by_role("link", name="الشيخ عبد العزيز بن باز")).to_have_attribute(
+                    "href", re.compile(re.escape(source)))
+            else:
+                expect(attribution).to_be_hidden()
     without_overflow(page)
+
+
+def fatwa_attribution_and_clarification(page):
+    attribution = page.locator("#ask-attribution")
+    scholar = attribution.get_by_role("link", name="الشيخ عبد العزيز بن باز")
+
+    ask(page, "كم مقدار زكاة الفطر؟")
+    expect(scholar).to_be_visible()
+    expect(scholar).to_have_attribute("href", re.compile(r"^https://binbaz\.org\.sa/fatwas/5326/"))
+    expect(page.locator("#ask-answer")).to_contain_text("صاع فقط من قوت البلد")
+
+    ask(page, "ما أركان الإسلام؟")
+    expect(attribution).to_be_hidden()
+    expect(page.locator('#ask-sources a[href="https://sunnah.com/bukhari:8"]')).to_be_visible()
+
+    ask(page, "عندي سؤال عن المسح على الخفين")
+    expect(attribution).to_be_hidden()
+    expect(page.locator("#ask-answer-heading")).to_have_text("أحتاج إلى توضيح")
+    expect(page.locator("#ask-answer")).to_contain_text("هل تقصد طريقة المسح، أو مدته، أو شروط جوازه؟")
+    page.get_by_role("button", name="كيف أمسح على الخفين؟").click()
+    expect(scholar).to_have_attribute("href", re.compile(r"^https://binbaz\.org\.sa/fatwas/20314/"))
+    expect(page.locator("#ask-answer")).to_contain_text("أعلى كل قدم")
 
 
 def qualified_question_paths(page):
@@ -586,6 +633,7 @@ def qualified_question_paths(page):
     expect(page.locator("#ask-result")).to_be_visible()
     expect(heading).not_to_have_text(DIRECT_ANSWER)
     expect(answer).not_to_contain_text("أعلى كل قدم")
+    expect(answer).to_contain_text("حالة الطهارة عند لبسه")
 
 
 def contextual_follow_up(page):
@@ -678,6 +726,7 @@ def revised_answer_cases(suite, browser, address, *, local=False, device=None):
     for test, name in (
         (natural_questions, "صيغ طبيعية للحج والمسح والأركان بالعربية والإنجليزية"),
         (independent_question_parts, "إجابتان منفصلتان لسؤالي الحج والعمرة والوضوء والصلاة"),
+        (fatwa_attribution_and_clarification, "اسم صاحب الفتوى ورابطها الأصلي واستيضاح السؤال المحتمل"),
         (qualified_question_paths, "استيضاح النذر وغرض الأرض والإحالة الآمنة للحالة الشخصية"),
         (contextual_follow_up, "متابعة قصيرة مرتبطة بآخر سؤال دون تسرب سياق سابق"),
         (new_question_reset, "بدء سؤال جديد وإزالة سياق السؤال السابق"),
@@ -780,15 +829,20 @@ def local_cases(suite, browser, origin):
         expect(times).to_have_text(list(TIMINGS.values()))
         expect(status).to_contain_text("الرياض")
         expect(retry).to_be_hidden()
+        upcoming = page.locator("#home-prayer-next")
+        expect(upcoming.locator("[data-next-prayer-name]")).to_contain_text("الفجر")
+        expect(upcoming.locator("[data-next-prayer-time]")).to_contain_text("05:10")
         expect(page.locator(".home-date-prayer [data-calendar-gregorian]")).to_have_attribute("datetime", "2026-11-23")
 
         city.select_option("jeddah")
         expect(times).to_have_count(0)
         expect(status).to_contain_text("تحميل مواقيت الصلاة")
         expect(retry).to_be_visible()
+        expect(upcoming.locator("[data-next-prayer-time]")).to_be_hidden()
         retry.click()
         expect(times).to_have_text(list(jeddah_times.values()))
         expect(status).to_contain_text("جدة")
+        expect(upcoming.locator("[data-next-prayer-time]")).to_contain_text("05:20")
         expect(retry).to_be_hidden()
 
         page.reload(wait_until="domcontentloaded")

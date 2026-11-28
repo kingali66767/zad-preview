@@ -1,8 +1,9 @@
 // Each answer is a short summary of the named sources. Direct matches use complete question variants.
-const hajjRitesSource = ["ابن باز · ما هي أنساك الحج؟", "https://binbaz.org.sa/fatwas/7201/ما-هي-انساك-الحج"];
-const ramadanUmrahSource = ["ابن باز · عدم إجزاء العمرة في رمضان عن الحج", "https://binbaz.org.sa/fatwas/6252/عدم-اجزاء-العمرة-في-رمضان-عن-الحج"];
-const becomingMuslimSource = ["ابن باز · الأمور التي يُدخل بها في الإسلام", "https://binbaz.org.sa/fatwas/1263/الامور-التي-يدخل-بها-في-الاسلام"];
-const wipingCountSource = ["ابن باز · عدد المسح على الخفين", "https://binbaz.org.sa/fatwas/7784/عدد-المسح-على-الخفين"];
+// A third field identifies the author of a direct fatwa source, when verified.
+const hajjRitesSource = ["ابن باز · ما هي أنساك الحج؟", "https://binbaz.org.sa/fatwas/7201/ما-هي-انساك-الحج", "ibn-baz"];
+const ramadanUmrahSource = ["ابن باز · عدم إجزاء العمرة في رمضان عن الحج", "https://binbaz.org.sa/fatwas/6252/عدم-اجزاء-العمرة-في-رمضان-عن-الحج", "ibn-baz"];
+const becomingMuslimSource = ["ابن باز · الأمور التي يُدخل بها في الإسلام", "https://binbaz.org.sa/fatwas/1263/الامور-التي-يدخل-بها-في-الاسلام", "ibn-baz"];
+const wipingCountSource = ["ابن باز · عدد المسح على الخفين", "https://binbaz.org.sa/fatwas/7784/عدد-المسح-على-الخفين", "ibn-baz"];
 
 const footwearTerms = ["الخفين", "الخف", "الجوربين", "الجوارب", "الشراب"];
 const khuffQuestions = forms => forms.flatMap(form => footwearTerms.map(term => form + " " + term));
@@ -76,7 +77,7 @@ const askEvidence = {
     clarification: true,
     terms: ["نذرت أن أحج", "نذرت أحج", "نذر الحج", "نذرت الحج", "vowed to perform hajj", "vow to perform hajj", "vœu de faire le hajj", "voto de realizar el hach"],
     sources: [
-      ["ابن باز · الفرق بين النذر بالشيء ومجرد النية به", "https://binbaz.org.sa/fatwas/10786/الفرق-بين-النذر-بالشيء-ومجرد-النية-به"],
+      ["ابن باز · الفرق بين النذر بالشيء ومجرد النية به", "https://binbaz.org.sa/fatwas/10786/الفرق-بين-النذر-بالشيء-ومجرد-النية-به", "ibn-baz"],
       hajjRitesSource
     ],
     ar: ["ما صيغة النذر التي تلفّظت بها؟ وهل حددت وقتًا أو علّقته على شرط؟ اذكر اللفظ كما قلته عند سؤال جهة إفتاء، لأن الحكم يتوقف على هذه التفاصيل. وإذا قصدت وقت المناسك نفسها، فهي في ذي الحجة.", "نذرت أن أحج في رمضان هل يلزمني", "نذرت أحج في رمضان هل يلزمني الوفاء بالنذر", "نذرت الحج فما الحكم"],
@@ -97,7 +98,7 @@ const askEvidence = {
     title: "العمرة في العشر الأواخر · Umrah in the last ten of Ramadan",
     terms: ["العمرة في العشر الأواخر", "عمرة العشر الأواخر", "أعتمر في العشر الأواخر", "umrah in the last ten", "omra pendant les dix derniers", "umra en los últimos diez"],
     sources: [
-      ["ابن باز · أفضل أوقات العمرة", "https://binbaz.org.sa/fatwas/9552/افضل-اوقات-العمرة"],
+      ["ابن باز · أفضل أوقات العمرة", "https://binbaz.org.sa/fatwas/9552/افضل-اوقات-العمرة", "ibn-baz"],
       ramadanUmrahSource
     ],
     followUp: {
@@ -135,9 +136,9 @@ const askEvidence = {
     title: "طريقة المسح على الخفين والجوارب · How to wipe over footwear in wudu",
     terms: [...khuffQuestions(["المسح على", "أمسح على"]), "الخفين", "الجوربين", "الجوارب", "wipe over socks", "wipe over khuffs"],
     sources: [
-      ["ابن باز · كيفية المسح على الجوارب", "https://binbaz.org.sa/fatwas/20314/كيفية-المسح-على-الجوارب"],
+      ["ابن باز · كيفية المسح على الجوارب", "https://binbaz.org.sa/fatwas/20314/كيفية-المسح-على-الجوارب", "ibn-baz"],
       wipingCountSource,
-      ["ابن باز · شروط المسح على الخفين أو الجوربين", "https://binbaz.org.sa/fatwas/12430/شروط-المسح-على-الخفين-او-الجوربين"]
+      ["ابن باز · شروط المسح على الخفين أو الجوربين", "https://binbaz.org.sa/fatwas/12430/شروط-المسح-على-الخفين-او-الجوربين", "ibn-baz"]
     ],
     ar: [
       "في الوضوء، إذا لبست الخفين أو الجوربين الساترين على طهارة، امسح بيدك المبللة على أعلى كل قدم فوق الخف أو الجورب مرة واحدة. امسح اليمنى بيدك اليمنى واليسرى بيدك اليسرى، والمسح يكون على الظاهر.",
@@ -165,8 +166,8 @@ const askEvidence = {
     title: "مدة المسح على الخفين والجوارب · Time limit for wiping over footwear",
     terms: khuffQuestions(["مدة المسح على", "عدد أيام المسح على", "يبدأ المسح على"]),
     sources: [
-      ["ابن باز · وقت بدء المسح على الخفين", "https://binbaz.org.sa/fatwas/12763/وقت-بدء-المسح-على-الخفين"],
-      ["ابن باز · المسح على الشراب", "https://binbaz.org.sa/fatwas/3666/المسح-على-الشراب"]
+      ["ابن باز · وقت بدء المسح على الخفين", "https://binbaz.org.sa/fatwas/12763/وقت-بدء-المسح-على-الخفين", "ibn-baz"],
+      ["ابن باز · المسح على الشراب", "https://binbaz.org.sa/fatwas/3666/المسح-على-الشراب", "ibn-baz"]
     ],
     ar: [
       "مدة المسح يوم وليلة للمقيم، وثلاثة أيام بلياليها للمسافر. وبحسب فتوى الشيخ ابن باز تبدأ من أول مسح بعد الحدث، لا من وقت اللبس.",
@@ -181,8 +182,8 @@ const askEvidence = {
     title: "شروط المسح على الخفين والجوارب · Conditions for wiping over footwear",
     terms: [...khuffQuestions(["شروط المسح على"]), "لبستهما على غير طهارة"],
     sources: [
-      ["ابن باز · شروط المسح على الخفين أو الجوربين", "https://binbaz.org.sa/fatwas/12430/شروط-المسح-على-الخفين-او-الجوربين"],
-      ["ابن باز · المسح على الشراب", "https://binbaz.org.sa/fatwas/3666/المسح-على-الشراب"]
+      ["ابن باز · شروط المسح على الخفين أو الجوربين", "https://binbaz.org.sa/fatwas/12430/شروط-المسح-على-الخفين-او-الجوربين", "ibn-baz"],
+      ["ابن باز · المسح على الشراب", "https://binbaz.org.sa/fatwas/3666/المسح-على-الشراب", "ibn-baz"]
     ],
     ar: [
       "من شروط المسح عند الشيخ ابن باز أن تلبس الخفين أو الجوربين على طهارة، وأن يسترا القدمين مع الكعبين. ويكون المسح في الوضوء من الحدث الأصغر وفي المدة المحددة.",
@@ -225,8 +226,8 @@ const askEvidence = {
     clarification: true,
     terms: ["علي دين", "زكاة الأرض", "زكاة الأراضي", "زكاة المال مع وجود دين", "zakat on land", "zakat with debt", "zakat sur un terrain", "zakat sobre un terreno"],
     sources: [
-      ["ابن باز · حكم إخراج الزكاة إذا كان عليك دين", "https://binbaz.org.sa/fatwas/5726/حكم-اخراج-الزكاة-اذا-كان-عليكم-دين"],
-      ["ابن باز · حكم الزكاة في الأرض غير المعدة للبيع", "https://binbaz.org.sa/fatwas/5808/حكم-الزكاة-في-الارض-غير-المعدة-للبيع"]
+      ["ابن باز · حكم إخراج الزكاة إذا كان عليك دين", "https://binbaz.org.sa/fatwas/5726/حكم-اخراج-الزكاة-اذا-كان-عليكم-دين", "ibn-baz"],
+      ["ابن باز · حكم الزكاة في الأرض غير المعدة للبيع", "https://binbaz.org.sa/fatwas/5808/حكم-الزكاة-في-الارض-غير-المعدة-للبيع", "ibn-baz"]
     ],
     ar: ["هل تقصد زكاة المال الذي عندك مع وجود دين عليك، أم زكاة الأرض نفسها؟ إذا كانت المسألة عن الأرض، فاذكر نوعها وهل هي للتجارة أو للسكن أو للاستعمال. وعند مراجعة جهة إفتاء، وضّح هل الدين عليك أم لك، وما المال الذي تسأل عن زكاته.", "هل تجب علي زكاة المال إذا علي دين وعندي أرض", "هل تجب علي الزكاة إذا علي دين ولدي أرض", "علي دين وعندي أرض كيف أعرف زكاتي"],
     en: ["Are you asking about zakat on the money you hold while owing a debt, or about zakat on the land itself? If the question concerns land, explain whether it is held for trade, housing, or another use. Tell a qualified scholar what asset you mean and whether you owe the debt or someone owes it to you.", "do i owe zakat if i have a debt and own land"],

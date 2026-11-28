@@ -8,13 +8,15 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from adhkar_counters import render_counters, validate_counters
+
 ROOT = Path(__file__).resolve().parent
 ARABIC_SHAHADA = (
     "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ",
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261128-2"
+REVISION = "20261128-3"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -264,6 +266,7 @@ def load_adhkar():
             items = [shared[item] if isinstance(item, str) else item for item in category["items"]]
             if not items or any(not item["links"] for item in items):
                 raise ValueError(f"Adhkar category {slug} needs entries with sources")
+            validate_counters(items, slug)
             for item in items:
                 for _, href in item["links"]:
                     source = urlsplit(href)
@@ -283,6 +286,8 @@ def localize_adhkar(categories, translated):
         for original, localized in zip(category["items"], language["items"], strict=True):
             if localized["sourceTitle"] != original["title"]:
                 raise ValueError(f"Adhkar translation order changed in {slug}: {original['title']}")
+            if "counters" in localized:
+                raise ValueError(f"Set repetition counters in the original dhikr entry: {original['title']}")
             items.append({**original, **localized})
         result[slug] = {**category, **language, "items": items}
     return result
@@ -305,7 +310,7 @@ def render_adhkar_index(categories, locale):
 </section>'''
 
 
-def render_adhkar_card(item, locale):
+def render_adhkar_card(item, locale, category_slug):
     repeat = f'<p class="adhkar-repeat">{escape(item["repeat"])}</p>' if item.get("repeat") else ""
     quote = escape(item.get("quote", "")).replace("\n", "<br>")
     quotation = f'<blockquote class="quote" lang="ar" dir="rtl">{quote}</blockquote>' if quote else ""
@@ -315,12 +320,13 @@ def render_adhkar_card(item, locale):
     return f'''<article class="card adhkar-card">
 <h2>{escape(item["title"])}</h2>
 {repeat}{quotation}{meaning}{note}
+{render_counters(item, locale, category_slug)}
 <div class="references">{references}</div>
 </article>'''
 
 
 def render_adhkar_category(category, locale):
-    cards = "\n".join(render_adhkar_card(item, locale) for item in category["items"])
+    cards = "\n".join(render_adhkar_card(item, locale, category["slug"]) for item in category["items"])
     labels = INTERFACE[locale]
     chapter = ""
     if category.get("hisn_chapter"):
@@ -431,7 +437,9 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     assets = root + "assets/"
     title = f'{labels["brand"]} | {labels["platform"]}' if is_home else f'{subsection_title or labels[slug]} | {labels["brand"]}'
     alternates = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{language_href(root, code, route_path)}">' for code in SITE_LANGUAGES)
-    styles = "\n".join(f'<link rel="stylesheet" href="{assets}{name}?v={REVISION}">' for name in STYLES)
+    is_adhkar_detail = slug == "adhkar" and subsection_slug is not None
+    style_files = (*STYLES, "adhkar-counter.css") if is_adhkar_detail else STYLES
+    styles = "\n".join(f'<link rel="stylesheet" href="{assets}{name}?v={REVISION}">' for name in style_files)
     scripts = []
     if slug == "contact" or (slug in SECTIONS and slug not in TEMPLATED_SECTIONS and slug not in {"discover", "adhkar", "military"}):
         scripts.extend(("content.js", "library-content.js"))
@@ -442,6 +450,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
         scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js"))
     if slug == "ask":
         scripts.extend(ASK_SCRIPTS)
+    if is_adhkar_detail:
+        scripts.append("adhkar-counter.js")
     script_tags = []
     for name in scripts:
         attributes = f' id="ask-script" data-worker="{assets}ask-worker.js?v={REVISION}"' if name == "ask.js" else ""

@@ -8,14 +8,17 @@ const zadServiceMessages = {
       Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha",
       choose: "Select a Saudi city from the list.", loading: "Loading prayer times",
       method: "Umm al-Qura", school: "Standard Asr calculation", clock: "24-hour format",
-      failed: "Prayer times could not be verified. Try again or check the local timetable."
+      failed: "Prayer times could not be verified. Try again or check the local timetable.",
+      next: "Next prayer", tomorrow: "Tomorrow", until: "Time remaining",
+      nextLoading: "Loading tomorrow’s prayer times…",
+      nextUnavailable: "Tomorrow’s Fajr time could not be verified."
     },
     ask: {
       ibnBaz: "Sheikh Ibn Baz’s official website", ibnUthaymeen: "Sheikh Ibn Uthaymeen’s official website",
       fatwaAuthority: "Saudi Presidency of Scholarly Research and Ifta",
       trusted: "This answer is based on the cited sources.", details: "The ruling depends on the details.",
       clarify: "More details are needed", correction: "Verified clarification", answer: "Verified answer",
-      excerpt: "Excerpt from a fatwa by", fullFatwa: "Read the full fatwa (Arabic)",
+      excerpt: "Excerpt from a fatwa by", fullFatwa: "Read the full fatwa (Arabic)", fatwaSource: "Original fatwa (Arabic)",
       audio: "Audio recording", written: "Written fatwa", resultCount: "results from original sources",
       empty: "No fatwas match these filters. Choose another scholar or topic.",
       scholars: "All scholars", topics: "All topics", scholarBaz: "Sheikh Abdul Aziz Ibn Baz",
@@ -57,14 +60,17 @@ const zadServiceMessages = {
       Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Icha",
       choose: "Choisissez une ville saoudienne dans la liste.", loading: "Chargement des horaires de prière",
       method: "Oumm al-Qoura", school: "Calcul standard de l’Asr", clock: "Format 24 heures",
-      failed: "Impossible de vérifier les horaires. Réessayez ou consultez le calendrier local."
+      failed: "Impossible de vérifier les horaires. Réessayez ou consultez le calendrier local.",
+      next: "Prochaine prière", tomorrow: "Demain", until: "Temps restant",
+      nextLoading: "Chargement des horaires de demain…",
+      nextUnavailable: "Impossible de vérifier l’heure du Fajr de demain."
     },
     ask: {
       ibnBaz: "Site officiel du cheikh Ibn Baz", ibnUthaymeen: "Site officiel du cheikh Ibn Outhaymine",
       fatwaAuthority: "Présidence saoudienne de la recherche et de l’iftā’",
       trusted: "Cette réponse s’appuie sur les sources citées.", details: "L’avis dépend des détails.",
       clarify: "Précisions nécessaires", correction: "Rectification vérifiée", answer: "Réponse vérifiée",
-      excerpt: "Extrait d’une fatwa de", fullFatwa: "Lire la fatwa complète (en arabe)",
+      excerpt: "Extrait d’une fatwa de", fullFatwa: "Lire la fatwa complète (en arabe)", fatwaSource: "Fatwa originale (en arabe)",
       audio: "Enregistrement audio", written: "Fatwa écrite", resultCount: "résultats issus des sources originales",
       empty: "Aucune fatwa ne correspond à ces filtres. Changez de savant ou de sujet.",
       scholars: "Tous les savants", topics: "Tous les sujets", scholarBaz: "Cheikh Abdel Aziz Ibn Baz",
@@ -106,14 +112,17 @@ const zadServiceMessages = {
       Fajr: "فجر", Dhuhr: "ظہر", Asr: "عصر", Maghrib: "مغرب", Isha: "عشاء",
       choose: "فہرست سے سعودی شہر منتخب کریں۔", loading: "نماز کے اوقات لوڈ ہو رہے ہیں",
       method: "اُم القریٰ", school: "عصر کا وقت جمہور کے حساب سے", clock: "۲۴ گھنٹے کا فارمیٹ",
-      failed: "نماز کے اوقات کی تصدیق نہیں ہو سکی۔ دوبارہ کوشش کریں یا مقامی جدول دیکھیں۔"
+      failed: "نماز کے اوقات کی تصدیق نہیں ہو سکی۔ دوبارہ کوشش کریں یا مقامی جدول دیکھیں۔",
+      next: "اگلی نماز", tomorrow: "کل", until: "باقی وقت",
+      nextLoading: "کل کی نماز کے اوقات لوڈ ہو رہے ہیں…",
+      nextUnavailable: "کل کی فجر کے وقت کی تصدیق نہیں ہو سکی۔"
     },
     ask: {
       ibnBaz: "شیخ ابن باز کی سرکاری ویب سائٹ", ibnUthaymeen: "شیخ ابن عثیمین کی سرکاری ویب سائٹ",
       fatwaAuthority: "سعودی ادارہ برائے علمی تحقیق و افتاء",
       trusted: "یہ جواب درج کردہ مآخذ پر مبنی ہے۔", details: "حکم کا انحصار صورتِ حال کی تفصیلات پر ہے۔",
       clarify: "مزید وضاحت درکار ہے", correction: "مستند تصحیح", answer: "مستند جواب",
-      excerpt: "فتوے سے اقتباس", fullFatwa: "مکمل فتویٰ عربی میں پڑھیں",
+      excerpt: "فتوے سے اقتباس", fullFatwa: "مکمل فتویٰ عربی میں پڑھیں", fatwaSource: "اصل فتویٰ (عربی)",
       audio: "صوتی ریکارڈنگ", written: "تحریری فتویٰ", resultCount: "نتائج اصل مآخذ سے",
       empty: "ان اختیارات کے مطابق کوئی فتویٰ نہیں ملا۔ عالم یا موضوع بدل کر دیکھیں۔",
       scholars: "تمام علما", topics: "تمام موضوعات", scholarBaz: "شیخ عبد العزیز ابن باز",
@@ -155,14 +164,17 @@ const zadServiceMessages = {
       Fajr: "晨礼", Dhuhr: "晌礼", Asr: "晡礼", Maghrib: "昏礼", Isha: "宵礼",
       choose: "请从列表中选择一个沙特城市。", loading: "正在加载礼拜时间",
       method: "乌姆古拉计算法", school: "晡礼采用多数法学派的算法", clock: "24 小时制",
-      failed: "无法核实礼拜时间。请重试或查阅当地时间表。"
+      failed: "无法核实礼拜时间。请重试或查阅当地时间表。",
+      next: "下一次礼拜", tomorrow: "明天", until: "剩余时间",
+      nextLoading: "正在加载明天的礼拜时间…",
+      nextUnavailable: "未能核实明天的晨礼时间。"
     },
     ask: {
       ibnBaz: "谢赫伊本·巴兹官方网站", ibnUthaymeen: "谢赫伊本·欧赛敏官方网站",
       fatwaAuthority: "沙特学术研究与教法解答总署",
       trusted: "此答复依据所列来源。", details: "教法判断取决于具体情况。",
       clarify: "需要更多信息", correction: "经核实的澄清", answer: "经核实的答复",
-      excerpt: "教法解答摘录，作者", fullFatwa: "阅读教法解答全文（阿拉伯语）",
+      excerpt: "教法解答摘录，作者", fullFatwa: "阅读教法解答全文（阿拉伯语）", fatwaSource: "教法解答原文（阿拉伯语）",
       audio: "录音", written: "书面教法解答", resultCount: "条原始来源的结果",
       empty: "没有符合条件的教法解答。请选择其他学者或主题。",
       scholars: "所有学者", topics: "所有主题", scholarBaz: "谢赫阿卜杜勒·阿齐兹·伊本·巴兹",
@@ -330,13 +342,13 @@ function applyZadReviewedTranslations(catalog) {
       record[language] = translation.forms;
       record.terms.push(...translation.terms);
       record.localizedSources ??= {};
-      record.localizedSources[language] = record.sources.map(([label, url], index) => {
+      record.localizedSources[language] = record.sources.map(([label, url, ...attribution], index) => {
         if (id === "newcomer_start" && index === 0) {
           const root = zadServiceLocale === "ar" ? "../" : "../../";
           const folder = zadServiceLocale === language ? "../" : root + language + "/";
           url = folder + "discover/#discover-" + language + "-shahada";
         }
-        return [translation.sources[index] || label, url];
+        return [translation.sources[index] || label, url, ...attribution];
       });
     }
   }

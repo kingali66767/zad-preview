@@ -101,6 +101,61 @@
   min-block-size: 44px;
 }
 
+.home-next-prayer {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--green-tint);
+  color: var(--brand-dark);
+}
+
+.home-next-prayer h3,
+.home-next-prayer-message {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.home-next-prayer-values,
+.home-next-prayer-target,
+.home-next-prayer-remaining {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+
+.home-next-prayer-values {
+  justify-content: space-between;
+}
+
+.home-next-prayer-day,
+.home-next-prayer-message {
+  color: var(--muted);
+}
+
+.home-next-prayer-day {
+  font-size: .8rem;
+}
+
+.home-next-prayer-countdown,
+.home-next-prayer-target time {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-next-prayer-countdown {
+  font-size: clamp(1.05rem, 2vw, 1.24rem);
+}
+
+.home-next-prayer-message:empty {
+  display: none;
+}
+
 .home-prayer-times {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

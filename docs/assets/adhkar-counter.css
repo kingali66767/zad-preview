@@ -1,0 +1,102 @@
+.adhkar-counters {
+  display: grid;
+  gap: 10px;
+  margin-block: 16px;
+}
+
+.adhkar-counter {
+  min-inline-size: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--green-tint);
+}
+
+.adhkar-counter-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--brand-dark);
+}
+
+.adhkar-counter-name {
+  font-weight: 700;
+}
+
+.adhkar-counter-status {
+  font-size: .94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.adhkar-counter-status [data-count-complete] {
+  display: inline-block;
+  margin-inline-start: .45em;
+  font-weight: 700;
+}
+
+.adhkar-counter-meter {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 6px;
+  margin-block: 5px 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--accent);
+}
+
+.adhkar-counter-meter::-webkit-progress-bar {
+  background: var(--white);
+}
+
+.adhkar-counter-meter::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.adhkar-counter-meter::-moz-progress-bar {
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.adhkar-counter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adhkar-counter-actions button {
+  min-block-size: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: .94rem;
+  font-weight: 700;
+}
+
+.adhkar-counter-increment {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.adhkar-counter-reset {
+  background: var(--white);
+  color: var(--accent);
+}
+
+.adhkar-counter-actions button[aria-disabled="true"] {
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--muted);
+  cursor: default;
+}
+
+.adhkar-counters .adhkar-counter-warning {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}

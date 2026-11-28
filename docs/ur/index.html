@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="ur" href="../ur/">
 <link rel="alternate" hreflang="zh" href="../zh/">
 <link rel="alternate" hreflang="fr" href="../fr/">
-<link rel="stylesheet" href="../assets/style.css?v=20261128-2">
-<link rel="stylesheet" href="../assets/discover.css?v=20261128-2">
-<link rel="stylesheet" href="../assets/section-icons.css?v=20261128-2">
-<link rel="stylesheet" href="../assets/glass.css?v=20261128-2">
-<link rel="stylesheet" href="../assets/sections.css?v=20261128-2">
-<script src="../assets/locales/ur.js?v=20261128-2" defer></script>
-<script src="../assets/site.js?v=20261128-2" defer></script>
-<script src="../assets/locale-services.js?v=20261128-2" defer></script>
-<script src="../assets/saudi-places.js?v=20261128-2" defer></script>
-<script src="../assets/prayer.js?v=20261128-2" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=20261128-3">
+<link rel="stylesheet" href="../assets/discover.css?v=20261128-3">
+<link rel="stylesheet" href="../assets/section-icons.css?v=20261128-3">
+<link rel="stylesheet" href="../assets/glass.css?v=20261128-3">
+<link rel="stylesheet" href="../assets/sections.css?v=20261128-3">
+<script src="../assets/locales/ur.js?v=20261128-3" defer></script>
+<script src="../assets/site.js?v=20261128-3" defer></script>
+<script src="../assets/locale-services.js?v=20261128-3" defer></script>
+<script src="../assets/saudi-places.js?v=20261128-3" defer></script>
+<script src="../assets/prayer.js?v=20261128-3" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">مواد پر جائیں</a>
@@ -125,6 +125,21 @@
 </label>
 <button class="home-prayer-retry button green" data-prayer-retry type="submit" hidden>نماز کے اوقات دکھائیں</button>
 </form>
+<div class="home-next-prayer" id="home-prayer-next" data-next-prayer aria-labelledby="home-next-prayer-heading" hidden>
+<h3 id="home-next-prayer-heading" data-next-prayer-heading></h3>
+<div class="home-next-prayer-values" data-next-prayer-values hidden>
+<div class="home-next-prayer-target">
+<strong data-next-prayer-name></strong>
+<time data-next-prayer-time dir="ltr"></time>
+<span class="home-next-prayer-day" data-next-prayer-day hidden></span>
+</div>
+<div class="home-next-prayer-remaining">
+<span class="home-next-prayer-day" id="home-next-prayer-until" data-next-prayer-until></span>
+<span class="home-next-prayer-countdown" data-next-prayer-countdown role="timer" aria-labelledby="home-next-prayer-until" dir="ltr"></span>
+</div>
+</div>
+<p class="home-next-prayer-message" data-next-prayer-message role="status"></p>
+</div>
 <ul class="home-prayer-times" id="home-prayer-times" data-prayer-times hidden></ul>
 <p class="home-prayer-status" id="home-prayer-status" data-prayer-status role="status">آج کے اوقات دیکھنے کے لیے اپنا شہر منتخب کریں۔</p>
 <p class="home-prayer-source">ام القریٰ طریقۂ حساب، سعودی وقت کے مطابق۔ <a href="prayer/">نماز کے اوقات کیسے طے ہوتے ہیں؟</a></p>

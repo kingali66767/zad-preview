@@ -462,8 +462,10 @@ def browser_checks(origin, output, live):
             assert calls[-1]["school"] == ["0"]
         city_search = page.locator("#city-search")
         city_search.fill("تَثْلِيث")
-        expect(page.locator('#city option[value="geo-101547"]')).to_have_count(1)
-        page.locator("#city").select_option("geo-101547")
+        expect(page.locator("#city option").first).to_have_attribute("value", "geo-101547")
+        expect(page.locator(".prayer-city-search [role=status]")).to_contain_text("مطابقة تامة")
+        city_search.press("Enter")
+        expect(page.locator("#city")).to_have_value("geo-101547")
         expect(page.locator("#times strong")).to_have_count(5)
         assert calls[-1]["latitude"] == ["19.53185"] and calls[-1]["longitude"] == ["43.51972"]
         city_search.fill("not-a-locality-123")
