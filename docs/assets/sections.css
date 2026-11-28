@@ -775,12 +775,21 @@ body[data-page="home"] .route-top #nav {
   .adhkar-reminder-links { grid-template-columns: minmax(0, 1fr); }
 }
 
+@font-face {
+  font-family: "Zad Naskh";
+  src: url("fonts/noto-naskh-arabic/bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .hero-identity {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 21px);
-  padding: clamp(13px, 2vw, 22px) clamp(17px, 3vw, 34px);
+  display: grid;
+  justify-items: center;
+  gap: clamp(8px, 1.3vw, 14px);
+  padding: clamp(16px, 2.5vw, 30px) clamp(12px, 3vw, 34px);
+  text-align: center;
   border: 1px solid var(--line);
   border-radius: clamp(15px, 1.9vw, 25px);
   color: var(--brand-dark);
@@ -789,9 +798,8 @@ body[data-page="home"] .route-top #nav {
 }
 
 .hero-identity-mark {
-  flex: none;
-  inline-size: clamp(47px, 5.6vw, 62px);
-  block-size: clamp(47px, 5.6vw, 62px);
+  inline-size: clamp(44px, 5vw, 60px);
+  block-size: clamp(44px, 5vw, 60px);
   border-color: var(--line);
   background: var(--white);
 }
@@ -804,14 +812,17 @@ body[data-page="home"] .route-top #nav {
 
 .hero-identity-name strong {
   display: block;
-  font: 700 clamp(2rem, 4vw, 2.85rem)/1 var(--heading-font);
+  font: 700 clamp(2.85rem, 6vw, 4.55rem)/1.1 var(--heading-font);
 }
 
 .hero-identity-name small {
   display: block;
-  color: var(--muted);
-  font-size: .88rem;
-  line-height: 1.35;
+  margin-block-start: 4px;
+  color: var(--brand-dark);
+  font-size: clamp(1.35rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .hero-verse {
@@ -819,7 +830,8 @@ body[data-page="home"] .route-top #nav {
   position: relative;
   display: grid;
   align-content: center;
-  min-block-size: clamp(8rem, 27vw, 10.5rem);
+  justify-items: center;
+  min-block-size: clamp(9rem, 27vw, 12rem);
   margin: 0 0 clamp(14px, 2.2vw, 25px);
   padding: clamp(15px, 3vw, 25px) clamp(12px, 2vw, 20px);
   border: 1px solid #8cb29f;
@@ -844,7 +856,7 @@ body[data-page="home"] .route-top #nav {
 .hero-verse blockquote {
   margin: 0;
   color: var(--accent);
-  font: 700 clamp(1.53rem, 7.5cqi, 2.65rem)/1.62 Amiri, 'IBM Plex Sans Arabic', serif;
+  font: 700 clamp(1.95rem, 8.7cqi, 3.3rem)/1.65 "Zad Naskh", Amiri, serif;
   text-shadow: 0 1px 4px var(--white);
   text-wrap: balance;
 }
