@@ -1124,10 +1124,13 @@ def local_cases(suite, browser, origin):
         expect(page.locator("#ask-status")).to_contain_text("مقتطف من بداية جواب الشيخ")
         expect(page.locator("#ask-answer")).to_have_text("السواك سنة للجميع، السواك سنة للصائم قبل الزوال، وبعده.")
         expect(page.locator(f'#ask-sources a[href="{reference}"]')).to_be_visible()
+        expect(page.locator("#ask-attribution").get_by_role("link", name="الشيخ عبد العزيز بن باز")).to_have_attribute(
+            "href", reference)
         assert queries == ["السواك للصائم بعد الزوال"]
         ask(page, "هل يجوز السواك للصائم قبل الزوال؟")
         expect(page.locator("#ask-answer-heading")).to_have_text("نتائج موقع الشيخ ابن باز")
         expect(page.locator("#ask-answer")).not_to_contain_text("السواك سنة للجميع")
+        expect(page.locator("#ask-attribution")).to_be_hidden()
         ask(page, "لبس الخاتم للرجال")
         expect(page.locator('#ask-sources a[href^="https://binbaz.org.sa/search?"]')).to_be_visible()
         count = len(queries)
