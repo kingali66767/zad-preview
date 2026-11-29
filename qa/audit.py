@@ -140,7 +140,7 @@ def verify_homepage(page):
     headline = identity.get_by_role("heading", level=1)
     assert headline.evaluate("""element => {
         const style = getComputedStyle(element);
-        return style.color === 'rgb(41, 80, 77)' && style.fontFamily.includes('IBM Plex Sans Arabic');
+        return style.color === 'rgb(41, 80, 77)' && style.fontFamily.includes('Zad Kufi');
     }""")
     expect(headline).to_have_text("زاد منصة التوعية الدينية")
     verse = hero.locator(".hero-verse blockquote")
