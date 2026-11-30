@@ -16,7 +16,7 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261130-1"
+REVISION = "20261130-2"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -246,8 +246,11 @@ def render_prayer_template(name, locale):
 
 def render_home(locale, border_title, categories):
     root = "" if locale == "ar" else "../"
+    labels = INTERFACE[locale]
+    title_brand, title_platform = ("زَادٌ", "مِنَصَّةُ التَّوْعِيَةِ الدِّينِيَّةِ") if locale == "ar" else (labels["brand"], labels["platform"])
     return "\n".join((
         render_template("home-hero", locale, root, military_border_shortcut=border_title,
+                        title_brand=title_brand, title_platform=title_platform,
                         morning_shortcut=categories["morning"]["title"], evening_shortcut=categories["evening"]["title"])
         .replace("{{home_prayer}}", render_prayer_template("home-prayer", locale)),
         render_template("home-tour", locale),

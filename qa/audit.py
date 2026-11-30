@@ -126,8 +126,8 @@ def verify_homepage(page):
     assert page.locator("body").evaluate("element => getComputedStyle(element).backgroundColor === 'rgb(255, 255, 255)'")
     expect(page.get_by_role("heading", level=1)).to_have_count(1)
     identity = hero.locator(".hero-identity")
-    expect(identity.locator(".hero-identity-name strong")).to_have_text("زاد")
-    expect(identity.locator(".hero-identity-name small")).to_have_text("منصة التوعية الدينية")
+    expect(identity.locator(".hero-identity-name strong")).to_have_text("زَادٌ")
+    expect(identity.locator(".hero-identity-name small")).to_have_text("مِنَصَّةُ التَّوْعِيَةِ الدِّينِيَّةِ")
     for brand_mark in (page.locator(".launcher-brand .route-brand"), identity.locator(".hero-identity-mark")):
         expect(brand_mark).to_be_visible()
         assert brand_mark.evaluate("""element => getComputedStyle(element, '::before').backgroundImage
@@ -142,7 +142,7 @@ def verify_homepage(page):
         const style = getComputedStyle(element);
         return style.color === 'rgb(41, 80, 77)' && style.fontFamily.includes('Zad Kufi');
     }""")
-    expect(headline).to_have_text("زاد منصة التوعية الدينية")
+    expect(headline).to_have_text("زَادٌ مِنَصَّةُ التَّوْعِيَةِ الدِّينِيَّةِ")
     verse = hero.locator(".hero-verse blockquote")
     expect(verse).to_have_text("﴿وَأَعِدُّوا لَهُم مَّا اسْتَطَعْتُم مِّن قُوَّةٍ﴾")
     expect(verse).to_have_attribute("lang", "ar")
