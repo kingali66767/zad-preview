@@ -13,16 +13,17 @@
 <link rel="alternate" hreflang="ur" href="../ur/">
 <link rel="alternate" hreflang="zh" href="../zh/">
 <link rel="alternate" hreflang="fr" href="../fr/">
-<link rel="stylesheet" href="../assets/style.css?v=20261130-2">
-<link rel="stylesheet" href="../assets/discover.css?v=20261130-2">
-<link rel="stylesheet" href="../assets/section-icons.css?v=20261130-2">
-<link rel="stylesheet" href="../assets/glass.css?v=20261130-2">
-<link rel="stylesheet" href="../assets/sections.css?v=20261130-2">
-<script src="../assets/locales/zh.js?v=20261130-2" defer></script>
-<script src="../assets/site.js?v=20261130-2" defer></script>
-<script src="../assets/locale-services.js?v=20261130-2" defer></script>
-<script src="../assets/saudi-places.js?v=20261130-2" defer></script>
-<script src="../assets/prayer.js?v=20261130-2" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=20261130-3">
+<link rel="stylesheet" href="../assets/discover.css?v=20261130-3">
+<link rel="stylesheet" href="../assets/section-icons.css?v=20261130-3">
+<link rel="stylesheet" href="../assets/glass.css?v=20261130-3">
+<link rel="stylesheet" href="../assets/sections.css?v=20261130-3">
+<script src="../assets/locales/zh.js?v=20261130-3" defer></script>
+<script src="../assets/site.js?v=20261130-3" defer></script>
+<script src="../assets/locale-services.js?v=20261130-3" defer></script>
+<script src="../assets/saudi-places.js?v=20261130-3" defer></script>
+<script src="../assets/prayer.js?v=20261130-3" defer></script>
+<script src="../assets/qibla.js?v=20261130-3" defer></script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">跳至内容</a>
@@ -143,6 +144,26 @@
 <ul class="home-prayer-times" id="home-prayer-times" data-prayer-times hidden></ul>
 <p class="home-prayer-status" id="home-prayer-status" data-prayer-status role="status">选择城市查看今日礼拜时间。</p>
 <p class="home-prayer-source">乌姆古拉计算法，采用沙特当地时间。 <a href="prayer/">如何计算礼拜时间？</a></p>
+<section class="qibla-panel" data-qibla aria-labelledby="qibla-heading" hidden>
+<div class="qibla-head">
+<span class="section-icon" aria-hidden="true"><span class="zad-icon" data-icon="qibla"></span></span>
+<h2 id="qibla-heading" data-qibla-heading></h2>
+</div>
+<div class="qibla-body">
+<div class="qibla-result" data-qibla-result aria-live="polite" hidden>
+<p class="qibla-value"><strong class="qibla-degrees" data-qibla-degrees dir="ltr"></strong> <span class="qibla-direction" data-qibla-direction></span></p>
+<p class="qibla-source" data-qibla-source></p>
+</div>
+<canvas class="qibla-compass" data-qibla-compass width="240" height="240" aria-hidden="true" hidden></canvas>
+</div>
+<p class="qibla-fallback" data-qibla-fallback role="status" hidden></p>
+<p class="qibla-instructions" data-qibla-instructions></p>
+<div class="qibla-actions">
+<button class="button qibla-location" data-qibla-location type="button"></button>
+<button class="button qibla-city" data-qibla-city type="button" hidden></button>
+</div>
+<p class="qibla-status" data-qibla-status role="status"></p>
+</section>
 <noscript><p class="home-prayer-status">请启用 JavaScript 查看礼拜时间。</p></noscript>
 <p class="city-directory-source">沙特地名资料 <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </section>

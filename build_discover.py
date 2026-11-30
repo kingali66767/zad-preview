@@ -16,7 +16,7 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261130-2"
+REVISION = "20261130-3"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -241,7 +241,9 @@ def icon(key):
 
 
 def render_prayer_template(name, locale):
-    return render_template(name, locale).replace("{{prayer_cities}}", render_template("prayer-cities", locale))
+    return (render_template(name, locale)
+            .replace("{{prayer_cities}}", render_template("prayer-cities", locale))
+            .replace("{{qibla}}", render_template("qibla", locale)))
 
 
 def render_home(locale, border_title, categories):
@@ -450,7 +452,7 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
         scripts.append(f"locales/{locale}.js")
     scripts.append("site.js")
     if slug in {"home", "prayer"}:
-        scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js"))
+        scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js", "qibla.js"))
     if slug == "ask":
         scripts.extend(ASK_SCRIPTS)
     if is_adhkar_detail:

@@ -132,6 +132,7 @@ def verify_homepage(page):
         expect(brand_mark).to_be_visible()
         assert brand_mark.evaluate("""element => getComputedStyle(element, '::before').backgroundImage
             .includes('/assets/ministry-of-defense-logo.jpg')""")
+    assert identity.locator(".hero-identity-mark").bounding_box()["width"] >= 64
     expect(hero.locator(".hero-audience")).to_have_count(0)
     expect(hero).not_to_contain_text("فرع الشؤون الدينية")
     for layer in (page.locator("body"), hero):

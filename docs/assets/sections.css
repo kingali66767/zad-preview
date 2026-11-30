@@ -838,10 +838,15 @@ body[data-page="home"] .route-top #nav {
 }
 
 .hero-identity-mark {
-  inline-size: clamp(44px, 5vw, 60px);
-  block-size: clamp(44px, 5vw, 60px);
+  inline-size: clamp(64px, 8vw, 88px);
+  block-size: clamp(64px, 8vw, 88px);
+  border-radius: clamp(17px, 2.4vw, 23px);
   border-color: var(--line);
   background: var(--white);
+}
+
+.hero-identity-mark::before {
+  border-radius: inherit;
 }
 
 .hero-identity-name {
@@ -852,7 +857,7 @@ body[data-page="home"] .route-top #nav {
 
 .hero-identity-name strong {
   display: block;
-  font: 700 clamp(2.85rem, 6vw, 4.55rem)/1.1 var(--heading-font);
+  font: 700 clamp(3.25rem, 6.8vw, 5.25rem)/1.15 var(--heading-font);
 }
 
 .hero-identity-name small {

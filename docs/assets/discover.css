@@ -242,3 +242,185 @@
     border-inline-start: 1px solid var(--line);
   }
 }
+
+.qibla-panel {
+  --qibla-ink: var(--ink);
+  --qibla-muted: var(--muted);
+  --qibla-ring: var(--card-glass-edge-active);
+  --qibla-accent: var(--accent);
+  --qibla-dial-fill: radial-gradient(circle at 34% 26%, #fff, #f4f7ee 56%, #e2f0e6);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+  margin-block-start: 16px;
+  padding: clamp(12px, 2.5vw, 23px);
+  border: 1px solid var(--card-glass-edge);
+  border-radius: var(--glass-radius);
+  background: var(--card-glass-emphasis) var(--card-glass-base);
+  box-shadow: var(--card-glass-depth);
+}
+
+@supports ((mask-image: linear-gradient(#000, transparent)) or (-webkit-mask-image: linear-gradient(#000, transparent))) {
+  .qibla-panel::before {
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    border-radius: inherit;
+    background-image: var(--card-rosette-art), var(--card-rosette-art);
+    background-position: center;
+    background-size: var(--card-rosette-size);
+    -webkit-mask-image: var(--card-rosette-fade);
+    mask-image: var(--card-rosette-fade);
+    pointer-events: none;
+    content: var(--card-rosette-content);
+  }
+}
+
+.qibla-head,
+.qibla-body,
+.qibla-value,
+.qibla-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.qibla-head,
+.qibla-body {
+  align-items: center;
+}
+
+.qibla-head h2 {
+  margin: 0;
+  color: var(--brand-dark);
+  font-size: clamp(1.15rem, 2.45vw, 1.65rem);
+  line-height: 1.45;
+}
+
+.qibla-head .section-icon {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-color: var(--card-glass-edge);
+  border-radius: 12px;
+}
+
+.qibla-body {
+  gap: 11px clamp(12px, 2.2vw, 25px);
+}
+
+.qibla-body:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.qibla-compass {
+  flex: none;
+  display: block;
+  inline-size: clamp(6.75rem, 20vw, 9rem);
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  direction: ltr;
+  border: 1px solid var(--card-glass-edge);
+  border-radius: 50%;
+  background: var(--qibla-dial-fill) var(--card-glass-base);
+  box-shadow: inset 0 0 0 3px var(--white), 0 4px 12px #2856401a;
+}
+
+.qibla-result {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
+.qibla-value {
+  align-items: baseline;
+  margin: 0;
+  color: var(--accent);
+}
+
+.qibla-degrees {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.qibla-direction {
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.qibla-panel :is(.qibla-source, .qibla-instructions, .qibla-fallback, .qibla-status) {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.qibla-panel .qibla-source {
+  margin-block-start: 4px;
+}
+
+.qibla-panel .qibla-fallback,
+.qibla-panel .qibla-status {
+  color: var(--ink);
+}
+
+.qibla-status:empty {
+  display: none;
+}
+
+.qibla-actions .button:not([hidden]) {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: 6px 11px;
+  border: 1px solid var(--card-glass-edge-active);
+  border-radius: 11px;
+  color: var(--accent);
+  background: var(--green-tint);
+  font-size: .84rem;
+  line-height: 1.55;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.qibla-actions .qibla-location:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--white);
+  background: var(--accent);
+}
+
+.home-prayer .qibla-panel {
+  gap: 9px;
+  margin-block-start: 12px;
+  padding: clamp(11px, 2vw, 15px);
+}
+
+.home-prayer .qibla-compass {
+  inline-size: 6.75rem;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .qibla-panel { --qibla-dial-fill: none; }
+}
+
+@media (forced-colors: active) {
+  .qibla-panel {
+    --qibla-dial-fill: none;
+    --qibla-ink: CanvasText;
+    --qibla-muted: CanvasText;
+    --qibla-ring: CanvasText;
+    --qibla-accent: Highlight;
+  }
+
+  .qibla-actions .button:not([hidden]) {
+    border-color: ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+}

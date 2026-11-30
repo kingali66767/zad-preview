@@ -359,6 +359,26 @@ def public_cases(suite, browser, device):
         expect(upcoming.locator("[data-next-prayer-countdown]")).to_have_text(re.compile(r"\S"))
     suite.run("عام | ظهور مواقيت الرياض في الرئيسية تلقائيًا",
               lambda: visit("", home_prayer_live, device=device))
+
+    def qibla_tracks_city(page):
+        qibla = page.locator("[data-qibla]")
+        degrees = qibla.locator("[data-qibla-degrees]")
+        expect(qibla).to_be_visible()
+        expect(qibla.locator("[data-qibla-heading]")).to_have_text("اتجاه القبلة")
+
+        def verify_bearing(expected):
+            value = degrees.inner_text().strip(" °").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫", "0123456789."))
+            assert abs(float(value) - expected) < 0.6
+
+        verify_bearing(243.80)
+        page.locator("[data-prayer-city]").select_option("jeddah")
+        verify_bearing(96.01)
+        expect(qibla.locator("[data-qibla-source]")).to_contain_text("جدة")
+        without_overflow(page)
+    for route in ("", "prayer"):
+        suite.run("عام | اتجاه القبلة للرياض وجدة · " + (route or "الرئيسية"),
+                  lambda route=route: visit(route, qibla_tracks_city, device=device))
+
     suite.run("عام | دعم روابط الواجهة القديمة للجولة والأسئلة والدليل",
               lambda: visit("", legacy_home_links))
     suite.run("عام | فتح الزائر دون حساب وعرض 90 مادة", lambda: new_visit(browser, PUBLIC, verify_sections))
