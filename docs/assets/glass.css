@@ -14,9 +14,10 @@
   --card-glass-filter: blur(14px) saturate(1.25);
   --card-rosette-art: url("islamic-pattern.webp");
   --card-rosette-content: "";
-  --card-rosette-size: clamp(5.75rem, 11vw, 8.5rem);
-  --card-rosette-fade: linear-gradient(90deg, #000d, #0007 9%, transparent 26% 74%, #0007 91%, #000d);
-  --card-rosette-photo-fade: linear-gradient(90deg, #000b, #0009 7px, transparent 24px calc(100% - 24px), #0009 calc(100% - 7px), #000b);
+  --card-rosette-size: clamp(6rem, 15vw, 9rem);
+  --card-rosette-fade: linear-gradient(90deg, #000, #000b 17%, #0001 39% 61%, #000b 83%, #000);
+  --card-rosette-photo-fade: linear-gradient(90deg, #000 0 8px, #000b 24px,
+    transparent 62px calc(100% - 62px), #000b calc(100% - 24px), #000 calc(100% - 8px));
 }
 
 html {
@@ -303,7 +304,9 @@ details[open] > summary::before {
     z-index: -1;
     inset: 1px;
     border-radius: inherit;
-    background: var(--card-rosette-art) center / var(--card-rosette-size) repeat;
+    background-image: var(--card-rosette-art), var(--card-rosette-art);
+    background-position: center;
+    background-size: var(--card-rosette-size);
     -webkit-mask-image: var(--card-rosette-fade);
     mask-image: var(--card-rosette-fade);
     pointer-events: none;
@@ -320,7 +323,12 @@ details[open] > summary::before {
   .launcher-shell :is(.hero-verse, .military-shortcut)::after {
     -webkit-mask-image: var(--card-rosette-photo-fade);
     mask-image: var(--card-rosette-photo-fade);
-    opacity: .85;
+  }
+
+  .launcher-shell :is(.hero-verse, .military-shortcut)::after,
+  :where(.daily-calendar-date, .home-prayer-times > li, .prayer .times > div,
+    #nav a, .site-tour-action, .adhkar-reminder-links > a)::before {
+    --card-rosette-size: 4rem;
   }
 }
 
@@ -490,11 +498,6 @@ footer {
 @media (max-width: 680px) {
   html {
     scroll-padding-block-start: 88px;
-  }
-
-  :root {
-    --card-rosette-size: 5.75rem;
-    --card-rosette-fade: linear-gradient(90deg, #000c, #0005 10%, transparent 23% 77%, #0005 90%, #000c);
   }
 
   .top {

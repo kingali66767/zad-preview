@@ -809,15 +809,16 @@ body[data-page="home"] .route-top #nav {
 }
 
 .hero-identity::before {
-  --gold-rosettes: url("islamic-pattern.webp") center / clamp(6.75rem, 15vw, 10rem) repeat;
-  --title-clearance: linear-gradient(90deg, #000 0%, #000b 17%, #0001 39%, #0001 61%, #000b 83%, #000 100%);
+  --card-rosette-size: clamp(6.75rem, 15vw, 10rem);
   position: absolute;
   z-index: -1;
   inset: 1px;
   border-radius: inherit;
-  background: var(--gold-rosettes), var(--gold-rosettes);
-  -webkit-mask-image: var(--title-clearance);
-  mask-image: var(--title-clearance);
+  background-image: var(--card-rosette-art), var(--card-rosette-art);
+  background-position: center;
+  background-size: var(--card-rosette-size);
+  -webkit-mask-image: var(--card-rosette-fade);
+  mask-image: var(--card-rosette-fade);
   pointer-events: none;
   content: "";
 }
