@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from adhkar_counters import render_counters, validate_counters
+from sermon_library import read_sermon_library, render_sermon_detail, render_sermon_index
 
 ROOT = Path(__file__).resolve().parent
 ARABIC_SHAHADA = (
@@ -16,13 +17,14 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261130-4"
+REVISION = "20261201-1"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
     "military": "زاد العسكري",
     "quran": "القرآن الكريم",
     "lessons": "الخطب والدروس",
+    "khutbahs": "للأئمة وخطباء الجمعة",
     "hadith": "الأحاديث الصحيحة",
     "faq": "أسئلة وأجوبة شرعية",
     "media": "المحاضرات والتلاوات",
@@ -408,7 +410,8 @@ def render_header(slug, base, root, route_path, locale, *, subsection=False):
 <a class="route-brand" href="{base}" aria-label="{brand_label} · {home_label}"></a>'''
     items = []
     for route in SECTIONS:
-        shape = "" if slug == "home" else icon({"discover": "discover-islam", "military": "daily"}.get(route, route))
+        shape = "" if slug == "home" else icon({"discover": "discover-islam", "military": "daily",
+                                                "khutbahs": "lessons"}.get(route, route))
         selected = f' aria-current="{"location" if subsection else "page"}"' if route == slug else ""
         items.append(f'<a href="{base}{route}/" data-section-link="{route}"{selected}>{shape}<span>{escape(labels[route])}</span></a>')
     links = "\n".join(items)
@@ -446,7 +449,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     style_files = (*STYLES, "adhkar-counter.css") if is_adhkar_detail else STYLES
     styles = "\n".join(f'<link rel="stylesheet" href="{assets}{name}?v={REVISION}">' for name in style_files)
     scripts = []
-    if slug == "contact" or (slug in SECTIONS and slug not in TEMPLATED_SECTIONS and slug not in {"discover", "adhkar", "military"}):
+    if slug == "contact" or (slug in SECTIONS and slug not in TEMPLATED_SECTIONS
+                             and slug not in {"discover", "adhkar", "military", "khutbahs"}):
         scripts.extend(("content.js", "library-content.js"))
     if locale != "ar":
         scripts.append(f"locales/{locale}.js")
@@ -526,6 +530,7 @@ def main():
     if any(language not in languages for language in SITE_LANGUAGES):
         parser.error("Add a Discover Islam guide for every Zad language")
     adhkar = load_adhkar()
+    sermons, verse_texts = read_sermon_library(ROOT / "sermon-content")
     military = {slug: json.loads((ROOT / "military-content" / f"{slug}.json").read_text(encoding="utf-8"))
                 for slug in MILITARY_ROUTES}
     docs = ROOT / "docs"
@@ -550,6 +555,8 @@ def main():
                 body = render_adhkar_index(categories, locale)
             elif slug == "military":
                 body = render_military(locale, military)
+            elif slug == "khutbahs":
+                body = render_sermon_index(sermons, locale, labels, icon)
             elif slug == "prayer":
                 body = render_prayer_template("prayer", locale)
             elif slug in TEMPLATED_SECTIONS:
@@ -558,6 +565,13 @@ def main():
                 body = (f'<div class="wrap" id="sections" data-section="{slug}"></div>\n'
                         f'<noscript><p class="wrap">{escape(labels[slug])} · {escape(labels["library_nojs"])}</p></noscript>')
             outputs[local_docs / slug / "index.html"] = render_page(slug, body, locale=locale)
+        for topic, items in sermons.items():
+            for item in items:
+                slug = item["slug"]
+                body = render_sermon_detail(topic, item, verse_texts, locale, labels)
+                outputs[local_docs / "khutbahs" / slug / "index.html"] = render_page(
+                    "khutbahs", body, locale=locale, subsection_slug=slug, subsection_title=item["title"]
+                )
         for slug, category in categories.items():
             outputs[local_docs / "adhkar" / slug / "index.html"] = render_page(
                 "adhkar", render_adhkar_category(category, locale), locale=locale,

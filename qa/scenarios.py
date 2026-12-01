@@ -111,6 +111,37 @@ def verify_sections(page):
         without_overflow(page)
 
 
+def verify_sermon_library(page):
+    index = page.url
+    library = page.locator("#khutbahs")
+    groups = library.locator(".sermon-group")
+    expect(groups).to_have_count(5)
+    expect(library.locator(".sermon-link")).to_have_count(50)
+    without_overflow(page)
+    for group in groups.all():
+        group_id = group.get_attribute("id")
+        entries = group.locator(".sermon-link")
+        expect(entries).to_have_count(10)
+        library.locator(f'.sermon-topics a[href="#{group_id}"]').click()
+        expect(page).to_have_url(index + "#" + group_id)
+        title = entries.first.inner_text()
+        destination = urljoin(index, entries.first.get_attribute("href"))
+        entries.first.click()
+        expect(page).to_have_url(destination)
+        expect(page.locator("main h1")).to_have_text(title)
+        segments = page.locator(".sermon-segment")
+        expect(segments).to_have_count(2)
+        for segment in segments.all():
+            expect(segment.locator(".sermon-opening")).to_be_visible()
+            expect(segment.locator('a[href^="https://quran.com/"]')).to_be_visible()
+        expect(page.locator(".sermon-pause")).to_be_visible()
+        expect(page.locator(".sermon-dua")).to_be_visible()
+        without_overflow(page)
+        page.locator(".sermon-back").last.click()
+        expect(page).to_have_url(index + "#" + group_id)
+    return {"sermons": 50, "groups_visited": 5}
+
+
 def homepage_transitions(page):
     verify_homepage(page)
     home = page.url
@@ -263,8 +294,10 @@ def guide_history(page):
 
 
 TRANSLATED_HEADINGS = {
-    "": {"en": "Zad", "ur": "زاد", "zh": "Zad", "fr": "Zad", "ar": "زاد"},
+    "": {"en": "Zad", "ur": "زاد", "zh": "Zad", "fr": "Zad", "ar": "زَادٌ"},
     "quran/": {"en": "Quran", "ur": "قرآن کریم", "zh": "古兰经", "fr": "Coran", "ar": "القرآن الكريم"},
+    "khutbahs/": {"en": "For imams and Friday preachers", "ur": "ائمہ اور خطبائے جمعہ کے لیے",
+                 "zh": "伊玛目与主麻讲道者", "fr": "Pour les imams et prédicateurs du vendredi", "ar": "للأئمة وخطباء الجمعة"},
     "adhkar/morning/": {"en": "Morning remembrances", "ur": "صبح کے اذکار", "zh": "晨间赞念",
                         "fr": "Rappels du matin", "ar": "أذكار الصباح"},
     "adhkar/evening/": {"en": "Evening remembrances", "ur": "شام کے اذکار", "zh": "晚间赞念",
@@ -340,8 +373,10 @@ def public_cases(suite, browser, device):
     def visit(section, check, **options):
         return new_visit(browser, section_address(PUBLIC, section), check, **options)
 
-    suite.run("عام | الصورة والجولة التعريفية والتنقل إلى الأقسام الستة عشر من القائمة",
+    suite.run("عام | الصورة والجولة التعريفية والتنقل إلى جميع الأقسام من القائمة",
               lambda: visit("", homepage_transitions, device=device))
+    suite.run("عام | فهرس خطب الجمعة والخطبتان والمصادر والعودة",
+              lambda: visit("khutbahs", verify_sermon_library, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
 
@@ -820,6 +855,8 @@ def local_cases(suite, browser, origin):
 
     run("الصورة والجولة التعريفية والتنقل إلى جميع الأقسام من القائمة",
         homepage_transitions, section="")
+    run("فهرس خطب الجمعة والخطبتان والمصادر والعودة دون JavaScript",
+        verify_sermon_library, section="khutbahs", java_script_enabled=False)
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 
@@ -1266,6 +1303,7 @@ def webkit_public_cases(suite, browser, device):
         ("تبديل لغة الموقع في صفحاتها المترجمة", "", language_navigation),
         ("اللغات والرجوع", "discover", guide_history),
         ("صفحات الأذكار المستقلة والرجوع إلى الفهرس", "adhkar", verify_adhkar_navigation),
+        ("فهرس خطب الجمعة وصفحاتها", "khutbahs", verify_sermon_library),
         ("الفتاوى ومرشحاتها", "faq", faq_filters),
         ("حفظ خطة القراءة", "reading", reading_cycle),
         ("مواقيت الرياض الحية", "prayer", lambda page: check_prayer_time(page, "riyadh")),

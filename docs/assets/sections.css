@@ -1316,3 +1316,175 @@ a.military-card {
   margin: 6px 0 0;
   color: var(--muted);
 }
+
+.sermons,
+.sermon-detail {
+  max-inline-size: 54rem;
+}
+
+.sermon-guide {
+  margin-block: 12px 20px;
+}
+
+.sermon-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: clamp(18px, 3vw, 32px);
+}
+
+.sermon-topics a,
+.sermon-back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--card-glass-edge);
+  border-radius: 12px;
+  color: var(--brand-dark);
+  background-color: var(--card-glass-base);
+  font-weight: 700;
+}
+
+.sermon-topics a {
+  text-decoration: none;
+}
+
+.sermon-topics a:hover,
+.sermon-back:hover {
+  background-color: var(--green-tint);
+}
+
+.sermon-group {
+  margin-block: 0 clamp(22px, 4.5vw, 44px);
+  scroll-margin-block-start: 12px;
+}
+
+.sermon-group h2 {
+  margin-block: 0 10px;
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+}
+
+.sermon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sermon-list .sermon-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 52px;
+  height: 100%;
+  padding: 7px 11px;
+  color: var(--brand-dark);
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: start;
+  text-decoration: none;
+}
+
+.sermon-link:hover,
+.sermon-link:focus-visible {
+  border-color: var(--card-glass-edge-active);
+  background-image: var(--card-glass-hover);
+}
+
+.sermon-link .section-icon {
+  inline-size: 35px;
+  block-size: 35px;
+  border-radius: 10px;
+}
+
+.sermon-note,
+.sermon-topic {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.sermon-detail h1 {
+  text-align: start;
+  font: 700 clamp(1.8rem, 5vw, 3.2rem)/1.55 "Zad Kufi", var(--heading-font);
+}
+
+.sermon-segment {
+  padding: clamp(16px, 4vw, 35px);
+  line-height: 2;
+}
+
+.sermon-segment h2 {
+  margin-block: 0 14px;
+  font: 700 clamp(1.15rem, 3vw, 1.55rem)/1.6 "Zad Kufi", var(--heading-font);
+}
+
+.sermon-opening,
+.sermon-dua {
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.sermon-segment > :last-child {
+  margin-block-end: 0;
+}
+
+.sermon-evidence {
+  margin: 16px 0;
+  padding: 9px 12px 9px 0;
+  border-inline-start: 2px solid var(--card-glass-edge);
+}
+
+.sermon-evidence > p,
+.sermon-evidence .quote {
+  margin: 0;
+}
+
+.sermon-evidence .quote {
+  padding: 0;
+  border: 0;
+  font: 700 clamp(1.25rem, 3vw, 1.6rem)/1.9 "Zad Naskh", serif;
+  text-wrap: pretty;
+}
+
+.sermon-evidence figcaption {
+  margin-block-start: 3px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.sermon-pause {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+}
+
+.sermon-detail > .sermon-back:last-child {
+  margin-block-start: 14px;
+}
+
+@media print {
+  body:has(.sermon-detail) :is(.route-header, .section-footer, .ask-shortcut, .skip, .sermon-back) {
+    display: none;
+  }
+
+  body:has(.sermon-detail) :is(.section-main, .sermon-detail, .sermon-segment) {
+    background: white;
+    color: black;
+    box-shadow: none;
+  }
+
+  body:has(.sermon-detail)::before,
+  .sermon-segment::before { display: none; }
+
+  .sermon-segment {
+    border: 0;
+    padding: 0;
+  }
+
+  .sermon-segment h2 { break-after: avoid; }
+}
