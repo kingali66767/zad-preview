@@ -118,6 +118,7 @@ def verify_sermon_library(page):
     expect(groups).to_have_count(5)
     expect(library.locator(".sermon-link")).to_have_count(50)
     without_overflow(page)
+    second_verses = set()
     for group in groups.all():
         group_id = group.get_attribute("id")
         entries = group.locator(".sermon-link")
@@ -134,8 +135,15 @@ def verify_sermon_library(page):
         for segment in segments.all():
             expect(segment.locator(".sermon-opening")).to_be_visible()
             expect(segment.locator('a[href^="https://quran.com/"]')).to_be_visible()
+            expect(segment.locator(".sermon-closing")).to_be_visible()
+        first_verse, second_verse = segments.locator('a[href^="https://quran.com/"]').evaluate_all(
+            "links => links.map(link => link.href)"
+        )
+        assert first_verse != second_verse and second_verse not in second_verses
+        second_verses.add(second_verse)
         expect(page.locator(".sermon-pause")).to_be_visible()
-        expect(page.locator(".sermon-dua")).to_be_visible()
+        expect(segments.last.locator(".sermon-dua")).to_be_visible()
+        expect(segments.last.locator(".sermon-ruler-dua")).to_contain_text("وَلِيَّ أَمْرِنَا")
         without_overflow(page)
         page.locator(".sermon-back").last.click()
         expect(page).to_have_url(index + "#" + group_id)

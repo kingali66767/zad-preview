@@ -1423,9 +1423,13 @@ a.military-card {
 }
 
 .sermon-opening,
-.sermon-dua {
+.sermon-closing {
   color: var(--brand-dark);
   font-weight: 700;
+}
+
+.sermon-dua {
+  margin-block: 1.2em;
 }
 
 .sermon-segment > :last-child {
@@ -1487,4 +1491,6 @@ a.military-card {
   }
 
   .sermon-segment h2 { break-after: avoid; }
+  .sermon-segment p { orphans: 3; widows: 3; }
+  .sermon-evidence { break-inside: avoid; }
 }

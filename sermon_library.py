@@ -1,4 +1,4 @@
-"""Read and render the short Friday sermons in Zad's library."""
+"""Read and render the Friday sermons in Zad's library."""
 
 import json
 import re
@@ -8,36 +8,46 @@ TOPICS = ("faith", "worship", "ethics", "community", "life")
 VERSE_REFERENCE = re.compile(r"[1-9][0-9]{0,2}:[1-9][0-9]{0,2}")
 HADITH_REFERENCE = re.compile(r"[1-9][0-9]{0,3}[a-z]?")
 COLLECTIONS = {"bukhari", "muslim"}
-SECOND_VERSE = "33:56"
-ALTERNATE_SECOND_VERSE = "3:102"
-
 FIRST_OPENING = (
-    "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ. "
-    "وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. "
+    "إِنَّ الْحَمْدَ لِلَّهِ، نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا. "
+    "مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ. وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، "
+    "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. "
     "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ. "
     "أَمَّا بَعْدُ، فَأُوصِيكُمْ وَنَفْسِي بِتَقْوَى اللَّهِ، فَاتَّقُوا اللَّهَ وَأَطِيعُوهُ."
 )
+FIRST_CLOSING = (
+    "أَقُولُ قَوْلِي هَذَا، وَأَسْتَغْفِرُ اللَّهَ لِي وَلَكُمْ وَلِسَائِرِ الْمُسْلِمِينَ مِنْ كُلِّ ذَنْبٍ، "
+    "فَاسْتَغْفِرُوهُ، إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ."
+)
 SECOND_OPENING = (
-    "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، "
+    "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، نَحْمَدُهُ عَلَى نِعَمِهِ، وَنَسْأَلُهُ الْهُدَى وَالسَّدَادَ. "
+    "وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، "
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ "
     "وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ. أَمَّا بَعْدُ، فَاتَّقُوا اللَّهَ يَا عِبَادَ اللَّهِ، وَالْزَمُوا طَاعَتَهُ."
 )
 SECOND_DUA = (
     "اللَّهُمَّ اغْفِرْ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ، وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ، "
-    "الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. اللَّهُمَّ أَصْلِحْ قُلُوبَنَا وَأَعْمَالَنَا، وَاهْدِنَا لِأَحْسَنِ الْأَخْلَاقِ، "
-    "وَتَقَبَّلْ مِنَّا صَالِحَ الْأَعْمَالِ. وَصَلَّى اللَّهُ وَسَلَّمَ عَلَى نَبِيِّنَا مُحَمَّدٍ."
+    "الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. اللَّهُمَّ أَصْلِحْ قُلُوبَنَا وَأَعْمَالَنَا، وَتَقَبَّلْ مِنَّا صَالِحَ الْأَعْمَالِ. "
+    "اللَّهُمَّ اشْفِ مَرْضَانَا، وَارْحَمْ مَوْتَانَا، وَفَرِّجْ هُمُومَ الْمَكْرُوبِينَ."
+)
+RULER_DUA = (
+    "اللَّهُمَّ وَفِّقْ وَلِيَّ أَمْرِنَا لِمَا تُحِبُّ وَتَرْضَى، وَأَعِنْهُ عَلَى إِقَامَةِ الْعَدْلِ وَرِعَايَةِ مَصَالِحِ الْعِبَادِ، "
+    "وَارْزُقْهُ الْبِطَانَةَ الصَّالِحَةَ النَّاصِحَةَ. اللَّهُمَّ احْفَظْ بِلَادَنَا وَبِلَادَ الْمُسْلِمِينَ، "
+    "وَأَدِمْ عَلَيْنَا نِعْمَةَ الْأَمْنِ، وَأَصْلِحْ أَحْوَالَ الْمُسْلِمِينَ."
+)
+SECOND_CLOSING = (
+    "وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَصَلَّى اللَّهُ وَسَلَّمَ عَلَى نَبِيِّنَا مُحَمَّدٍ، "
+    "وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ."
 )
 FRIDAY_SOURCES = (
     ("https://binbaz.org.sa/fatwas/20822/وجوب-الثناء-على-الله-تعالى%C2%A0والصلاة-على-رسوله-في-خطبتي-الجمعة", "khutbahs_ibnbaz"),
     ("https://sunnah.com/bukhari:928", "khutbahs_sitting_source"),
+    ("https://binbaz.org.sa/fatwas/13981/حكم-الدعاء-في-خطبة-الجمعة", "khutbahs_dua_source"),
 )
 
 
 def read_sermon_library(directory):
     verses = json.loads((directory / "quran-verses.json").read_text(encoding="utf-8"))
-    for reference in (SECOND_VERSE, ALTERNATE_SECOND_VERSE):
-        if not verses.get(reference):
-            raise ValueError(f"Missing sermon verse {reference}")
     groups = {}
     ids = set()
     for topic in TOPICS:
@@ -49,14 +59,19 @@ def read_sermon_library(directory):
             if not re.fullmatch(r"[a-z]+(?:-[a-z0-9]+)+", slug) or slug in ids:
                 raise ValueError(f"Invalid or duplicate sermon slug: {slug}")
             ids.add(slug)
-            verse = item["verse"]
-            first = item["first"]
-            if not VERSE_REFERENCE.fullmatch(verse) or not verses.get(verse):
-                raise ValueError(f"{slug}: verse {verse} is missing or invalid")
-            if (not item["title"].strip() or not isinstance(first, list) or len(first) != 2
-                    or not all(isinstance(p, str) and p.strip() for p in first)
-                    or not item["second"].strip()):
-                raise ValueError(f"{slug}: expected a title and two written khutbahs")
+            for field in ("verse", "second_verse"):
+                reference = item[field]
+                if not VERSE_REFERENCE.fullmatch(reference) or not verses.get(reference):
+                    raise ValueError(f"{slug}: {field} {reference} is missing or invalid")
+            if item["verse"] == item["second_verse"]:
+                raise ValueError(f"{slug}: the two parts need different verse references")
+            if not item["title"].strip() or not item["dua"].strip():
+                raise ValueError(f"{slug}: expected a title and a supplication for the topic")
+            for field, minimum_paragraphs in (("first", 3), ("second", 2)):
+                paragraphs = item[field]
+                if (not isinstance(paragraphs, list) or len(paragraphs) < minimum_paragraphs
+                        or not all(isinstance(p, str) and p.strip() for p in paragraphs)):
+                    raise ValueError(f"{slug}: expected {minimum_paragraphs} or more paragraphs in {field}")
             hadith = item.get("hadith")
             if hadith and (hadith["collection"] not in COLLECTIONS or not HADITH_REFERENCE.fullmatch(hadith["number"])
                            or not hadith["quote"].strip()):
@@ -125,8 +140,10 @@ def render_sermon_detail(topic, item, verses, locale, labels):
 <figcaption><span lang="{locale}" dir="auto">{source}</span></figcaption>
 </figure>{explanation}'''
 
-    paragraphs = "".join(f"<p>{escape(p)}</p>" for p in item["first"])
-    second_verse = ALTERNATE_SECOND_VERSE if item["verse"] == SECOND_VERSE else SECOND_VERSE
+    first_lead, first_context, *first_body = item["first"]
+    second_lead, *second_body = item["second"]
+    first_paragraphs = "\n".join(f"<p>{escape(p)}</p>" for p in first_body)
+    second_paragraphs = "\n".join(f"<p>{escape(p)}</p>" for p in second_body)
     original_language = (f'<p class="sermon-note">{escape(labels["khutbahs_arabic"])}</p>' if locale != "ar" else "")
     return f'''<section class="wrap sermon-detail" aria-labelledby="sermon-heading">
 <a class="sermon-back" href="../#sermons-{topic}">{escape(labels["khutbahs_back"])}</a>
@@ -136,18 +153,26 @@ def render_sermon_detail(topic, item, verses, locale, labels):
 <article class="card sermon-segment" lang="ar" dir="rtl" aria-labelledby="sermon-first">
 <h2 id="sermon-first">الخطبة الأولى</h2>
 <p class="sermon-opening">{FIRST_OPENING}</p>
+<p>{escape(first_lead)}</p>
 {verse_markup(item["verse"])}
-{paragraphs}
+<p>{escape(first_context)}</p>
 {hadith_markup()}
-<p>أقولُ قولي هذا وأستغفرُ اللهَ لي ولكم، فاستغفروهُ إنَّه هو الغفورُ الرحيمُ.</p>
+{first_paragraphs}
+<p class="sermon-closing">{FIRST_CLOSING}</p>
 </article>
 <p class="sermon-pause" lang="ar" dir="rtl" role="note">يجلسُ الخطيبُ جلسةً خفيفةً بينَ الخطبتين.</p>
 <article class="card sermon-segment" lang="ar" dir="rtl" aria-labelledby="sermon-second">
 <h2 id="sermon-second">الخطبة الثانية</h2>
 <p class="sermon-opening">{SECOND_OPENING}</p>
-{verse_markup(second_verse)}
-<p>{escape(item["second"])}</p>
-<p class="sermon-dua">{SECOND_DUA}</p>
+<p>{escape(second_lead)}</p>
+{verse_markup(item["second_verse"])}
+{second_paragraphs}
+<div class="sermon-dua">
+<p>{escape(item["dua"])}</p>
+<p>{SECOND_DUA}</p>
+<p class="sermon-ruler-dua">{RULER_DUA}</p>
+</div>
+<p class="sermon-closing">{SECOND_CLOSING}</p>
 </article>
 <a class="sermon-back" href="../#sermons-{topic}">{escape(labels["khutbahs_back"])}</a>
 </section>'''

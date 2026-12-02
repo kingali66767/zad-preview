@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sermon_library import ALTERNATE_SECOND_VERSE, SECOND_VERSE, TOPICS
+from sermon_library import TOPICS
 
 
 def main():
@@ -17,10 +17,10 @@ def main():
     data = json.loads(args.source.read_text(encoding="utf-8"))["verses"]
     source = {verse["verse_key"]: verse["text_uthmani"] for verse in data}
     directory = ROOT / "sermon-content"
-    references = {SECOND_VERSE, ALTERNATE_SECOND_VERSE}
+    references = set()
     for topic in TOPICS:
         sermons = json.loads((directory / f"{topic}.json").read_text(encoding="utf-8"))
-        references.update(sermon["verse"] for sermon in sermons)
+        references.update(sermon[field] for sermon in sermons for field in ("verse", "second_verse"))
     missing = references - source.keys()
     if missing:
         parser.error(f"Missing Qur'an verse keys: {', '.join(sorted(missing))}")
