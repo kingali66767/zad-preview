@@ -117,8 +117,15 @@ def verify_sermon_library(page):
     groups = library.locator(".sermon-group")
     expect(groups).to_have_count(5)
     expect(library.locator(".sermon-link")).to_have_count(50)
+    guide = library.locator(".sermon-guide")
+    guide.locator("summary").click()
+    links = guide.locator('a[href^="https://www.alukah.net/"]')
+    expect(links).to_have_count(2)
+    expect(links.first).to_be_visible()
+    expect(links.last).to_be_visible()
     without_overflow(page)
     second_verses = set()
+    openings = set()
     for group in groups.all():
         group_id = group.get_attribute("id")
         entries = group.locator(".sermon-link")
@@ -132,6 +139,11 @@ def verify_sermon_library(page):
         expect(page.locator("main h1")).to_have_text(title)
         segments = page.locator(".sermon-segment")
         expect(segments).to_have_count(2)
+        praise = segments.first.locator(".sermon-opening .sermon-praise")
+        expect(praise).to_be_visible()
+        topical_opening = praise.inner_text().strip()
+        assert topical_opening and topical_opening not in openings
+        openings.add(topical_opening)
         for segment in segments.all():
             expect(segment.locator(".sermon-opening")).to_be_visible()
             expect(segment.locator('a[href^="https://quran.com/"]')).to_be_visible()

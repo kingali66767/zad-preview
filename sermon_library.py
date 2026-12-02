@@ -8,8 +8,8 @@ TOPICS = ("faith", "worship", "ethics", "community", "life")
 VERSE_REFERENCE = re.compile(r"[1-9][0-9]{0,2}:[1-9][0-9]{0,2}")
 HADITH_REFERENCE = re.compile(r"[1-9][0-9]{0,3}[a-z]?")
 COLLECTIONS = {"bukhari", "muslim"}
-FIRST_OPENING = (
-    "إِنَّ الْحَمْدَ لِلَّهِ، نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا. "
+FIRST_OPENING_AFTER_PRAISE = (
+    "نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَمِنْ سَيِّئَاتِ أَعْمَالِنَا. "
     "مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ، وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ. وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، "
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. "
     "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ. "
@@ -44,6 +44,10 @@ FRIDAY_SOURCES = (
     ("https://sunnah.com/bukhari:928", "khutbahs_sitting_source"),
     ("https://binbaz.org.sa/fatwas/13981/حكم-الدعاء-في-خطبة-الجمعة", "khutbahs_dua_source"),
 )
+ORATORY_SOURCES = (
+    ("https://www.alukah.net/triqi/1134/109785/أجزاء-خطبة-الجمعة/", "khutbahs_alukah_structure"),
+    ("https://www.alukah.net/eleid/1/8008/مقدمة-الخطبة-وخاتمتها/", "khutbahs_alukah_opening"),
+)
 
 
 def read_sermon_library(directory):
@@ -65,8 +69,9 @@ def read_sermon_library(directory):
                     raise ValueError(f"{slug}: {field} {reference} is missing or invalid")
             if item["verse"] == item["second_verse"]:
                 raise ValueError(f"{slug}: the two parts need different verse references")
-            if not item["title"].strip() or not item["dua"].strip():
-                raise ValueError(f"{slug}: expected a title and a supplication for the topic")
+            for field in ("title", "praise", "dua"):
+                if not isinstance(item.get(field), str) or not item[field].strip():
+                    raise ValueError(f"{slug}: expected nonempty {field} text")
             for field, minimum_paragraphs in (("first", 3), ("second", 2)):
                 paragraphs = item[field]
                 if (not isinstance(paragraphs, list) or len(paragraphs) < minimum_paragraphs
@@ -90,7 +95,7 @@ def render_sermon_index(groups, locale, labels, icon):
         total = total.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
     intro = escape(labels["khutbahs_intro"].format(count=total))
     topics = "".join(f'<a href="#sermons-{topic}">{escape(labels[f"khutbahs_{topic}"])}</a>' for topic in groups)
-    sources = " ".join(reference_link(href, labels[key]) for href, key in FRIDAY_SOURCES)
+    sources = " ".join(reference_link(href, labels[key]) for href, key in (*ORATORY_SOURCES, *FRIDAY_SOURCES))
     groups_markup = []
     for topic, items in groups.items():
         entries = "\n".join(
@@ -109,6 +114,7 @@ def render_sermon_index(groups, locale, labels, icon):
 {original_language}
 <details class="prayer-note sermon-guide">
 <summary>{escape(labels["khutbahs_method"])}</summary>
+<p>{escape(labels["khutbahs_oratory"])}</p>
 <p>{escape(labels["khutbahs_method_intro"])}</p>
 <div class="references">{sources}</div>
 </details>
@@ -152,7 +158,7 @@ def render_sermon_detail(topic, item, verses, locale, labels):
 {original_language}
 <article class="card sermon-segment" lang="ar" dir="rtl" aria-labelledby="sermon-first">
 <h2 id="sermon-first">الخطبة الأولى</h2>
-<p class="sermon-opening">{FIRST_OPENING}</p>
+<p class="sermon-opening"><span class="sermon-praise">{escape(item["praise"])}</span> {FIRST_OPENING_AFTER_PRAISE}</p>
 <p>{escape(first_lead)}</p>
 {verse_markup(item["verse"])}
 <p>{escape(first_context)}</p>
