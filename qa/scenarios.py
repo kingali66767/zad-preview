@@ -200,6 +200,27 @@ def verify_printing(page):
     without_overflow(page)
 
 
+def verify_weekly_feature(page):
+    site = page.url
+    feature = page.locator("#weekly-feature")
+    expect(feature).to_be_visible()
+    items = feature.locator("[data-weekly-item]")
+    expect(items).to_have_count(8)
+    shown = items.filter(visible=True)
+    for index, instant in enumerate((datetime(2026, 11, 28, 21, tzinfo=timezone.utc),
+                                    datetime(2026, 12, 5, 21, tzinfo=timezone.utc))):
+        page.clock.set_fixed_time(instant)
+        page.reload(wait_until="domcontentloaded")
+        expect(shown).to_have_count(1)
+        expect(items.nth(index)).to_be_visible()
+        expect(shown.locator('a[href^="https://"]')).to_be_visible()
+        without_overflow(page)
+    target = urljoin(site, shown.locator("a.site-tour-action").get_attribute("href"))
+    shown.locator("a.site-tour-action").click()
+    expect(page).to_have_url(target)
+    expect(page.locator("main h1")).to_be_visible()
+
+
 def homepage_transitions(page):
     verify_homepage(page)
     home = page.url
@@ -437,6 +458,8 @@ def public_cases(suite, browser, device):
               lambda: visit("khutbahs", verify_sermon_library, device=device))
     suite.run("عام | طباعة الخطبة واختيار محاضرة واحدة",
               lambda: visit("", verify_printing, device=device))
+    suite.run("عام | عرض مادة زاد الأسبوع وفتح رابطها",
+              lambda: visit("", verify_weekly_feature, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
 
@@ -918,6 +941,8 @@ def local_cases(suite, browser, origin):
     run("فهرس خطب الجمعة والخطبتان والمصادر والعودة دون JavaScript",
         verify_sermon_library, section="khutbahs", java_script_enabled=False)
     run("طباعة الخطبة واختيار محاضرة واحدة", verify_printing, section="")
+    run("تبدّل مادة زاد الأسبوع عند بداية الأسبوع بتوقيت السعودية",
+        verify_weekly_feature, section="")
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 

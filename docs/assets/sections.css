@@ -1489,6 +1489,49 @@ a.military-card {
   margin-block-start: 14px;
 }
 
+.weekly-feature {
+  inline-size: min(73rem, calc(100% - 32px));
+  margin-block: 0 clamp(32px, 5vw, 65px);
+  padding: clamp(16px, 4vw, 34px);
+  border: 1px solid var(--card-glass-edge);
+  border-radius: var(--glass-radius);
+  background: var(--card-glass-glaze) var(--card-glass-base);
+  box-shadow: var(--card-glass-depth);
+}
+
+.weekly-feature h2 {
+  margin-block: 0 .5em;
+  color: var(--brand-dark);
+  font-size: 1.1rem;
+}
+
+.weekly-feature h3 {
+  margin-block: 0 .25em;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.weekly-feature-item p {
+  max-inline-size: 65ch;
+  margin-block: .45em .8em;
+}
+
+.weekly-feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.weekly-feature-links a {
+  min-block-size: 44px;
+  align-content: center;
+  text-underline-offset: .2em;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .weekly-feature { background: var(--white); }
+}
+
 @media print {
   body:has(.sermon-detail, #media) :is(.route-header, .section-footer, .ask-shortcut, .skip, .sermon-actions, .sermon-back, .print-action) {
     display: none;
@@ -1535,4 +1578,41 @@ a.military-card {
     font-size: .85em;
     line-height: 1.4;
   }
+}
+
+.material-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block-start: 12px;
+  gap: 6px 10px;
+}
+
+[data-share-controls] > .material-share { margin-block-start: 0; }
+
+.material-share-button {
+  min-block-size: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--card-glass-edge);
+  border-radius: 12px;
+  background: var(--card-glass-base);
+  color: var(--brand-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.material-share-button:hover { background: var(--green-tint); }
+.material-share-status { color: var(--muted); font-size: .92rem; }
+.material-share-field { flex-basis: 100%; min-inline-size: 0; }
+[data-share-title] { scroll-margin-block-start: 12px; }
+
+@media screen {
+  :is([data-share-title]:target, [data-share-active]) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+@media print {
+  .material-share { display: none; }
 }

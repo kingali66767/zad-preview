@@ -8,6 +8,8 @@ nav_label	أقسام زاد	Zad sections	زاد کے شعبے	Zad 栏目	Rubriqu
 language	اللغة	Language	زبان	语言	Langue
 skip	تجاوز إلى المحتوى	Skip to content	مواد پر جائیں	跳至内容	Aller au contenu
 preview_identity	زاد · النسخة التجريبية	Zad · Preview	زاد · آزمائشی نسخہ	Zad · 预览版	Zad · Version de démonstration
+weekly_title	زاد الأسبوع	This week on Zad	اس ہفتے کا زاد	本周精选	Cette semaine sur Zad
+weekly_open	اقرأ المادة	Read the material	مزید پڑھیں	阅读内容	Lire le contenu
 quran	القرآن الكريم	The Qur’an	قرآنِ کریم	《古兰经》	Le Coran
 lessons	الخطب والدروس	Sermons and lessons	خطبات اور دروس	讲道与课程	Sermons et cours
 hadith	الأحاديث الصحيحة	Authentic hadith	صحیح احادیث	可靠圣训	Hadiths authentiques
@@ -164,3 +166,8 @@ khutbahs_sitting_source	الجلوس بين الخطبتين · صحيح الب�
 khutbahs_dua_source	الشيخ ابن باز في الدعاء في خطبة الجمعة	Ibn Baz on supplication in the Friday sermon	خطبۂ جمعہ میں دعا پر شیخ ابن باز	伊本·巴兹论主麻讲道中的祈祷	Ibn Baz sur les invocations dans le sermon du vendredi
 khutbahs_back	العودة إلى قائمة الخطب	Back to the sermon list	خطبوں کی فہرست پر واپس جائیں	返回讲道列表	Retour à la liste des sermons
 khutbahs_arabic	نص الخطبة بالعربية.	The sermon text is in Arabic.	خطبے کا متن عربی میں ہے۔	讲道正文为阿拉伯语。	Le texte du sermon est en arabe.
+share_copy	نسخ الرابط	Copy link	لنک کاپی کریں	复制链接	Copier le lien
+share_item	نسخ رابط {name}	Copy link to {name}	{name} کا لنک کاپی کریں	复制{name}的链接	Copier le lien vers {name}
+share_address	رابط المادة	Link to this item	اس مواد کا لنک	此条目的链接	Lien vers ce contenu
+share_copied	تم نسخ الرابط.	Link copied.	لنک کاپی ہو گیا۔	链接已复制。	Lien copié.
+share_manual	انسخ الرابط المحدد.	Copy the selected link.	منتخب لنک کاپی کریں۔	请复制已选中的链接。	Copiez le lien sélectionné.

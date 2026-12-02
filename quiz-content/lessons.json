@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "wudu-verse": "https://quran.com/5/6",
+    "uthman-wudu": "https://sunnah.com/bukhari:159",
+    "prayer-actions": "https://sunnah.com/bukhari:757",
+    "fatihah": "https://sunnah.com/bukhari:756"
+  },
+  "lessons": {
+    "wudu": [
+      { "id": "arms", "correct": 1, "source": "wudu-verse" },
+      { "id": "head", "correct": 0, "source": "wudu-verse" },
+      { "id": "first-wash", "correct": 2, "source": "uthman-wudu" }
+    ],
+    "prayer": [
+      { "id": "bowing", "correct": 2, "source": "prayer-actions" },
+      { "id": "sitting", "correct": 1, "source": "prayer-actions" },
+      { "id": "recitation", "correct": 0, "source": "fatihah" }
+    ]
+  }
+}

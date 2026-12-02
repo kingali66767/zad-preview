@@ -140,6 +140,7 @@ function browseFatwas() {
   fatwaList.replaceChildren();
   for (const entry of items) {
     const item = document.createElement("li");
+    item.id = `material-fatwa-${entry.id}`;
     const source = document.createElement("a");
     const author = document.createElement("small");
     source.textContent = entry.title;
@@ -148,12 +149,25 @@ function browseFatwas() {
     source.href = entry.url;
     author.textContent = sourceDescription(entry);
     item.append(source, author);
+    addMaterialShare(item, entry.title);
     fatwaList.append(item);
   }
   fatwaCount.textContent = items.length
     ? new Intl.NumberFormat(askLocale === "ar" ? "ar-SA" : askLocale).format(items.length) +
       " " + askMessage("resultCount", "نتيجة من المصادر الأصلية")
     : askMessage("empty", "لا توجد فتاوى في هذا الاختيار. يمكنك تغيير العالم أو الموضوع.");
+}
+
+function openSharedFatwa() {
+  const fragment = location.hash.slice(1);
+  if (!fragment.startsWith("material-fatwa-")) return;
+  if (!fatwaSources.some(entry => `material-fatwa-${entry.id}` === fragment)) return;
+  if (!document.getElementById(fragment)) {
+    fatwaScholar.value = "";
+    fatwaCategory.value = "";
+    browseFatwas();
+  }
+  revealMaterialTarget();
 }
 
 fatwaScholar.add(new Option(askMessage("scholars", "جميع العلماء"), ""));
@@ -165,6 +179,8 @@ for (const category of new Set(fatwaSources.map(entry => entry.category))) {
 fatwaScholar.addEventListener("change", browseFatwas);
 fatwaCategory.addEventListener("change", browseFatwas);
 browseFatwas();
+window.addEventListener("hashchange", openSharedFatwa);
+openSharedFatwa();
 
 const scholarNames = {
   "ibn-baz": ["ابن باز", "بن باز", "عبد العزيز باز", "عبدالعزيز باز", "ibn baz", "bin baz"],

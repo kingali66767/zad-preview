@@ -232,7 +232,7 @@ def verify_homepage(page):
     expect(page.locator("#sections, #section-launcher, .launcher-link, " +
                         ", ".join(f"#{section}" for section in SECTIONS))).to_have_count(0)
     links_outside_menu = page.locator("a[href]").evaluate_all(
-        "links => links.filter(link => !link.closest('header #nav, #site-tour, .military-shortcut, #home-prayer')).map(link => link.href)"
+        "links => links.filter(link => !link.closest('header #nav, #site-tour, .military-shortcut, #home-prayer, #weekly-feature')).map(link => link.href)"
     )
     destinations = {urljoin(page.url, section + "/") for section in SECTIONS}
     assert not destinations.intersection(links_outside_menu), links_outside_menu

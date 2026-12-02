@@ -1,0 +1,53 @@
+{
+  "interface": {
+    "intro": "Choose an answer for each question, then review the explanations and sources.",
+    "answer": "Answer and source",
+    "check": "Check your answers",
+    "reset": "Try again",
+    "score": "You got {correct} out of {total} correct.",
+    "correct": "Your answer is correct.",
+    "incorrect": "Your answer was incorrect. See the source below."
+  },
+  "titles": {
+    "wudu": "Wudu quiz",
+    "prayer": "Quiz on a unit of prayer"
+  },
+  "sources": {
+    "wudu-verse": "Quran 5:6 · Al-Ma’idah",
+    "uthman-wudu": "Sahih al-Bukhari 159",
+    "prayer-actions": "Sahih al-Bukhari 757",
+    "fatihah": "Sahih al-Bukhari 756"
+  },
+  "questions": {
+    "arms": {
+      "prompt": "How far does the Quranic verse on wudu say to wash the arms?",
+      "options": ["To the wrists", "To the elbows", "To the shoulders"],
+      "explanation": "The verse specifies washing the arms up to the elbows. When performing wudu, wash the arms including the elbows."
+    },
+    "head": {
+      "prompt": "What does the Quranic verse on wudu prescribe for the head?",
+      "options": ["Wipe the head", "Wash the head", "Wash the face in place of wiping the head"],
+      "explanation": "The verse instructs us to wipe the head. It lists washing the face as a separate action."
+    },
+    "first-wash": {
+      "prompt": "What did Uthman wash first when demonstrating wudu in the hadith?",
+      "options": ["His face", "His feet", "His hands"],
+      "explanation": "Uthman washed his hands before rinsing his mouth and nose. He then washed his face."
+    },
+    "bowing": {
+      "prompt": "How does the hadith describe bowing and rising from it during prayer?",
+      "options": ["Rise immediately after bowing", "Go straight from bowing to prostration", "Pause until steady while bowing, then rise until standing upright"],
+      "explanation": "The Prophet taught the man to bow and settle in that position, then rise and stand upright."
+    },
+    "sitting": {
+      "prompt": "What does a person praying do between the two prostrations?",
+      "options": ["Stand up", "Sit until steady", "Go into the bowing position"],
+      "explanation": "The Prophet instructed the person praying to rise from prostration until seated and steady."
+    },
+    "recitation": {
+      "prompt": "Which surah does the hadith call the Opening of the Book when referring to recitation in prayer?",
+      "options": ["Al-Fatihah", "Al-Ikhlas", "Al-Baqarah"],
+      "explanation": "The Opening of the Book is another name for Surah al-Fatihah, which the Prophet names in this hadith about recitation in prayer."
+    }
+  }
+}

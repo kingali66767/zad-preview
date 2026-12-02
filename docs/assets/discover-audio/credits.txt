@@ -1,0 +1,18 @@
+Shahadah pronunciation by iSurrender, Wikimedia Commons.
+Source: https://commons.wikimedia.org/wiki/File:Shahadah.ogg
+Licence: Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+Zad converted the Commons Ogg recording to MP3. The converted recording is distributed under the same licence.
+
+Prayers during bowing and prostration and between the two prostrations were recorded by Muhammad Jumah for OpenDua.
+OpenDua dataset v0.0.4, by Ihsan Labs at the Human Development Fund, based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani.
+Ruku: https://audio.opendua.org/hisn/v0.0.2/OD-033.mp3
+Sujud: https://audio.opendua.org/hisn/v0.0.2/OD-041.mp3
+Between prostrations: https://audio.opendua.org/hisn/v0.0.2/OD-048.mp3
+Licence: Creative Commons Attribution 4.0 International.
+https://opendua.org/licence/audio
+https://creativecommons.org/licenses/by/4.0/
+
+Al-Fatihah is streamed unchanged from Way2Quran in the recitation of Mahmoud Khalil Al Hosary (Hafs 'an 'Asim).
+https://way2quran.com/ar/reciters/mahmoud-khalil-al-hosary
+https://way2quran.com/en/api-terms

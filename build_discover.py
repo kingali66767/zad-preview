@@ -4,11 +4,15 @@ import argparse
 import csv
 import json
 import re
+from collections import Counter
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from adhkar_counters import render_counters, validate_counters
+from discover_audio import RECITATION_ORIGIN, render_prayer_audio, render_shahada_audio
+from quiz_library import load_quizzes, render_quizzes
 from sermon_library import read_sermon_library, render_sermon_detail, render_sermon_index
 
 ROOT = Path(__file__).resolve().parent
@@ -17,7 +21,7 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261202-3"
+REVISION = "20261202-4"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -88,7 +92,7 @@ def item_list(items, ordered=False):
     return f"<{tag}>" + "".join(f"<li>{escape(item)}</li>" for item in items) + f"</{tag}>"
 
 
-def render_language(code, data, *, opened=False):
+def render_language(code, data, *, opened=False, assets="../assets/"):
     prefix = f"discover-{code}"
     about = data["about"]
     pillars = data["pillars"]
@@ -163,6 +167,7 @@ def render_language(code, data, *, opened=False):
 <h5>{escape(practice["title"])}</h5>
 <p>{escape(practice["intro"])}</p>
 <ol class="shahada-lines">{"".join(lines)}</ol>
+{render_shahada_audio(code, assets)}
 <p>{escape(shahada["next"])}</p>
 {references([("https://sunnah.com/bukhari:8", "Sahih al-Bukhari 8"), (quran("2/256"), "Qur’an 2:256")])}
 </section>
@@ -188,6 +193,7 @@ def render_language(code, data, *, opened=False):
 <h4>{escape(prayer["title"])}</h4>
 <p>{escape(prayer["intro"])}</p>
 {item_list(prayer["items"], ordered=True)}
+{render_prayer_audio(code, assets, quran("1"))}
 {references([("https://sunnah.com/bukhari:757", "Sahih al-Bukhari 757"), ("https://sunnah.com/bukhari:831", "Sahih al-Bukhari 831"), ("https://sunnah.com/muslim:582", "Sahih Muslim 582")])}
 </section>
 <section id="{prefix}-daily-life">
@@ -214,7 +220,8 @@ def render_guide(languages, locale="ar"):
         link(f"#discover-{code}", locale["name"], f' lang="{code}" dir="{locale["direction"]}"')
         for code, locale in editions.items()
     )
-    content = "".join(render_language(code, data, opened=code == locale) for code, data in editions.items())
+    assets = "../assets/" if locale == "ar" else "../../assets/"
+    content = "".join(render_language(code, data, opened=code == locale, assets=assets) for code, data in editions.items())
     languages_nav = f'<nav class="discover-languages" aria-label="{escape(guide["language"])}">{switch}</nav>' if locale == "ar" else ""
     return f'''<details class="wrap discover discover-section" id="discover-islam" open>
 <summary><span class="zad-icon" data-icon="discover-islam" aria-hidden="true"></span> {escape(guide["title"])}</summary>
@@ -248,7 +255,40 @@ def render_prayer_template(name, locale):
             .replace("{{qibla}}", render_template("qibla", locale)))
 
 
-def render_home(locale, border_title, categories):
+def load_weekly():
+    with (ROOT / "weekly-content.tsv").open(encoding="utf-8", newline="") as source:
+        rows = list(csv.DictReader(source, delimiter="\t"))
+    if not rows:
+        raise ValueError("Add at least one featured item in weekly-content.tsv")
+    for row in rows:
+        if not all(row.values()) or None in row or not re.fullmatch(r"(?:[a-z]+(?:-[a-z]+)*/)+", row["route"]):
+            raise ValueError("Each featured item needs a site route, a source and text in every language")
+        address = urlsplit(row["source"])
+        if address.scheme != "https" or not address.hostname or address.username or address.password:
+            raise ValueError(f"Invalid source for featured item: {row['source']}")
+    return rows
+
+
+def render_weekly(rows, locale):
+    labels = INTERFACE[locale]
+    items = []
+    for index, row in enumerate(rows):
+        reference = source_caption(locale, row["source"], row["source_title"])
+        items.append(f'''<article class="weekly-feature-item" data-weekly-item{'' if index == 0 else ' hidden'}>
+<h3>{escape(row[f"{locale}_title"])}</h3>
+<p>{escape(row[f"{locale}_text"])}</p>
+<div class="weekly-feature-links">
+{link(row["route"], labels["weekly_open"], ' class="site-tour-action"')}
+{link(row["source"], reference)}
+</div>
+</article>''')
+    return f'''<section class="wrap weekly-feature" id="weekly-feature" aria-labelledby="weekly-heading">
+<h2 id="weekly-heading">{escape(labels["weekly_title"])}</h2>
+{"".join(items)}
+</section>'''
+
+
+def render_home(locale, border_title, categories, weekly):
     root = "" if locale == "ar" else "../"
     labels = INTERFACE[locale]
     title_brand, title_platform = ("زَادٌ", "مِنَصَّةُ التَّوْعِيَةِ الدِّينِيَّةِ") if locale == "ar" else (labels["brand"], labels["platform"])
@@ -258,7 +298,19 @@ def render_home(locale, border_title, categories):
                         morning_shortcut=categories["morning"]["title"], evening_shortcut=categories["evening"]["title"])
         .replace("{{home_prayer}}", render_prayer_template("home-prayer", locale)),
         render_template("home-tour", locale),
+        render_weekly(weekly, locale),
     ))
+
+
+def material_ids(items, scope):
+    counts = Counter()
+    result = []
+    for item in items:
+        title = item["title"]
+        key = f"{scope}\0{title}\0{counts[title]}"
+        counts[title] += 1
+        result.append(f"material-{scope}-{sha256(key.encode()).hexdigest()[:12]}")
+    return result
 
 
 def load_adhkar():
@@ -279,7 +331,10 @@ def load_adhkar():
                     source = urlsplit(href)
                     if source.scheme != "https" or not source.hostname or source.username or source.password:
                         raise ValueError(f"Invalid source URL in {slug}: {href}")
-            categories[slug] = {**category, "items": items}
+            item_ids = material_ids(items, f"dhikr-{slug}")
+            categories[slug] = {**category, "items": [
+                {**item, "share_id": item_id} for item, item_id in zip(items, item_ids, strict=True)
+            ]}
     if not categories:
         raise ValueError("Add categories in adhkar-content before building the site")
     return categories
@@ -324,7 +379,7 @@ def render_adhkar_card(item, locale, category_slug):
     meaning = f'<p class="quote-meaning"><strong>{escape(INTERFACE[locale]["meaning"])}</strong> {escape(item["meaning"])}</p>' if item.get("meaning") else ""
     note = f'<p>{escape(item["text"])}</p>' if item.get("text") else ""
     references = " ".join(link(href, source_caption(locale, href, label)) for label, href in item["links"])
-    return f'''<article class="card adhkar-card">
+    return f'''<article class="card adhkar-card" id="{escape(item["share_id"])}" data-share-title="{escape(item["title"])}">
 <h2>{escape(item["title"])}</h2>
 {repeat}{quotation}{meaning}{note}
 {render_counters(item, locale, category_slug)}
@@ -377,9 +432,11 @@ def render_military(locale, content, subsection=None):
         group = groups[subsection]
         title, intro = group["title"], group["intro"]
         cards = []
-        for item in group["items"]:
+        ids = material_ids(content[subsection]["ar"]["items"], f"military-{subsection}")
+        for item, ident in zip(group["items"], ids, strict=True):
             references = "".join(link(url, label) for label, url in item["links"])
-            cards.append(f'<article class="military-card"><h2>{escape(item["title"])}</h2>'
+            cards.append(f'<article class="military-card" id="{ident}" data-share-title="{escape(item["title"])}">'
+                         f'<h2>{escape(item["title"])}</h2>'
                          f'<p>{escape(item["text"])}</p><div class="references">{references}</div></article>')
     else:
         title, intro = labels["military"], labels["military_intro"]
@@ -447,6 +504,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     alternates = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{language_href(root, code, route_path)}">' for code in SITE_LANGUAGES)
     is_adhkar_detail = slug == "adhkar" and subsection_slug is not None
     style_files = (*STYLES, "adhkar-counter.css") if is_adhkar_detail else STYLES
+    if slug == "worship":
+        style_files = (*style_files, "quiz.css")
     styles = "\n".join(f'<link rel="stylesheet" href="{assets}{name}?v={REVISION}">' for name in style_files)
     scripts = []
     if slug == "contact" or (slug in SECTIONS and slug not in TEMPLATED_SECTIONS
@@ -455,6 +514,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     if locale != "ar":
         scripts.append(f"locales/{locale}.js")
     scripts.append("site.js")
+    if slug == "worship":
+        scripts.append("quizzes.js")
     if slug in {"home", "prayer"}:
         scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js", "qibla.js"))
     if slug == "ask":
@@ -467,6 +528,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
         script_tags.append(f'<script{attributes} src="{assets}{name}?v={REVISION}" defer></script>')
     scripts_markup = "\n".join(script_tags)
     capabilities = "connect-src https://api.aladhan.com; " if slug in {"home", "prayer"} else ""
+    if slug == "discover":
+        capabilities += f"media-src 'self' {RECITATION_ORIGIN}; "
     ask_connections = "https://binbaz.org.sa"
     if slug == "ask" and ASK_AGENT_ENDPOINT:
         endpoint = urlsplit(ASK_AGENT_ENDPOINT)
@@ -530,6 +593,8 @@ def main():
     if any(language not in languages for language in SITE_LANGUAGES):
         parser.error("Add a Discover Islam guide for every Zad language")
     adhkar = load_adhkar()
+    quizzes = load_quizzes(ROOT / "quiz-content", SITE_LANGUAGES)
+    weekly = load_weekly()
     sermons, verse_texts = read_sermon_library(ROOT / "sermon-content")
     military = {slug: json.loads((ROOT / "military-content" / f"{slug}.json").read_text(encoding="utf-8"))
                 for slug in MILITARY_ROUTES}
@@ -546,7 +611,7 @@ def main():
             outputs[docs / "assets" / "locales" / f"{locale}.js"] = (
                 '"use strict";\nconst zadLocale = ' + json.dumps(local_library, ensure_ascii=False, separators=(",", ":")) + ";\n"
             )
-        home = render_home(locale, military["southern-border"][locale]["title"], categories)
+        home = render_home(locale, military["southern-border"][locale]["title"], categories, weekly)
         outputs[local_docs / "index.html"] = render_page("home", home, locale=locale)
         for slug in SECTIONS:
             if slug == "discover":
@@ -564,6 +629,8 @@ def main():
             else:
                 body = (f'<div class="wrap" id="sections" data-section="{slug}"></div>\n'
                         f'<noscript><p class="wrap">{escape(labels[slug])} · {escape(labels["library_nojs"])}</p></noscript>')
+                if slug == "worship":
+                    body += "\n" + render_quizzes(quizzes[locale], locale)
             outputs[local_docs / slug / "index.html"] = render_page(slug, body, locale=locale)
         for topic, items in sermons.items():
             for item in items:

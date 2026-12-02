@@ -39,6 +39,51 @@ function element(tag, text, className) {
   return node;
 }
 
+function materialFragment(section, key) {
+  let hash = 0x811c9dc5;
+  for (const character of String(key).normalize("NFC")) {
+    hash = Math.imul(hash ^ character.codePointAt(0), 0x01000193);
+  }
+  return `material-${section}-${(hash >>> 0).toString(16).padStart(8, "0")}`;
+}
+
+function addMaterialShare(target, title) {
+  target.dataset.shareTitle = title;
+  const actions = element("div", null, "material-share");
+  const button = element("button", siteText("share_copy", "نسخ الرابط"), "material-share-button");
+  button.type = "button";
+  button.setAttribute("aria-label", siteText("share_item", "نسخ رابط {name}", {name: title}));
+  const feedback = element("span", null, "material-share-status");
+  feedback.setAttribute("role", "status");
+  const field = element("input", null, "material-share-field");
+  field.type = "text";
+  field.readOnly = true;
+  field.dir = "ltr";
+  field.hidden = true;
+  field.setAttribute("aria-label", siteText("share_address", "رابط المادة"));
+
+  button.addEventListener("click", async () => {
+    const address = new URL(location.href);
+    address.search = "";
+    address.hash = target.id;
+    feedback.textContent = "";
+    try {
+      await navigator.clipboard.writeText(address.href);
+      field.hidden = true;
+      feedback.textContent = siteText("share_copied", "تم نسخ الرابط.");
+    } catch {
+      field.value = address.href;
+      field.hidden = false;
+      feedback.textContent = siteText("share_manual", "انسخ الرابط المحدد.");
+      field.focus();
+      field.select();
+    }
+  });
+
+  actions.append(button, feedback, field);
+  (target.querySelector(":scope > [data-share-controls]") || target).append(actions);
+}
+
 function readingTracker() {
   const key = "zad-reading-v1";
   const plan = zadContent.readingPlan;
@@ -113,8 +158,15 @@ function renderSection(section, container) {
   heading.append(badge, document.createTextNode(section.title));
   const isFaq = section.id === "faq";
   const items = element("div", null, isFaq ? "faq-list" : "cards");
+  const fragments = new Map();
   for (const item of section.items) {
     const card = element(isFaq ? "details" : "article", null, isFaq ? "" : "card");
+    const fragment = materialFragment(section.id, item.id || item.sourceTitle || item.title);
+    const occurrence = (fragments.get(fragment) || 0) + 1;
+    fragments.set(fragment, occurrence);
+    card.id = occurrence === 1 ? fragment : `${fragment}-${occurrence}`;
+    card.dataset.shareTitle = item.title;
+    if (item.quiz) card.dataset.quizLesson = item.quiz;
     if (siteTranslation && !item.sourceTitle) {
       card.lang = "ar";
       card.dir = "rtl";
@@ -181,6 +233,10 @@ if (sectionContainer && typeof zadContent !== "undefined") {
   if (section) renderSection(translatedSection(section), sectionContainer);
 }
 
+for (const target of document.querySelectorAll("[id][data-share-title]")) {
+  addMaterialShare(target, target.dataset.shareTitle);
+}
+
 const printActions = document.querySelectorAll("button[data-print]");
 if (printActions.length && typeof window.print === "function") {
   let selectedSection;
@@ -199,6 +255,16 @@ if (printActions.length && typeof window.print === "function") {
       window.print();
     });
   }
+}
+
+const weeklyItems = document.querySelectorAll("#weekly-feature [data-weekly-item]");
+if (weeklyItems.length) {
+  // The cycle begins on Sunday at midnight in Saudi Arabia.
+  const firstWeek = Date.parse("2026-11-28T21:00:00Z");
+  const elapsedWeeks = Math.floor((Date.now() - firstWeek) / (7 * 24 * 60 * 60 * 1000));
+  const count = weeklyItems.length;
+  const current = ((elapsedWeeks % count) + count) % count;
+  weeklyItems.forEach((item, index) => { item.hidden = index !== current; });
 }
 
 function initializeMenu(menu, nav) {
@@ -280,8 +346,50 @@ function revealGuideTarget() {
   target.scrollIntoView();
 }
 
+const materialLanguageLinks = [...document.querySelectorAll(".site-language-links a")]
+  .map(anchor => [anchor, anchor.getAttribute("href")]);
+let sharedFragment = "";
+let sharedMaterial;
+
+function revealMaterialTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  const material = target?.hasAttribute("data-share-title") ? target : null;
+  if (material !== sharedMaterial) {
+    sharedMaterial?.removeAttribute("data-share-active");
+    material?.setAttribute("data-share-active", "");
+    sharedMaterial = material;
+  }
+  const fragment = material ? location.hash : "";
+  if (fragment !== sharedFragment) {
+    for (const [anchor, href] of materialLanguageLinks) {
+      anchor.setAttribute("href", fragment ? `${href.split("#")[0]}${fragment}` : href);
+    }
+    sharedFragment = fragment;
+  }
+  if (!material) return;
+
+  if (material.hidden) {
+    const filter = material.closest(".feature")?.querySelector(".topic-filter select");
+    if (filter) {
+      filter.value = "";
+      filter.dispatchEvent(new Event("change"));
+    }
+  }
+  for (let disclosure = material.closest("details"); disclosure; disclosure = disclosure.parentElement.closest("details")) {
+    disclosure.open = true;
+  }
+  requestAnimationFrame(() => {
+    if (location.hash !== fragment || !material.isConnected) return;
+    material.tabIndex = -1;
+    material.focus({preventScroll: true});
+    material.scrollIntoView({block: "start"});
+  });
+}
+
 function handleFragment() {
-  if (location.hash && !redirectLegacySection()) revealGuideTarget();
+  if (location.hash && redirectLegacySection()) return;
+  revealMaterialTarget();
+  if (location.hash) revealGuideTarget();
 }
 
 window.addEventListener("hashchange", handleFragment);

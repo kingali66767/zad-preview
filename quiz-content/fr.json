@@ -1,0 +1,53 @@
+{
+  "interface": {
+    "intro": "Choisissez une réponse par question, puis consultez les explications et leurs sources.",
+    "answer": "Réponse et source",
+    "check": "Vérifier mes réponses",
+    "reset": "Réessayer",
+    "score": "Vous avez {correct} bonne(s) réponse(s) sur {total}.",
+    "correct": "Votre réponse est correcte.",
+    "incorrect": "Votre réponse est incorrecte. Consultez la source ci-dessous."
+  },
+  "titles": {
+    "wudu": "Test sur les ablutions",
+    "prayer": "Test sur une unité de prière"
+  },
+  "sources": {
+    "wudu-verse": "Coran 5:6 · Al-Ma’idah",
+    "uthman-wudu": "Sahih al-Bukhari 159",
+    "prayer-actions": "Sahih al-Bukhari 757",
+    "fatihah": "Sahih al-Bukhari 756"
+  },
+  "questions": {
+    "arms": {
+      "prompt": "D’après le verset sur les ablutions, jusqu’où faut-il laver les bras ?",
+      "options": ["Jusqu’aux poignets", "Jusqu’aux coudes", "Jusqu’aux épaules"],
+      "explanation": "Le verset demande de laver les bras jusqu’aux coudes. Quand vous faites les ablutions, lavez aussi les coudes."
+    },
+    "head": {
+      "prompt": "Que prescrit le verset sur les ablutions pour la tête ?",
+      "options": ["Passer les mains mouillées sur la tête", "Laver la tête", "Laver le visage à la place de passer les mains mouillées sur la tête"],
+      "explanation": "Le verset prescrit de passer les mains mouillées sur la tête. Il demande aussi de laver le visage, dans un geste distinct."
+    },
+    "first-wash": {
+      "prompt": "Dans le hadith, qu’a lavé Uthman en premier lorsqu’il a montré comment faire les ablutions ?",
+      "options": ["Son visage", "Ses pieds", "Ses mains"],
+      "explanation": "Uthman a lavé ses mains avant de se rincer la bouche et le nez, puis il s’est lavé le visage."
+    },
+    "bowing": {
+      "prompt": "Dans le hadith sur la prière, comment s’incliner puis se relever ?",
+      "options": ["Se relever aussitôt incliné", "Passer directement de l’inclinaison à la prosternation", "Marquer un temps d’arrêt durant l’inclinaison, puis se relever jusqu’à se tenir droit"],
+      "explanation": "Le Prophète a enseigné à cet homme de marquer un temps d’arrêt dans l’inclinaison, puis de se redresser complètement."
+    },
+    "sitting": {
+      "prompt": "Que fait la personne qui prie entre les deux prosternations ?",
+      "options": ["Elle se lève", "Elle reste brièvement assise, dans une position stable", "Elle passe à l’inclinaison"],
+      "explanation": "Le Prophète a recommandé de se relever de la prosternation jusqu’à être assis dans une position stable."
+    },
+    "recitation": {
+      "prompt": "Quelle sourate le hadith appelle-t-il « l’Ouverture du Livre » à propos de la récitation pendant la prière ?",
+      "options": ["Al-Fatihah", "Al-Ikhlas", "Al-Baqarah"],
+      "explanation": "L’Ouverture du Livre est un autre nom de la sourate Al-Fatihah. C’est celle que le Prophète cite dans ce hadith sur la récitation pendant la prière."
+    }
+  }
+}
