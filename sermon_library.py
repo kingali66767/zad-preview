@@ -151,8 +151,12 @@ def render_sermon_detail(topic, item, verses, locale, labels):
     first_paragraphs = "\n".join(f"<p>{escape(p)}</p>" for p in first_body)
     second_paragraphs = "\n".join(f"<p>{escape(p)}</p>" for p in second_body)
     original_language = (f'<p class="sermon-note">{escape(labels["khutbahs_arabic"])}</p>' if locale != "ar" else "")
-    return f'''<section class="wrap sermon-detail" aria-labelledby="sermon-heading">
+    print_label = escape(labels["print_item"].format(name=item["title"]))
+    return f'''<section class="wrap sermon-detail" aria-labelledby="sermon-heading" data-print-section>
+<div class="sermon-actions">
 <a class="sermon-back" href="../#sermons-{topic}">{escape(labels["khutbahs_back"])}</a>
+<button class="print-action" type="button" data-print hidden aria-label="{print_label}">{escape(labels["print_material"])}</button>
+</div>
 <p class="sermon-topic">{escape(labels[f"khutbahs_{topic}"])}</p>
 <h1 id="sermon-heading" lang="ar" dir="rtl">{escape(item["title"])}</h1>
 {original_language}

@@ -144,6 +144,15 @@ function renderSection(section, container) {
       references.append(link);
     }
     card.append(references);
+    if (section.id === "media") {
+      card.dataset.printSection = "";
+      const printButton = element("button", siteText("print_material", "طباعة"), "print-action");
+      printButton.type = "button";
+      printButton.dataset.print = "";
+      printButton.hidden = true;
+      printButton.setAttribute("aria-label", siteText("print_item", "طباعة {name}", {name: item.title}));
+      card.append(printButton);
+    }
     items.append(card);
   }
   feature.append(heading, element("p", section.intro, "section-intro"));
@@ -170,6 +179,26 @@ const sectionContainer = document.querySelector("#sections[data-section]");
 if (sectionContainer && typeof zadContent !== "undefined") {
   const section = zadContent.sections.find(({ id }) => id === sectionContainer.dataset.section);
   if (section) renderSection(translatedSection(section), sectionContainer);
+}
+
+const printActions = document.querySelectorAll("button[data-print]");
+if (printActions.length && typeof window.print === "function") {
+  let selectedSection;
+  window.addEventListener("afterprint", () => {
+    selectedSection?.removeAttribute("data-print-active");
+    selectedSection = null;
+  });
+  for (const button of printActions) {
+    const section = button.closest("[data-print-section]");
+    if (!section) continue;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      selectedSection?.removeAttribute("data-print-active");
+      selectedSection = section;
+      section.setAttribute("data-print-active", "");
+      window.print();
+    });
+  }
 }
 
 function initializeMenu(menu, nav) {

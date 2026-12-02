@@ -1334,7 +1334,8 @@ a.military-card {
 }
 
 .sermon-topics a,
-.sermon-back {
+.sermon-back,
+.print-action {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
@@ -1351,8 +1352,25 @@ a.military-card {
 }
 
 .sermon-topics a:hover,
-.sermon-back:hover {
+.sermon-back:hover,
+.print-action:hover {
   background-color: var(--green-tint);
+}
+
+.print-action {
+  justify-content: center;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#media .print-action { margin-block-start: 12px; }
+
+.sermon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .sermon-group {
@@ -1472,25 +1490,49 @@ a.military-card {
 }
 
 @media print {
-  body:has(.sermon-detail) :is(.route-header, .section-footer, .ask-shortcut, .skip, .sermon-back) {
+  body:has(.sermon-detail, #media) :is(.route-header, .section-footer, .ask-shortcut, .skip, .sermon-actions, .sermon-back, .print-action) {
     display: none;
   }
 
-  body:has(.sermon-detail) :is(.section-main, .sermon-detail, .sermon-segment) {
+  html:has(.sermon-detail, #media),
+  body:has(.sermon-detail, #media),
+  body:has(.sermon-detail, #media) .section-main,
+  .sermon-detail, .sermon-segment, #media .card {
     background: white;
     color: black;
     box-shadow: none;
   }
 
-  body:has(.sermon-detail)::before,
-  .sermon-segment::before { display: none; }
+  body:has(.sermon-detail, #media) { display: block; min-height: 0; }
+  body:has(.sermon-detail, #media) .section-main { padding: 0; }
+  body:has(.sermon-detail, #media) .section-main > .wrap { width: 100%; max-inline-size: none; }
 
-  .sermon-segment {
+  body:has(.sermon-detail, #media)::before,
+  :is(.sermon-segment, #media .card)::before { display: none; }
+
+  .sermon-segment, #media .card {
     border: 0;
     padding: 0;
   }
 
-  .sermon-segment h2 { break-after: avoid; }
-  .sermon-segment p { orphans: 3; widows: 3; }
+  .sermon-segment h2, #media h3 { break-after: avoid; }
+  :is(.sermon-segment, #media) p { orphans: 3; widows: 3; }
   .sermon-evidence { break-inside: avoid; }
+
+  #media .cards { display: block; }
+  #media .card { break-inside: avoid; margin-block-end: 1em; }
+  #media:has(.cards > [data-print-active]) > :not(.cards),
+  #media .cards:has(> [data-print-active]) > :not([data-print-active]) { display: none; }
+
+  #media .references { display: block; }
+  #media .references a { display: block; color: inherit; }
+  #media .references a::after {
+    content: attr(href);
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    overflow-wrap: anywhere;
+    font-size: .85em;
+    line-height: 1.4;
+  }
 }

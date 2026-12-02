@@ -162,6 +162,44 @@ def verify_sermon_library(page):
     return {"sermons": 50, "groups_visited": 5}
 
 
+def verify_printing(page):
+    site = page.url
+    page.add_init_script("window.printCalls = 0; window.print = () => window.printCalls++;")
+    page.goto(section_address(site, "khutbahs/faith-sincerity"), wait_until="domcontentloaded")
+    sermon = page.locator(".sermon-detail")
+    sermon.locator("button[data-print]").press("Enter")
+    assert page.evaluate("window.printCalls") == 1
+    page.emulate_media(media="print")
+    expect(sermon.locator(".sermon-segment")).to_have_count(2)
+    expect(sermon.locator("#sermon-first")).to_be_visible()
+    expect(sermon.locator("#sermon-second")).to_be_visible()
+    expect(sermon.locator(".sermon-ruler-dua")).to_be_visible()
+    expect(sermon.locator("button[data-print]")).to_be_hidden()
+    expect(page.locator(".route-header")).to_be_hidden()
+    page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+    expect(page.locator("[data-print-active]")).to_have_count(0)
+    page.emulate_media(media="screen")
+
+    page.goto(section_address(site, "media"), wait_until="domcontentloaded")
+    cards = page.locator("#media article[data-print-section]")
+    expect(cards).to_have_count(7)
+    for index in (0, 1):
+        selected = cards.nth(index)
+        selected.locator("button[data-print]").click()
+        assert page.evaluate("window.printCalls") == index + 1
+        page.emulate_media(media="print")
+        expect(selected.locator("h3")).to_be_visible()
+        expect(selected.locator("p").first).to_be_visible()
+        expect(selected.locator(".references a").first).to_be_visible()
+        expect(cards.filter(visible=True)).to_have_count(1)
+        expect(selected.locator("button[data-print]")).to_be_hidden()
+        page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+        expect(page.locator("[data-print-active]")).to_have_count(0)
+        expect(cards.filter(visible=True)).to_have_count(7)
+        page.emulate_media(media="screen")
+    without_overflow(page)
+
+
 def homepage_transitions(page):
     verify_homepage(page)
     home = page.url
@@ -397,6 +435,8 @@ def public_cases(suite, browser, device):
               lambda: visit("", homepage_transitions, device=device))
     suite.run("عام | فهرس خطب الجمعة والخطبتان والمصادر والعودة",
               lambda: visit("khutbahs", verify_sermon_library, device=device))
+    suite.run("عام | طباعة الخطبة واختيار محاضرة واحدة",
+              lambda: visit("", verify_printing, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
 
@@ -877,6 +917,7 @@ def local_cases(suite, browser, origin):
         homepage_transitions, section="")
     run("فهرس خطب الجمعة والخطبتان والمصادر والعودة دون JavaScript",
         verify_sermon_library, section="khutbahs", java_script_enabled=False)
+    run("طباعة الخطبة واختيار محاضرة واحدة", verify_printing, section="")
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 
