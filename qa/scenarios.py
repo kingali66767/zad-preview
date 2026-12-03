@@ -221,6 +221,73 @@ def verify_weekly_feature(page):
     expect(page.locator("main h1")).to_be_visible()
 
 
+def verify_ramadan_competition(page):
+    contest = page.locator("#ramadan-competition")
+    menu = contest.locator('[data-screen="setup"]')
+    play = contest.locator('[data-screen="play"]')
+    result = contest.locator('[data-screen="result"]')
+    prompt = play.locator("legend")
+    advance = play.locator("[data-next]")
+    source = play.locator("[data-source]")
+    progress = play.locator("progress")
+    bank = contest.locator("[data-question-id]").evaluate_all("""items => Object.fromEntries(items.map(item => [
+        item.querySelector('summary').textContent,
+        [item.dataset.topic, Number(item.dataset.correct), item.querySelector('a').href]
+    ]))""")
+    assert len(bank) == 18
+    expect(menu.locator('input[value="mixed"]')).to_be_checked()
+    menu.locator("[data-start]").click()
+    expect(progress).to_have_attribute("max", "9")
+    expect(play.locator("[data-confirm]")).to_be_disabled()
+
+    topics = []
+    questions = set()
+    for index in range(9):
+        question = prompt.inner_text()
+        assert question not in questions
+        questions.add(question)
+        topic, correct, address = bank[question]
+        topics.append(topic)
+        selected = (correct + 1) % 3 if index == 0 else correct
+        play.locator(f'input[value="{selected}"]').check()
+        play.locator("[data-confirm]").click()
+        expect(source).to_have_attribute("href", address)
+        expect(progress).to_have_attribute("value", str(index + 1))
+        tone = "incorrect" if index == 0 else "correct"
+        expect(play.locator(".competition-feedback")).to_have_attribute("data-tone", tone)
+        without_overflow(page)
+        if index == 0:
+            page.reload(wait_until="domcontentloaded")
+            menu.locator("[data-start]").click()
+            expect(prompt).to_have_text(question)
+            expect(play.locator(f'input[value="{selected}"]')).to_be_checked()
+            expect(source).to_be_visible()
+        advance.click()
+
+    assert all(topics.count(topic) == 3 for topic in ("fasting", "quran", "worship"))
+    expect(result).to_be_visible()
+    score = result.locator("[data-final-score]").inner_text()
+    assert [int(value) for value in re.findall(r"\d+", score)] == [8, 9], score
+    result.locator("summary").click()
+    expect(result.locator(".competition-review-item")).to_have_count(9)
+    expect(result.locator('.competition-review-item[data-tone="incorrect"]')).to_have_count(1)
+    without_overflow(page)
+    result.locator("[data-back]").click()
+    expect(menu.locator("[data-best]").first).to_be_visible()
+    page.reload(wait_until="domcontentloaded")
+    expect(menu.locator("[data-best]").first).to_be_visible()
+    menu.locator("[data-start]").click()
+    expect(result.locator("[data-final-score]")).to_have_text(score)
+    result.locator("[data-retry]").click()
+    expect(progress).to_have_attribute("value", "0")
+    play.locator("[data-back]").click()
+    menu.locator('input[value="fasting"]').check()
+    menu.locator("[data-start]").click()
+    expect(progress).to_have_attribute("max", "6")
+    assert bank[prompt.inner_text()][0] == "fasting"
+    return {"mixed_questions": len(questions), "reviewed_mistakes": 1}
+
+
 def homepage_transitions(page):
     verify_homepage(page)
     home = page.url
@@ -460,6 +527,8 @@ def public_cases(suite, browser, device):
               lambda: visit("", verify_printing, device=device))
     suite.run("عام | عرض مادة زاد الأسبوع وفتح رابطها",
               lambda: visit("", verify_weekly_feature, device=device))
+    suite.run("عام | جولة رمضانية شاملة والاستئناف ومراجعة الإجابات",
+              lambda: visit("competition", verify_ramadan_competition, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
 
@@ -943,6 +1012,7 @@ def local_cases(suite, browser, origin):
     run("طباعة الخطبة واختيار محاضرة واحدة", verify_printing, section="")
     run("تبدّل مادة زاد الأسبوع عند بداية الأسبوع بتوقيت السعودية",
         verify_weekly_feature, section="")
+    run("المسابقة الرمضانية وحفظ الجولة ومراجعة النتيجة", verify_ramadan_competition, section="competition")
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 

@@ -1,0 +1,182 @@
+{
+  "fasting-purpose": {
+    "prompt": "What aim does the verse give at the end of its instruction to fast?",
+    "options": [
+      "Gratitude for blessings",
+      "Mindfulness of Allah (taqwa)",
+      "Compassion for those in need"
+    ],
+    "explanation": "The verse says fasting was prescribed so that believers may develop taqwa. Fasting helps us practice being mindful of Allah and obeying Him.",
+    "sourceLabel": "Quran 2:183 · Al-Baqarah"
+  },
+  "fasting-travel": {
+    "prompt": "What does the Quran say about a traveler who misses fasts during Ramadan?",
+    "options": [
+      "They fast twice as many days",
+      "They must wait until the next Ramadan",
+      "They fast the same number of days at another time"
+    ],
+    "explanation": "The verse says that anyone who misses fasts due to travel makes up the same number of days on other days.",
+    "sourceLabel": "Quran 2:185 · Al-Baqarah"
+  },
+  "fasting-dawn": {
+    "prompt": "According to the fasting verse, until when may a person eat and drink before the daily fast begins?",
+    "options": [
+      "Until dawn becomes clear",
+      "Until sunrise",
+      "Until noon"
+    ],
+    "explanation": "The verse sets the appearance of dawn as the limit for eating and drinking before the fast. It describes the light of dawn becoming distinct from the darkness of night.",
+    "sourceLabel": "Quran 2:187 · Al-Baqarah"
+  },
+  "fasting-hasten-iftar": {
+    "prompt": "What does the hadith encourage when the time to break the fast arrives?",
+    "options": [
+      "Waiting until midnight",
+      "Breaking the fast promptly",
+      "Waiting for the moon to rise"
+    ],
+    "explanation": "The Prophet ﷺ encouraged breaking the fast when its time arrives and said people remain on a good course as long as they do so promptly.",
+    "sourceLabel": "Sahih al-Bukhari 1957"
+  },
+  "fasting-suhoor-blessing": {
+    "prompt": "What merit did the Prophet ﷺ mention about suhoor, the pre-dawn meal?",
+    "options": [
+      "It comes after sunrise",
+      "It is only for travelers",
+      "It contains a blessing"
+    ],
+    "explanation": "The Prophet ﷺ encouraged eating suhoor and said there is a blessing in it.",
+    "sourceLabel": "Sahih al-Bukhari 1923"
+  },
+  "fasting-forgetful": {
+    "prompt": "What should a fasting person do if they eat or drink forgetfully and then remember?",
+    "options": [
+      "Complete the fast",
+      "End the fast",
+      "Avoid breaking the fast at sunset"
+    ],
+    "explanation": "The hadith teaches someone who forgetfully eats or drinks to resume abstaining from food and drink and to complete that day’s fast.",
+    "sourceLabel": "Sahih al-Bukhari 1933"
+  },
+  "quran-guidance": {
+    "prompt": "How does the verse about Ramadan describe the Quran?",
+    "options": [
+      "As healing for what is in our hearts",
+      "As a clear light",
+      "As guidance for humanity"
+    ],
+    "explanation": "The verse describes the Quran as guidance for humanity and mentions its clear proofs of guidance and discernment.",
+    "sourceLabel": "Quran 2:185 · Al-Baqarah"
+  },
+  "quran-laylat-al-qadr": {
+    "prompt": "Surah Al-Qadr says the Night of Decree is better than how many months?",
+    "options": [
+      "One thousand months",
+      "One hundred months",
+      "Ten months"
+    ],
+    "explanation": "Surah Al-Qadr states that the Night of Decree is better than a thousand months.",
+    "sourceLabel": "Quran 97:3 · Al-Qadr"
+  },
+  "quran-read": {
+    "prompt": "What command opens Surah Al-Alaq?",
+    "options": [
+      "Prostrate",
+      "Read",
+      "Travel"
+    ],
+    "explanation": "Surah Al-Alaq begins with the command to read in the name of the Lord who created.",
+    "sourceLabel": "Quran 96:1 · Al-Alaq"
+  },
+  "quran-reflection": {
+    "prompt": "What does the verse in Surah Sad invite us to do with the verses of the Quran?",
+    "options": [
+      "Count their letters",
+      "Only memorize their numbers",
+      "Reflect on them"
+    ],
+    "explanation": "The verse describes reflection as a purpose for the Quran’s revelation. Reflection means thinking about the meaning of a verse and the guidance it offers.",
+    "sourceLabel": "Quran 38:29 · Sad"
+  },
+  "quran-teach": {
+    "prompt": "Whom did the Prophet ﷺ describe as the best in the hadith about learning the Quran?",
+    "options": [
+      "People who collected copies of the Quran",
+      "People who learned the Quran and taught it",
+      "People who only listened"
+    ],
+    "explanation": "The hadith praises those who learn the Quran and teach it to others.",
+    "sourceLabel": "Sahih al-Bukhari 5027"
+  },
+  "quran-fatiha": {
+    "prompt": "Which two ideas come together in the verse “You alone we worship, and You alone we ask for help” in Surah Al-Fatihah?",
+    "options": [
+      "Worshipping Allah and asking Him for help",
+      "Patience and gratitude",
+      "Truthfulness and trustworthiness"
+    ],
+    "explanation": "The verse expresses worship of Allah alone and seeking help from Him alone.",
+    "sourceLabel": "Quran 1:5 · Al-Fatihah"
+  },
+  "worship-ramadan-night": {
+    "prompt": "What does the hadith promise those who pray at night in Ramadan with faith and in hope of reward?",
+    "options": [
+      "An immediate increase in provision",
+      "Forgiveness of their past sins",
+      "An exemption from fasting in Ramadan"
+    ],
+    "explanation": "The hadith promises forgiveness of past sins to those who stand in prayer in Ramadan with faith and seek their reward from Allah.",
+    "sourceLabel": "Sahih al-Bukhari 37"
+  },
+  "worship-last-ten": {
+    "prompt": "According to Aisha, what did the Prophet ﷺ do when the last ten nights of Ramadan began?",
+    "options": [
+      "He postponed every prayer until daytime",
+      "He devoted only the daytime to worship",
+      "He stayed up in worship and woke his family"
+    ],
+    "explanation": "Aisha reported that the Prophet ﷺ stayed up in worship and woke his family when the last ten nights began.",
+    "sourceLabel": "Sahih al-Bukhari 2024"
+  },
+  "worship-truthfulness": {
+    "prompt": "Which conduct did the Prophet ﷺ warn against in the hadith on fasting etiquette?",
+    "options": [
+      "Speaking falsehood and acting on it",
+      "Feeding those in need",
+      "Making a supplication when breaking the fast"
+    ],
+    "explanation": "The hadith warns against speaking falsehood and acting on it. Fasting involves taking care of what we say and do as well as abstaining from food and drink.",
+    "sourceLabel": "Sahih al-Bukhari 1903"
+  },
+  "worship-feed": {
+    "prompt": "What act of kindness is mentioned in Surah Al-Insan?",
+    "options": [
+      "Visiting relatives",
+      "Feeding the poor, the orphan, and the captive",
+      "Reconciling people in conflict"
+    ],
+    "explanation": "The verse praises people who give food to the poor, the orphan, and the captive.",
+    "sourceLabel": "Quran 76:8 · Al-Insan"
+  },
+  "worship-supplication": {
+    "prompt": "What does the verse about supplication among the verses on fasting remind us?",
+    "options": [
+      "Supplication is only for the mosque",
+      "Supplication is only for the night",
+      "Allah is near and answers those who call upon Him"
+    ],
+    "explanation": "Allah says He is near and responds to the call of the person who calls upon Him.",
+    "sourceLabel": "Quran 2:186 · Al-Baqarah"
+  },
+  "worship-generosity": {
+    "prompt": "How did Ibn Abbas describe the generosity of the Prophet ﷺ in Ramadan?",
+    "options": [
+      "He was at his most generous in Ramadan",
+      "His generosity stopped during Ramadan",
+      "His generosity was limited to Eid"
+    ],
+    "explanation": "Ibn Abbas reported that the Prophet ﷺ was especially generous during Ramadan, when Jibril met him to review the Quran.",
+    "sourceLabel": "Sahih al-Bukhari 6"
+  }
+}

@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from adhkar_counters import render_counters, validate_counters
+from competition_library import load_competition, render_competition
 from discover_audio import RECITATION_ORIGIN, render_prayer_audio, render_shahada_audio
 from quiz_library import load_quizzes, render_quizzes
 from sermon_library import read_sermon_library, render_sermon_detail, render_sermon_index
@@ -21,7 +22,7 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261202-4"
+REVISION = "20261203-1"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -33,6 +34,7 @@ SECTIONS = {
     "faq": "أسئلة وأجوبة شرعية",
     "media": "المحاضرات والتلاوات",
     "occasions": "المناسبات الإسلامية",
+    "competition": "المسابقة الرمضانية",
     "belief": "العقيدة وأصول الإيمان",
     "seerah": "السيرة النبوية",
     "ask": "اسأل زاد",
@@ -468,7 +470,7 @@ def render_header(slug, base, root, route_path, locale, *, subsection=False):
     items = []
     for route in SECTIONS:
         shape = "" if slug == "home" else icon({"discover": "discover-islam", "military": "daily",
-                                                "khutbahs": "lessons"}.get(route, route))
+                                                "khutbahs": "lessons", "competition": "occasions"}.get(route, route))
         selected = f' aria-current="{"location" if subsection else "page"}"' if route == slug else ""
         items.append(f'<a href="{base}{route}/" data-section-link="{route}"{selected}>{shape}<span>{escape(labels[route])}</span></a>')
     links = "\n".join(items)
@@ -506,16 +508,20 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     style_files = (*STYLES, "adhkar-counter.css") if is_adhkar_detail else STYLES
     if slug == "worship":
         style_files = (*style_files, "quiz.css")
+    elif slug in {"competition", "occasions"}:
+        style_files = (*style_files, "competition.css")
     styles = "\n".join(f'<link rel="stylesheet" href="{assets}{name}?v={REVISION}">' for name in style_files)
     scripts = []
     if slug == "contact" or (slug in SECTIONS and slug not in TEMPLATED_SECTIONS
-                             and slug not in {"discover", "adhkar", "military", "khutbahs"}):
+                             and slug not in {"discover", "adhkar", "military", "khutbahs", "competition"}):
         scripts.extend(("content.js", "library-content.js"))
     if locale != "ar":
         scripts.append(f"locales/{locale}.js")
     scripts.append("site.js")
     if slug == "worship":
         scripts.append("quizzes.js")
+    elif slug == "competition":
+        scripts.append("competition.js")
     if slug in {"home", "prayer"}:
         scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js", "qibla.js"))
     if slug == "ask":
@@ -593,6 +599,7 @@ def main():
     if any(language not in languages for language in SITE_LANGUAGES):
         parser.error("Add a Discover Islam guide for every Zad language")
     adhkar = load_adhkar()
+    competition = load_competition(ROOT / "competition-content", SITE_LANGUAGES)
     quizzes = load_quizzes(ROOT / "quiz-content", SITE_LANGUAGES)
     weekly = load_weekly()
     sermons, verse_texts = read_sermon_library(ROOT / "sermon-content")
@@ -622,6 +629,8 @@ def main():
                 body = render_military(locale, military)
             elif slug == "khutbahs":
                 body = render_sermon_index(sermons, locale, labels, icon)
+            elif slug == "competition":
+                body = render_competition(competition[locale], icon("occasions"))
             elif slug == "prayer":
                 body = render_prayer_template("prayer", locale)
             elif slug in TEMPLATED_SECTIONS:
@@ -631,6 +640,9 @@ def main():
                         f'<noscript><p class="wrap">{escape(labels[slug])} · {escape(labels["library_nojs"])}</p></noscript>')
                 if slug == "worship":
                     body += "\n" + render_quizzes(quizzes[locale], locale)
+                elif slug == "occasions":
+                    shortcut = link("../competition/", labels["competition"], ' class="button outline"')
+                    body += f'\n<div class="wrap competition-entry">{shortcut}</div>'
             outputs[local_docs / slug / "index.html"] = render_page(slug, body, locale=locale)
         for topic, items in sermons.items():
             for item in items:

@@ -1,0 +1,182 @@
+{
+  "fasting-purpose": {
+    "prompt": "Quel objectif est mentionné à la fin du verset qui prescrit le jeûne ?",
+    "options": [
+      "La gratitude pour les bienfaits",
+      "La piété (taqwa)",
+      "La compassion envers les personnes dans le besoin"
+    ],
+    "explanation": "Le verset prescrit le jeûne afin que les croyants cultivent la piété. Le jeûne apprend à se souvenir d’Allah et à Lui obéir.",
+    "sourceLabel": "Coran 2:183 · Al-Baqara"
+  },
+  "fasting-travel": {
+    "prompt": "Que dit le Coran à propos du voyageur qui manque des jours de jeûne pendant le Ramadan ?",
+    "options": [
+      "Il jeûne deux fois plus de jours",
+      "Il attend obligatoirement le Ramadan suivant",
+      "Il jeûne le même nombre de jours à un autre moment"
+    ],
+    "explanation": "Le verset prescrit de jeûner à d’autres dates le même nombre de jours que ceux manqués en voyage.",
+    "sourceLabel": "Coran 2:185 · Al-Baqara"
+  },
+  "fasting-dawn": {
+    "prompt": "Jusqu’à quel moment le verset sur le jeûne permet-il de manger et de boire avant le jeûne quotidien ?",
+    "options": [
+      "Jusqu’à ce que l’aube soit clairement perceptible",
+      "Jusqu’au lever du soleil",
+      "Jusqu’à midi"
+    ],
+    "explanation": "Le verset fixe l’apparition de l’aube comme limite pour manger et boire avant le jeûne. Il décrit la lumière de l’aube qui se distingue de l’obscurité de la nuit.",
+    "sourceLabel": "Coran 2:187 · Al-Baqara"
+  },
+  "fasting-hasten-iftar": {
+    "prompt": "Que recommande le hadith lorsque l’heure de rompre le jeûne arrive ?",
+    "options": [
+      "Attendre minuit",
+      "Rompre le jeûne sans tarder",
+      "Attendre le lever de la lune"
+    ],
+    "explanation": "Le Prophète ﷺ a recommandé de rompre le jeûne dès que l’heure arrive. Il a dit que les gens resteraient dans le bien tant qu’ils suivraient cette pratique.",
+    "sourceLabel": "Sahih al-Bukhari 1957"
+  },
+  "fasting-suhoor-blessing": {
+    "prompt": "Quel bienfait le Prophète ﷺ a-t-il mentionné à propos du suhoor, le repas avant l’aube ?",
+    "options": [
+      "Ce repas a lieu après le lever du soleil",
+      "Ce repas est réservé aux voyageurs",
+      "Ce repas comporte une bénédiction"
+    ],
+    "explanation": "Le Prophète ﷺ a encouragé à prendre le repas avant l’aube et a indiqué qu’il comporte une bénédiction.",
+    "sourceLabel": "Sahih al-Bukhari 1923"
+  },
+  "fasting-forgetful": {
+    "prompt": "Que fait la personne qui mange ou boit par oubli pendant le jeûne, puis s’en souvient ?",
+    "options": [
+      "Elle poursuit son jeûne",
+      "Elle met fin à son jeûne",
+      "Elle s’abstient de rompre le jeûne au coucher du soleil"
+    ],
+    "explanation": "Le hadith demande à la personne qui mange ou boit par oubli de cesser de manger et de boire quand elle s’en souvient, puis d’achever son jeûne.",
+    "sourceLabel": "Sahih al-Bukhari 1933"
+  },
+  "quran-guidance": {
+    "prompt": "Comment le Coran est-il décrit dans le verset qui mentionne le Ramadan ?",
+    "options": [
+      "Comme un remède pour ce que renferment les cœurs",
+      "Comme une lumière manifeste",
+      "Comme un guide pour l’humanité"
+    ],
+    "explanation": "Le verset présente le Coran comme un guide pour l’humanité, avec des preuves claires de la bonne direction et du discernement.",
+    "sourceLabel": "Coran 2:185 · Al-Baqara"
+  },
+  "quran-laylat-al-qadr": {
+    "prompt": "D’après la sourate Al-Qadr, la Nuit du Destin est meilleure que combien de mois ?",
+    "options": [
+      "Mille mois",
+      "Cent mois",
+      "Dix mois"
+    ],
+    "explanation": "La sourate Al-Qadr indique que la Nuit du Destin est meilleure que mille mois.",
+    "sourceLabel": "Coran 97:3 · Al-Qadr"
+  },
+  "quran-read": {
+    "prompt": "Par quel ordre commence la sourate Al-‘Alaq ?",
+    "options": [
+      "Prosterne-toi",
+      "Lis",
+      "Voyage"
+    ],
+    "explanation": "La sourate Al-‘Alaq commence par l’ordre de lire au nom du Seigneur qui a créé.",
+    "sourceLabel": "Coran 96:1 · Al-‘Alaq"
+  },
+  "quran-reflection": {
+    "prompt": "À quoi le verset de la sourate Sad nous invite-t-il concernant les versets du Coran ?",
+    "options": [
+      "Compter leurs lettres",
+      "Retenir uniquement leurs numéros",
+      "Méditer leur sens"
+    ],
+    "explanation": "Le verset donne la méditation comme l’un des buts de la révélation du Coran. Méditer un verset, c’est réfléchir à son sens et à la direction qu’il indique.",
+    "sourceLabel": "Coran 38:29 · Sad"
+  },
+  "quran-teach": {
+    "prompt": "Qui le Prophète ﷺ qualifie-t-il de meilleurs dans le hadith sur l’apprentissage du Coran ?",
+    "options": [
+      "Ceux qui ont rassemblé des exemplaires du Coran",
+      "Ceux qui ont appris le Coran et l’ont enseigné",
+      "Ceux qui se sont contentés d’écouter"
+    ],
+    "explanation": "Le hadith fait l’éloge de ceux qui apprennent le Coran et l’enseignent à d’autres personnes.",
+    "sourceLabel": "Sahih al-Bukhari 5027"
+  },
+  "quran-fatiha": {
+    "prompt": "Quelles sont les deux idées réunies dans ce verset d’Al-Fatiha « C’est Toi seul que nous adorons et c’est de Toi seul que nous implorons le secours » ?",
+    "options": [
+      "Adorer Allah et Lui demander Son aide",
+      "La patience et la gratitude",
+      "La sincérité des paroles et la fiabilité"
+    ],
+    "explanation": "Le verset exprime l’adoration d’Allah seul et la demande d’aide à Lui seul.",
+    "sourceLabel": "Coran 1:5 · Al-Fatiha"
+  },
+  "worship-ramadan-night": {
+    "prompt": "Que promet le hadith à ceux qui prient la nuit pendant le Ramadan avec foi et dans l’espoir d’une récompense ?",
+    "options": [
+      "Leurs ressources augmentent aussitôt",
+      "Leurs péchés passés sont pardonnés",
+      "Ils sont dispensés de jeûner pendant le Ramadan"
+    ],
+    "explanation": "Le hadith promet le pardon des péchés passés à ceux qui accomplissent la prière du Ramadan avec foi et dans l’espoir d’une récompense d’Allah.",
+    "sourceLabel": "Sahih al-Bukhari 37"
+  },
+  "worship-last-ten": {
+    "prompt": "Selon Aïcha, que faisait le Prophète ﷺ au début des dix dernières nuits du Ramadan ?",
+    "options": [
+      "Il attendait le jour pour accomplir chaque prière",
+      "Il accomplissait ses actes de culte uniquement le jour",
+      "Il veillait pour adorer Allah et réveillait sa famille"
+    ],
+    "explanation": "Aïcha a rapporté que le Prophète ﷺ se consacrait à l’adoration la nuit et réveillait sa famille durant les dix dernières nuits.",
+    "sourceLabel": "Sahih al-Bukhari 2024"
+  },
+  "worship-truthfulness": {
+    "prompt": "Quel comportement le Prophète ﷺ a-t-il dénoncé dans le hadith sur le jeûne ?",
+    "options": [
+      "Tenir des propos mensongers et agir en conséquence",
+      "Nourrir les personnes dans le besoin",
+      "Faire une invocation en rompant le jeûne"
+    ],
+    "explanation": "Le hadith met en garde contre les propos mensongers et les actes qui en découlent. Pendant le jeûne, la personne veille aussi sur ses paroles et ses actes.",
+    "sourceLabel": "Sahih al-Bukhari 1903"
+  },
+  "worship-feed": {
+    "prompt": "Quel acte de bienfaisance la sourate Al-Insan évoque-t-elle ?",
+    "options": [
+      "Rendre visite à ses proches",
+      "Nourrir le pauvre, l’orphelin et le captif",
+      "Réconcilier des personnes en conflit"
+    ],
+    "explanation": "Le verset fait l’éloge de ceux qui donnent de la nourriture au pauvre, à l’orphelin et au captif.",
+    "sourceLabel": "Coran 76:8 · Al-Insan"
+  },
+  "worship-supplication": {
+    "prompt": "Que rappelle le verset sur l’invocation parmi les versets consacrés au jeûne ?",
+    "options": [
+      "On ne peut invoquer qu’à la mosquée",
+      "On ne peut invoquer que la nuit",
+      "Allah est proche et répond à la personne qui L’invoque"
+    ],
+    "explanation": "Allah dit qu’Il est proche et qu’Il répond à l’appel de celui qui L’invoque.",
+    "sourceLabel": "Coran 2:186 · Al-Baqara"
+  },
+  "worship-generosity": {
+    "prompt": "Comment Ibn Abbas décrit-il la générosité du Prophète ﷺ pendant le Ramadan ?",
+    "options": [
+      "C’est pendant le Ramadan qu’il était le plus généreux",
+      "Sa générosité cessait pendant le Ramadan",
+      "Sa générosité se limitait au jour de l’Aïd"
+    ],
+    "explanation": "Ibn Abbas a rapporté que le Prophète ﷺ était particulièrement généreux durant le Ramadan, lorsque Jibril venait le rencontrer pour revoir avec lui le Coran.",
+    "sourceLabel": "Sahih al-Bukhari 6"
+  }
+}

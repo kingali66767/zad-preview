@@ -1,0 +1,369 @@
+.competition {
+  --competition-emerald: #155641;
+  --competition-deep: #10382f;
+  --competition-gold: #f0d194;
+  --competition-line: #cadbd1;
+  --competition-surface: #f4faf6;
+  inline-size: min(67rem, calc(100% - 32px));
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.competition-entry { margin-block-start: 20px; }
+
+.competition-hero {
+  position: relative;
+  z-index: auto;
+  display: grid;
+  grid-template-areas: "icon" "copy";
+  align-items: center;
+  gap: clamp(14px, 3vw, 28px);
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 6vw, 62px);
+  border: 1px solid #b99653;
+  border-radius: clamp(20px, 4vw, 34px);
+  background: linear-gradient(155deg, var(--competition-deep), #1a5341);
+  color: #fffdf5;
+  box-shadow: 0 18px 36px #10382f1f;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.competition-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(65%, 28rem);
+  background: radial-gradient(ellipse at center, #dfb46d24, transparent 68%),
+    url("islamic-pattern.webp") center / 9rem;
+  opacity: .55;
+  pointer-events: none;
+  content: "";
+}
+
+.competition .competition-hero h1 {
+  max-inline-size: 23ch;
+  margin-block: 0 .3em;
+  color: inherit;
+  font-size: clamp(1.8rem, 5.5vw, 3.5rem);
+  line-height: 1.26;
+}
+
+.competition-hero p {
+  max-inline-size: 57ch;
+  margin-block: 0;
+  color: #edf6f0;
+}
+
+.competition-hero-content { grid-area: copy; min-inline-size: 0; }
+
+.competition-hero .competition-hero-icon {
+  grid-area: icon;
+  inline-size: clamp(44px, 8vw, 78px);
+  block-size: clamp(44px, 8vw, 78px);
+  font-size: clamp(1.1rem, 4vw, 2rem);
+  border-color: #f0d19470;
+  background: #ffffff12;
+  color: var(--competition-gold);
+  box-shadow: none;
+}
+
+.competition-hero-icon .zad-icon { --zad-icon-size: clamp(1.3rem, 3vw, 2.05rem); }
+
+.competition-panel {
+  min-inline-size: 0;
+  margin-block-start: clamp(14px, 3vw, 28px);
+  padding: clamp(16px, 4vw, 36px);
+  border: 1px solid var(--card-glass-edge, var(--competition-line));
+  border-radius: clamp(16px, 3vw, 25px);
+  background: var(--card-glass-glaze, linear-gradient(#fff, #f4faf6)) var(--competition-surface);
+  box-shadow: var(--glass-shadow, 0 12px 30px #10382f12);
+}
+
+.competition-panel h2 {
+  margin-block: 0 .5em;
+  color: var(--competition-deep);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  line-height: 1.4;
+}
+
+.competition-panel > :last-child { margin-block-end: 0; }
+.competition-panel form { display: block; }
+
+.competition-modes,
+.competition-question {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.competition-modes,
+.competition-options {
+  display: grid;
+  gap: 10px;
+}
+
+.competition-mode,
+.competition-form .competition-choice {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-block-size: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--competition-line);
+  border-radius: 13px;
+  background: var(--white, #fff);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.competition-mode { align-items: start; }
+
+.competition-mode input,
+.competition-choice input {
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  accent-color: var(--competition-emerald);
+}
+
+.competition-mode input { margin-block-start: .19em; }
+.competition-mode-copy { display: grid; gap: .18em; min-inline-size: 0; }
+.competition-mode-copy small { color: var(--muted); font-size: .86em; font-weight: 500; }
+.competition-mode-copy .competition-best { color: var(--competition-emerald); font-weight: 700; }
+
+.competition :is(.competition-mode, .competition-choice):not([data-tone]):has(input:checked) {
+  border-color: var(--competition-emerald);
+  background: #eaf6ee;
+  box-shadow: inset 0 0 0 1px var(--competition-emerald);
+}
+
+.competition :is(.competition-mode, .competition-choice):not([data-tone]):is(:hover, :focus-within):has(input:enabled) {
+  border-color: var(--competition-emerald);
+}
+
+.competition-choice:has(input:disabled) { cursor: default; }
+
+.competition-progress {
+  display: grid;
+  gap: 5px;
+  margin-block-end: clamp(14px, 3vw, 24px);
+  padding-block-end: clamp(14px, 2vw, 19px);
+  border-block-end: 1px solid var(--competition-line);
+}
+
+.competition-progress-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 12px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.competition-progress progress {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #dcebe1;
+  color: var(--competition-emerald);
+  accent-color: var(--competition-emerald);
+}
+
+.competition-progress progress::-webkit-progress-bar { background: #dcebe1; }
+.competition-progress progress::-webkit-progress-value { background: var(--competition-emerald); }
+.competition-progress progress::-moz-progress-bar { background: var(--competition-emerald); }
+
+.competition-question-title {
+  max-inline-size: 100%;
+  margin: 0 0 .75em;
+  padding: 0;
+  color: var(--competition-deep);
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.competition :is(.competition-choice, .competition-feedback, .competition-review-item)[data-tone="correct"] {
+  border-color: #4c8065;
+  background: #eaf6ee;
+  color: #204c36;
+}
+
+.competition :is(.competition-choice, .competition-feedback, .competition-review-item)[data-tone="incorrect"] {
+  border-color: #af6753;
+  background: #fbefe9;
+  color: #783625;
+}
+
+.competition .competition-choice[data-tone] { box-shadow: none; }
+
+.competition-feedback {
+  margin-block-start: .9rem;
+  padding: 12px 15px;
+  border: 1px solid var(--competition-line);
+  border-inline-start-width: 4px;
+  border-radius: 12px;
+  background: var(--competition-surface);
+}
+
+.competition-feedback p,
+.competition-review-item p { margin-block: .2em 0; }
+
+.competition :is(.competition-feedback, .competition-review-item, .competition-bank-item) a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  line-height: 1.45;
+  text-underline-offset: .16em;
+}
+
+.competition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 1.1rem;
+}
+
+.competition-actions .button {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.competition-actions .green {
+  border-color: var(--competition-emerald);
+  background: var(--competition-emerald);
+  color: #fff;
+  box-shadow: 0 4px 10px #10382f23;
+}
+
+.competition-actions .green:hover:enabled {
+  border-color: var(--competition-deep);
+  background: var(--competition-deep);
+  color: #fff;
+  filter: none;
+}
+
+.competition-actions .button:disabled { cursor: default; }
+
+.competition-note {
+  margin-block: .8em 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.competition-note:empty { display: none; }
+
+.competition-result-score {
+  margin-block: 0 .4em;
+  color: var(--competition-emerald);
+  font-size: clamp(1.6rem, 5vw, 2.7rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.competition-share-field {
+  display: grid;
+  gap: 5px;
+  margin-block-start: 1em;
+}
+
+.competition-share-field textarea {
+  min-inline-size: 0;
+  inline-size: min(100%, 36rem);
+  min-block-size: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--competition-line);
+  border-radius: 9px;
+  background: var(--white, #fff);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.competition-review,
+.competition-bank-item {
+  margin-block: 1rem 0;
+  padding: 0 clamp(10px, 2vw, 16px);
+  border-color: var(--competition-line);
+  background: var(--white, #fff);
+}
+
+.competition-bank-item { margin-block-start: 8px; }
+
+.competition :is(.competition-review, .competition-bank-item) > summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block: 0;
+  color: var(--competition-deep);
+}
+
+.competition :is(.competition-review, .competition-bank-item) > summary::before {
+  inset-block-start: calc(50% - .22em);
+}
+
+.competition-bank-options { margin-block: .4em .8em; padding-inline-start: 1.4em; }
+
+.competition-review-items {
+  display: grid;
+  gap: 8px;
+  padding-block-end: 10px;
+}
+
+.competition-review-item {
+  padding: 10px 13px;
+  border: 1px solid var(--competition-line);
+  border-inline-start-width: 3px;
+  border-radius: 10px;
+  background: var(--competition-surface);
+}
+
+.competition-review-item h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.competition :is(button, input, textarea, summary, a):focus-visible {
+  outline: 3px solid var(--competition-emerald);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .competition-actions .button { flex: 1 1 9rem; }
+}
+
+@media (min-width: 42rem) {
+  .competition-hero { grid-template-areas: "copy icon"; grid-template-columns: minmax(0, 1fr) auto; }
+  .competition-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .competition-panel { background: #fff; }
+  .competition-hero::before { opacity: 0; }
+}
+
+@media (forced-colors: active) {
+  .competition-hero::before { display: none; }
+  .competition-progress progress { appearance: auto; }
+  .competition :is(button, input, textarea, summary, a):focus-visible { outline-color: Highlight; }
+}
