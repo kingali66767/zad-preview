@@ -6,26 +6,40 @@ from html import escape
 from urllib.parse import urlsplit
 
 
-GROUPS = ("guide", "examples", "faq")
+GROUPS = ("sirin", "guide", "examples", "faq")
 ENTRY_ID = re.compile(r"[a-z]+(?:-[a-z]+)+")
+SIRIN_KINDS = {"sirin", "transmission", "book"}
+EXAMPLE_QUERIES = {"daytime": "sirin", "book": "sirin", "milk": "all", "disturbing": "all"}
 
 
 def load_dreams(directory, locales):
     original = json.loads((directory / "ar.json").read_text(encoding="utf-8"))
     ids = set()
     groups = set()
+    kinds = {}
     for item in original:
         ident = item["id"]
         if not ENTRY_ID.fullmatch(ident) or ident in ids or item["group"] not in GROUPS:
             raise ValueError(f"Invalid or duplicate dreams entry {ident}")
         ids.add(ident)
         groups.add(item["group"])
+        if item["group"] == "sirin" and item.get("kind") not in SIRIN_KINDS:
+            raise ValueError(f"Dreams entry {ident} needs its attribution type")
         if not item["links"]:
             raise ValueError(f"Dreams entry {ident} needs a direct source")
         for _, href in item["links"]:
             parsed = urlsplit(href)
             if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
                 raise ValueError(f"Invalid source link for dreams entry {ident}")
+        hosts = {urlsplit(href).hostname for _, href in item["links"]}
+        if item["group"] == "sirin":
+            kinds[ident] = item["kind"]
+        elif hosts == {"quran.com"}:
+            kinds[ident] = "quran"
+        elif hosts == {"sunnah.com"}:
+            kinds[ident] = "hadith"
+        else:
+            kinds[ident] = "guidance"
     if groups != set(GROUPS):
         raise ValueError("Every group of the dreams guide needs an entry")
 
@@ -50,17 +64,20 @@ def load_dreams(directory, locales):
             localized.append({
                 "id": ident, "group": item["group"], "title": title, "body": body, "keywords": keywords,
                 "links": [(label, source[1]) for label, source in zip(labels, item["links"], strict=True)],
+                "kind": kinds[ident],
             })
         result[locale] = localized
     return result
 
 
-def render_dream_card(item):
+def render_dream_card(item, labels):
     title = escape(item["title"])
     keywords = escape(" ".join(item["keywords"]))
     paragraphs = "\n".join(f"<p>{escape(text)}</p>" for text in item["body"])
     sources = " ".join(f'<a href="{escape(href)}">{escape(label)}</a>' for label, href in item["links"])
+    kind = item["kind"]
     return f'''<article class="card dreams-card" id="material-dream-{item['id']}" data-share-title="{title}" data-keywords="{keywords}">
+<p class="dreams-provenance" data-source-kind="{kind}">{labels[f'dreams_provenance_{kind}']}</p>
 <h3>{title}</h3>
 {paragraphs}
 <div class="references dreams-sources">{sources}</div>
@@ -75,11 +92,15 @@ def render_dreams(items, labels, icon):
         label = t[f"dreams_{group}"]
         target = f"dreams-{group}"
         jumps.append(f'<a href="#{target}">{label}</a>')
-        cards = "\n".join(render_dream_card(item) for item in items if item["group"] == group)
+        cards = "\n".join(render_dream_card(item, t) for item in items if item["group"] == group)
         sections.append(f'''<section class="dreams-group" id="{target}" aria-labelledby="{target}-title">
 <h2 id="{target}-title">{label}</h2>
 <div class="dreams-grid">{cards}</div>
 </section>''')
+    suggestions = "\n".join(
+        f'<button class="dreams-example-query" type="button" data-scope="{scope}">{t[f"dreams_try_{name}"]}</button>'
+        for name, scope in EXAMPLE_QUERIES.items()
+    )
     return f'''<section class="wrap dreams" id="dreams" aria-labelledby="dreams-heading">
 <header class="dreams-hero">
 <div><h1 id="dreams-heading">{t['dreams']}</h1><p>{t['dreams_intro']}</p></div>
@@ -88,11 +109,19 @@ def render_dreams(items, labels, icon):
 <form class="dreams-search" role="search" aria-label="{t['dreams_search']}" hidden>
 <label for="dreams-query">{t['dreams_search']}</label>
 <div class="dreams-search-controls">
-<input id="dreams-query" type="search" maxlength="120" autocomplete="off" placeholder="{t['dreams_placeholder']}">
+<input id="dreams-query" type="search" maxlength="220" autocomplete="off" placeholder="{t['dreams_placeholder']}" aria-describedby="dreams-search-help">
 <button class="button green" type="submit">{t['dreams_submit']}</button>
 <button class="button outline" type="reset" hidden>{t['dreams_clear']}</button>
 </div>
-<p class="dreams-status" role="status" data-count="{t['dreams_result']}" data-empty="{t['dreams_empty']}" hidden></p>
+<p class="dreams-search-help" id="dreams-search-help">{t['dreams_search_help']}</p>
+<fieldset class="dreams-scope">
+<legend>{t['dreams_scope']}</legend>
+<label><input type="radio" name="dreams-scope" value="all" checked> <span>{t['dreams_scope_all']}</span></label>
+<label><input type="radio" name="dreams-scope" value="sirin"> <span>{t['dreams_scope_sirin']}</span></label>
+</fieldset>
+<div class="dreams-suggestions"><span>{t['dreams_suggestions']}</span><div>{suggestions}</div></div>
+<p class="dreams-status" role="status" data-count="{t['dreams_result']}" data-empty="{t['dreams_empty']}" data-empty-sirin="{t['dreams_empty_sirin']}" data-related="{t['dreams_related']}" hidden></p>
+<button class="button outline dreams-alternative" type="button" data-search-all hidden>{t['dreams_search_all']}</button>
 </form>
 <nav class="dreams-jump" aria-label="{t['dreams_nav']}">{"".join(jumps)}</nav>
 {"".join(sections)}

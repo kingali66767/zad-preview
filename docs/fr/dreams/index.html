@@ -13,15 +13,15 @@
 <link rel="alternate" hreflang="ur" href="../../ur/dreams/">
 <link rel="alternate" hreflang="zh" href="../../zh/dreams/">
 <link rel="alternate" hreflang="fr" href="../../fr/dreams/">
-<link rel="stylesheet" href="../../assets/style.css?v=20261203-2">
-<link rel="stylesheet" href="../../assets/discover.css?v=20261203-2">
-<link rel="stylesheet" href="../../assets/section-icons.css?v=20261203-2">
-<link rel="stylesheet" href="../../assets/glass.css?v=20261203-2">
-<link rel="stylesheet" href="../../assets/sections.css?v=20261203-2">
-<link rel="stylesheet" href="../../assets/dreams.css?v=20261203-2">
-<script src="../../assets/locales/fr.js?v=20261203-2" defer></script>
-<script src="../../assets/site.js?v=20261203-2" defer></script>
-<script src="../../assets/dreams.js?v=20261203-2" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=20261203-3">
+<link rel="stylesheet" href="../../assets/discover.css?v=20261203-3">
+<link rel="stylesheet" href="../../assets/section-icons.css?v=20261203-3">
+<link rel="stylesheet" href="../../assets/glass.css?v=20261203-3">
+<link rel="stylesheet" href="../../assets/sections.css?v=20261203-3">
+<link rel="stylesheet" href="../../assets/dreams.css?v=20261203-3">
+<script src="../../assets/locales/fr.js?v=20261203-3" defer></script>
+<script src="../../assets/site.js?v=20261203-3" defer></script>
+<script src="../../assets/dreams.js?v=20261203-3" defer></script>
 </head>
 <body data-page="dreams">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -73,26 +73,74 @@
 <form class="dreams-search" role="search" aria-label="Rechercher dans cette rubrique" hidden>
 <label for="dreams-query">Rechercher dans cette rubrique</label>
 <div class="dreams-search-controls">
-<input id="dreams-query" type="search" maxlength="120" autocomplete="off" placeholder="Ex. lait ou rêve troublant">
+<input id="dreams-query" type="search" maxlength="220" autocomplete="off" placeholder="Ex. lait ou rêve troublant" aria-describedby="dreams-search-help">
 <button class="button green" type="submit">Rechercher</button>
 <button class="button outline" type="reset" hidden>Effacer la recherche</button>
 </div>
-<p class="dreams-status" role="status" data-count="Résultats ({count})" data-empty="Essayez un autre terme, comme lait ou rêve agréable." hidden></p>
+<p class="dreams-search-help" id="dreams-search-help">Saisissez un thème ou une courte description. L’attribution figure sur chaque notice</p>
+<fieldset class="dreams-scope">
+<legend>Périmètre de recherche</legend>
+<label><input type="radio" name="dreams-scope" value="all" checked> <span>Toutes les sources</span></label>
+<label><input type="radio" name="dreams-scope" value="sirin"> <span>Contenus sur Ibn Sirin</span></label>
+</fieldset>
+<div class="dreams-suggestions"><span>Essayez de rechercher</span><div><button class="dreams-example-query" type="button" data-scope="sirin">rêve de jour</button>
+<button class="dreams-example-query" type="button" data-scope="sirin">livre des rêves d’Ibn Sirin</button>
+<button class="dreams-example-query" type="button" data-scope="all">lait en rêve</button>
+<button class="dreams-example-query" type="button" data-scope="all">rêve troublant</button></div></div>
+<p class="dreams-status" role="status" data-count="Résultats ({count})" data-empty="Essayez un autre terme, comme lait ou rêve agréable." data-empty-sirin="Essayez un terme tiré des récits disponibles ou recherchez dans toutes les sources" data-related="Contenus apparentés" hidden></p>
+<button class="button outline dreams-alternative" type="button" data-search-all hidden>Rechercher dans toutes les sources</button>
 </form>
-<nav class="dreams-jump" aria-label="Thèmes de cette rubrique"><a href="#dreams-guide">Comment réagir à un rêve</a><a href="#dreams-examples">Exemples du Coran et de la Sunna</a><a href="#dreams-faq">Questions fréquentes</a></nav>
-<section class="dreams-group" id="dreams-guide" aria-labelledby="dreams-guide-title">
+<nav class="dreams-jump" aria-label="Thèmes de cette rubrique"><a href="#dreams-sirin">Ibn Sirin et les sources</a><a href="#dreams-guide">Comment réagir à un rêve</a><a href="#dreams-examples">Exemples du Coran et de la Sunna</a><a href="#dreams-faq">Questions fréquentes</a></nav>
+<section class="dreams-group" id="dreams-sirin" aria-labelledby="dreams-sirin-title">
+<h2 id="dreams-sirin-title">Ibn Sirin et les sources</h2>
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-ibn-sirin-daytime" data-share-title="Les rêves de jour selon Ibn Sirin" data-keywords="Ibn Sirin Muhammad ibn Sirin rêve de jour rêve en journée sieste rêve de nuit Ibn Awn al-Bukhari">
+<p class="dreams-provenance" data-source-kind="sirin">Propos rapporté d’Ibn Sirin</p>
+<h3>Les rêves de jour selon Ibn Sirin</h3>
+<p>Au début du chapitre sur les rêves de jour, al-Bukhari rapporte par Ibn ‘Awn l’avis d’Ibn Sirin selon lequel les rêves faits en dormant le jour sont semblables à ceux de la nuit.</p>
+<div class="references dreams-sources"><a href="https://www.islamweb.net/ar/library/content/0/6710/باب-الرؤيا-بالنهار">Sahih al-Bukhari, chapitre sur les rêves de jour</a></div>
+</article>
+<article class="card dreams-card" id="material-dream-ibn-sirin-waking" data-share-title="Le conseil d’Ibn Sirin à qui lui parle de son rêve" data-keywords="Ibn Sirin Muhammad ibn Sirin vie éveillée crainte d’Allah inquiétude après un rêve conseil Jarir ibn Hazim Abu Nuaym">
+<p class="dreams-provenance" data-source-kind="sirin">Propos rapporté d’Ibn Sirin</p>
+<h3>Le conseil d’Ibn Sirin à qui lui parle de son rêve</h3>
+<p>Abu Nu‘aym rapporte d’après Jarir ibn Hazim qu’Ibn Sirin conseillait à ceux qui l’interrogeaient au sujet d’un rêve de craindre Allah dans leur vie éveillée et de se rassurer au sujet de ce qu’ils avaient vu en dormant.</p>
+<div class="references dreams-sources"><a href="https://islamweb.net/ar/library/content/131/656/اجتهاده-بالعبادة-وتذكيره-الناس-بالسوق">Hilyat al-Awliya d’Abu Nu‘aym, notice consacrée à Ibn Sirin</a></div>
+</article>
+<article class="card dreams-card" id="material-dream-ibn-sirin-prophet" data-share-title="Ce qu’Ibn Sirin demandait à qui disait avoir vu le Prophète ﷺ en rêve" data-keywords="Ibn Sirin voir le Prophète en rêve Prophète Muhammad apparence du Prophète description Ibn Hajar Fath al-Bari Ayyub">
+<p class="dreams-provenance" data-source-kind="sirin">Propos rapporté d’Ibn Sirin</p>
+<h3>Ce qu’Ibn Sirin demandait à qui disait avoir vu le Prophète ﷺ en rêve</h3>
+<p>Al-Bukhari rapporte qu’Ibn Sirin précisait, au sujet d’un rêve où l’on voit le Prophète ﷺ, qu’il fallait l’avoir vu sous son apparence réelle. Ibn Hajar cite, d’après Ayyub et par une chaîne qu’il juge authentique, un récit selon lequel Ibn Sirin demandait à la personne qui lui racontait ce rêve de décrire celui qu’elle avait vu.</p>
+<div class="references dreams-sources"><a href="https://sunnah.com/bukhari:6993">Sahih al-Bukhari, remarque d’Ibn Sirin sur le hadith 6993</a> <a href="https://www.islamweb.net/ar/library/content/52/12813/باب-من-رأى-النبي-صلى-الله-عليه-وسلم-في-المنام">Ibn Hajar, Fath al-Bari, commentaire du hadith 6993</a></div>
+</article>
+<article class="card dreams-card" id="material-dream-ibn-sirin-fetters" data-share-title="Les entraves en rêve et l’attribution de leur interprétation" data-keywords="Ibn Sirin entraves fers chaînes fermeté dans la religion attribution transmission Abu Hurayra">
+<p class="dreams-provenance" data-source-kind="transmission">Attribution du récit</p>
+<h3>Les entraves en rêve et l’attribution de leur interprétation</h3>
+<p>Des récits sur les rêves associent les entraves à la fermeté dans la religion. Dans l’une des versions de Muslim, le transmetteur hésite sur l’attribution de ces mots au hadith ou à Ibn Sirin.</p>
+<p>Après un récit que Muhammad ibn Sirin rapporte d’Abu Hurayra, al-Bukhari indique que cette expression était employée. Ces deux versions permettent de voir comment les mots ont été transmis.</p>
+<div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">Sahih Muslim 2263a</a> <a href="https://sunnah.com/bukhari:7017">Sahih al-Bukhari 7017</a></div>
+</article>
+<article class="card dreams-card" id="material-dream-ibn-sirin-book" data-share-title="L’attribution du livre des rêves à Ibn Sirin est-elle établie ?" data-keywords="Ibn Sirin livre des rêves d’Ibn Sirin dictionnaire des rêves auteur du livre ouvrage attribué Ibn Baz Islamweb ouvrages d’interprétation">
+<p class="dreams-provenance" data-source-kind="book">Attribution du livre</p>
+<h3>L’attribution du livre des rêves à Ibn Sirin est-elle établie ?</h3>
+<p>Dans sa fatwa, Islamweb explique que les biographies consultées ne fournissent pas de preuve qu’Ibn Sirin a écrit le livre qui circule sous son nom.</p>
+<p>Le cheikh Ibn Baz conseille de consulter les ouvrages de ce genre en s’appuyant sur les hadiths, les preuves et les circonstances, puis de vérifier les points qui restent incertains.</p>
+<div class="references dreams-sources"><a href="https://www.islamweb.net/ar/fatwa/41552/">Islamweb sur le livre attribué à Ibn Sirin</a> <a href="https://binbaz.org.sa/fatwas/14507/حكم-قراءة-كتب-تفسير-الاحلام">Ibn Baz sur la lecture des ouvrages d’interprétation des rêves</a></div>
+</article></div>
+</section><section class="dreams-group" id="dreams-guide" aria-labelledby="dreams-guide-title">
 <h2 id="dreams-guide-title">Comment réagir à un rêve</h2>
 <div class="dreams-grid"><article class="card dreams-card" id="material-dream-dream-types" data-share-title="Quels types de rêves la Sunna mentionne-t-elle ?" data-keywords="types de rêves bon rêve rêve véridique cauchemar pensées Satan bonne annonce">
+<p class="dreams-provenance" data-source-kind="hadith">Hadith authentique</p>
 <h3>Quels types de rêves la Sunna mentionne-t-elle ?</h3>
 <p>Le Prophète ﷺ a mentionné trois types de rêves. Le premier est un bon rêve qui apporte une bonne nouvelle de la part d’Allah. Le deuxième est un rêve par lequel Satan attriste la personne. Le troisième reflète les pensées qui l’occupent à l’état de veille.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">Sahih Muslim, n° 2263a</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-pleasant-dream" data-share-title="Que faire après un rêve agréable ?" data-keywords="rêve agréable bon rêve bonne annonce louer Allah raconter partager un rêve remercier Allah">
+<p class="dreams-provenance" data-source-kind="hadith">Hadith authentique</p>
 <h3>Que faire après un rêve agréable ?</h3>
 <p>Louez Allah pour ce rêve. Si vous souhaitez le raconter, choisissez une personne que vous aimez. La première recommandation figure dans le hadith transmis par Abou Saïd al-Khoudri et la seconde dans celui d’Abou Qatada, qu’Allah les agrée.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7045">Sahih al-Bukhari, n° 7045</a> <a href="https://sunnah.com/bukhari:7044">Sahih al-Bukhari, n° 7044</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-disturbing-dream" data-share-title="Que faire après un rêve troublant ?" data-keywords="rêve troublant cauchemar mauvais rêve peur chercher refuge côté gauche prière rêve angoissant">
+<p class="dreams-provenance" data-source-kind="hadith">Hadith authentique</p>
 <h3>Que faire après un rêve troublant ?</h3>
 <p>Cherchez trois fois refuge auprès d’Allah contre Satan et cherchez aussi refuge contre le mal de ce que vous avez vu. Crachez légèrement trois fois sur votre gauche, puis changez de côté.</p>
 <p>Gardez le rêve pour vous. Une autre version rapportée dans le Sahih de Muslim invite celui qui voit un rêve qui lui déplaît à se lever pour prier.</p>
@@ -101,23 +149,27 @@
 </section><section class="dreams-group" id="dreams-examples" aria-labelledby="dreams-examples-title">
 <h2 id="dreams-examples-title">Exemples du Coran et de la Sunna</h2>
 <div class="dreams-grid"><article class="card dreams-card" id="material-dream-joseph-stars" data-share-title="Les étoiles, le soleil et la lune dans le rêve de Joseph" data-keywords="Joseph Youssouf onze étoiles soleil lune prosternation famille rêve dans le Coran">
+<p class="dreams-provenance" data-source-kind="quran">Coran</p>
 <h3>Les étoiles, le soleil et la lune dans le rêve de Joseph</h3>
 <p>Joseph, que la paix soit sur lui, a dit à son père qu’il avait vu onze étoiles, le soleil et la lune se prosterner devant lui.</p>
 <p>Plus tard, lorsque sa famille l’a rejoint et s’est prosternée devant lui, Joseph a dit à son père que son rêve s’était réalisé.</p>
 <div class="references dreams-sources"><a href="https://quran.com/12/4">Coran 12:4</a> <a href="https://quran.com/12/100">Coran 12:100</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-king-cows" data-share-title="Les vaches et les épis dans le rêve du roi" data-keywords="roi vaches épis Joseph Youssouf récolte sept années années difficiles">
+<p class="dreams-provenance" data-source-kind="quran">Coran</p>
 <h3>Les vaches et les épis dans le rêve du roi</h3>
 <p>Le roi a vu sept vaches maigres dévorer sept vaches grasses, ainsi que sept épis verts et d’autres desséchés.</p>
 <p>Joseph, que la paix soit sur lui, a expliqué que sept années de culture seraient suivies de sept années difficiles. Il a conseillé de laisser l’essentiel de la récolte dans les épis et a annoncé une année de pluie après les années difficiles.</p>
 <div class="references dreams-sources"><a href="https://quran.com/12/43">Coran 12:43</a> <a href="https://quran.com/12/47">Coran 12:47</a> <a href="https://quran.com/12/48">Coran 12:48</a> <a href="https://quran.com/12/49">Coran 12:49</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-milk-knowledge" data-share-title="Le lait dans le rêve du Prophète" data-keywords="lait coupe de lait savoir connaissance Umar Omar rêve du Prophète interprétation prophétique">
+<p class="dreams-provenance" data-source-kind="hadith">Hadith authentique</p>
 <h3>Le lait dans le rêve du Prophète</h3>
 <p>Le Prophète ﷺ a rêvé qu’il buvait à une coupe de lait, puis qu’il donnait le reste à Umar ibn al-Khattab, qu’Allah l’agrée. Quand on lui a demandé comment il interprétait ce rêve, il a répondu que le lait représentait le savoir.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7006">Sahih al-Bukhari, n° 7006</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-garments-faith" data-share-title="Les tuniques de différentes longueurs dans le rêve du Prophète" data-keywords="tuniques chemises vêtements religion foi Umar Omar tunique longue">
+<p class="dreams-provenance" data-source-kind="hadith">Hadith authentique</p>
 <h3>Les tuniques de différentes longueurs dans le rêve du Prophète</h3>
 <p>Le Prophète ﷺ a vu en rêve des personnes vêtues de tuniques de différentes longueurs. Celle d’Umar ibn al-Khattab, qu’Allah l’agrée, traînait derrière lui. Quand on l’a interrogé sur l’interprétation du rêve, le Prophète a répondu qu’il s’agissait de la religion.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7008">Sahih al-Bukhari, n° 7008</a></div>
@@ -125,17 +177,20 @@
 </section><section class="dreams-group" id="dreams-faq" aria-labelledby="dreams-faq-title">
 <h2 id="dreams-faq-title">Questions fréquentes</h2>
 <div class="dreams-grid"><article class="card dreams-card" id="material-dream-waking-thoughts" data-share-title="Un rêve peut-il refléter ce qui occupe mes pensées ?" data-keywords="pensées préoccupations rendez-vous état de veille vie quotidienne réflexion rêve récurrent">
+<p class="dreams-provenance" data-source-kind="hadith">Hadith authentique</p>
 <h3>Un rêve peut-il refléter ce qui occupe mes pensées ?</h3>
 <p>Oui. Le hadith mentionne des rêves qui reflètent les pensées d’une personne. Si vous pensez beaucoup à un rendez-vous à venir et que vous en rêvez, vos préoccupations de la journée peuvent l’expliquer.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">Sahih Muslim, n° 2263a</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-who-to-tell" data-share-title="À qui raconter mon rêve si je souhaite une interprétation ?" data-keywords="à qui raconter partager un rêve bon rêve mauvais rêve demander une interprétation Ibn Baz interprète">
+<p class="dreams-provenance" data-source-kind="guidance">Hadith et fatwa</p>
 <h3>À qui raconter mon rêve si je souhaite une interprétation ?</h3>
 <p>Si vous souhaitez raconter un rêve qui vous a plu, choisissez une personne que vous aimez. Gardez pour vous un rêve qui vous a déplu.</p>
 <p>Pour demander une interprétation, consultez une personne qui connaît le sujet et ses textes de référence. Le cheikh Ibn Baz recommande d’aborder l’interprétation avec savoir et discernement.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7044">Sahih al-Bukhari, n° 7044</a> <a href="https://binbaz.org.sa/fatwas/23379/%D9%85%D8%A7-%D8%A7%D9%84%D8%B0%D9%8A-%D9%8A%D8%B9%D8%AA%D9%85%D8%AF-%D8%B9%D9%84%D9%8A%D9%87-%D9%81%D9%8A-%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%88%D9%89">Avis du cheikh Ibn Baz sur l’interprétation des rêves</a></div>
 </article>
 <article class="card dreams-card" id="material-dream-interpreting-symbols" data-share-title="Un seul symbole suffit-il pour interpréter mon rêve ?" data-keywords="symboles signification du lait signification des vêtements contexte du rêve rêve personnel interprétation Ibn Baz">
+<p class="dreams-provenance" data-source-kind="guidance">Hadith et fatwa</p>
 <h3>Un seul symbole suffit-il pour interpréter mon rêve ?</h3>
 <p>Les interprétations du lait et des tuniques s’appliquent aux rêves rapportés dans ces exemples. Lisez chaque récit dans son intégralité pour comprendre le sens qui lui a été donné.</p>
 <p>Si vous souhaitez faire interpréter un rêve, adressez-vous à une personne qui connaît l’interprétation des rêves et ses textes de référence, et qui peut examiner l’ensemble de votre récit.</p>

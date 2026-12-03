@@ -214,3 +214,118 @@
   .dreams-hero { background: var(--dreams-cream); }
   .dreams :is(.dreams-search, .dreams-card) { background: var(--white); }
 }
+
+.dreams-search-help {
+  margin-block: 8px 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.dreams-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-inline-size: 0;
+  margin-block: 12px;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dreams-scope legend {
+  max-inline-size: 100%;
+  padding: 0;
+  margin-block-end: 6px;
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.dreams-scope label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--dreams-soft-line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dreams-scope label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--green-tint);
+}
+
+.dreams-scope input[type="radio"] {
+  flex: 0 0 auto;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.dreams-suggestions,
+.dreams-suggestions > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-inline-size: 0;
+}
+
+.dreams-suggestions > span {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.dreams-example-query,
+.dreams-alternative {
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: 5px 12px;
+  border: 1px solid var(--dreams-soft-line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--accent);
+  font-size: .95rem;
+  font-weight: 700;
+  white-space: normal;
+}
+
+.dreams-example-query:hover,
+.dreams-alternative:hover { background: var(--green-tint); }
+
+.dreams-alternative { margin-block-start: 6px; }
+
+.dreams-card .dreams-provenance {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  margin-block: 0 7px;
+  padding: 2px 8px;
+  border: 1px solid var(--dreams-soft-line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.dreams-provenance[data-source-kind="sirin"] {
+  border-color: var(--accent);
+  background: var(--green-tint);
+  color: var(--accent);
+}
+
+.dreams-provenance:is([data-source-kind="transmission"], [data-source-kind="book"]) {
+  border-color: var(--dreams-gold-border);
+  background: var(--dreams-cream);
+  color: #694b24;
+}

@@ -184,3 +184,22 @@ dreams_submit	بحث	Search	تلاش کریں	搜索	Rechercher
 dreams_clear	مسح البحث	Clear search	تلاش مٹائیں	清除搜索	Effacer la recherche
 dreams_result	عدد النتائج {count}	Results ({count})	نتائج کی تعداد {count}	找到 {count} 条结果	Résultats ({count})
 dreams_empty	جرّب كلمة أخرى مثل اللبن أو الرؤيا الطيبة.	Try another term, such as milk or a pleasant dream.	دودھ یا اچھا خواب جیسا کوئی اور لفظ آزمائیں۔	试试其他词语，例如牛奶或好梦。	Essayez un autre terme, comme lait ou rêve agréable.
+dreams_sirin	ابن سيرين ومصادره	Ibn Sirin and the sources	ابن سیرین اور ان کے مآخذ	伊本·西林与文献来源	Ibn Sirin et les sources
+dreams_scope	نطاق البحث	Search scope	تلاش کا دائرہ	搜索范围	Périmètre de recherche
+dreams_scope_all	جميع المصادر	All sources	تمام مآخذ	所有来源	Toutes les sources
+dreams_scope_sirin	مواد ابن سيرين	Ibn Sirin entries	ابن سیرین سے متعلق مواد	伊本·西林相关材料	Contenus sur Ibn Sirin
+dreams_provenance_quran	القرآن الكريم	Qur’an	قرآن کریم	《古兰经》	Coran
+dreams_provenance_hadith	حديث صحيح	Authentic hadith	صحیح حدیث	可靠圣训	Hadith authentique
+dreams_provenance_guidance	حديث وفتوى	Hadith and fatwa	حدیث اور فتویٰ	圣训与教法解答	Hadith et fatwa
+dreams_provenance_sirin	نقل عن ابن سيرين	Report from Ibn Sirin	ابن سیرین سے منقول	引自伊本·西林	Propos rapporté d’Ibn Sirin
+dreams_provenance_transmission	بيان نسبة الرواية	Attribution of the report	روایت کی نسبت کی وضاحت	传述归属说明	Attribution du récit
+dreams_provenance_book	تحقيق نسبة الكتاب	Attribution of the book	کتاب کی نسبت کی تحقیق	书籍作者归属考证	Attribution du livre
+dreams_related	مواد قريبة من كلمات البحث	Related entries	تلاش سے ملتا جلتا مواد	相关材料	Contenus apparentés
+dreams_empty_sirin	جرّب كلمة من النقول المتاحة، أو ابحث في جميع المصادر	Try a term from the available reports or search all sources	موجودہ روایات سے کوئی لفظ آزمائیں یا تمام مآخذ میں تلاش کریں	请尝试使用现有传述中的词语，或在所有来源中搜索	Essayez un terme tiré des récits disponibles ou recherchez dans toutes les sources
+dreams_search_all	البحث في جميع المصادر	Search all sources	تمام مآخذ میں تلاش کریں	搜索所有来源	Rechercher dans toutes les sources
+dreams_suggestions	جرّب البحث عن	Try searching for	یہ تلاش کر کے دیکھیں	试试搜索	Essayez de rechercher
+dreams_try_daytime	رؤيا النهار	daytime dream	دن کا خواب	白天做梦	rêve de jour
+dreams_try_book	كتاب ابن سيرين	Ibn Sirin dream book	ابن سیرین کی کتاب	伊本西林解梦书	livre des rêves d’Ibn Sirin
+dreams_try_milk	رؤيا اللبن	milk in a dream	خواب میں دودھ	梦见牛奶	lait en rêve
+dreams_try_disturbing	حلم مزعج	disturbing dream	پریشان کن خواب	令人不安的梦	rêve troublant
+dreams_search_help	اكتب الموضوع أو وصفًا قصيرًا. ستظهر نسبة كل مادة معها	Enter a topic or a brief description. Each entry shows its attribution	کوئی موضوع یا مختصر تفصیل لکھیں۔ ہر اندراج کے ساتھ اس کی نسبت دکھائی دے گی	输入主题或简短描述。每条材料会注明其出处。	Saisissez un thème ou une courte description. L’attribution figure sur chaque notice
