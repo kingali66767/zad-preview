@@ -1,0 +1,87 @@
+{
+  "dream-types": {
+    "title": "What kinds of dreams are mentioned in the Sunnah?",
+    "body": [
+      "The Prophet ﷺ mentioned three kinds of dreams. One is a good dream that brings glad tidings from Allah. Another is a distressing dream from Satan. The third reflects what a person has been thinking about while awake."
+    ],
+    "keywords": ["kinds of dreams", "true dream", "good dream", "nightmare", "waking thoughts", "Satan", "glad tidings"],
+    "labels": ["Sahih Muslim 2263a"]
+  },
+  "pleasant-dream": {
+    "title": "What should I do after a pleasant dream?",
+    "body": [
+      "Praise Allah for the dream. If you wish to tell someone about it, choose a person you love. The first recommendation is in the hadith narrated by Abu Sa‘id al-Khudri and the second is in the hadith narrated by Abu Qatada, may Allah be pleased with them."
+    ],
+    "keywords": ["pleasant dream", "good dream", "glad tidings", "praise Allah", "tell someone", "share a dream", "thank Allah"],
+    "labels": ["Sahih al-Bukhari 7045", "Sahih al-Bukhari 7044"]
+  },
+  "disturbing-dream": {
+    "title": "What should I do after a disturbing dream?",
+    "body": [
+      "Seek refuge with Allah from Satan three times. Seek His protection from the harm of what you saw. Spit lightly to your left three times and turn onto your other side.",
+      "Keep the dream to yourself. Another narration in Sahih Muslim advises the person who sees a dream they dislike to get up and pray."
+    ],
+    "keywords": ["disturbing dream", "nightmare", "bad dream", "fear", "seek refuge", "left side", "pray", "troubling dream"],
+    "labels": ["Sahih Muslim 2262", "Sahih al-Bukhari 7044", "Sahih Muslim 2263a"]
+  },
+  "joseph-stars": {
+    "title": "Joseph’s dream of the stars, the sun and the moon",
+    "body": [
+      "Joseph, peace be upon him, told his father that he had seen eleven stars, the sun and the moon prostrating before him.",
+      "Later, when his family gathered with him and fell before him in prostration, Joseph told his father that this was the fulfilment of his earlier dream."
+    ],
+    "keywords": ["Joseph", "Yusuf", "eleven stars", "sun", "moon", "prostration", "family", "dream in the Qur’an"],
+    "labels": ["Qur’an 12:4", "Qur’an 12:100"]
+  },
+  "king-cows": {
+    "title": "The king’s dream of the cows and ears of grain",
+    "body": [
+      "The king saw seven lean cows eating seven fat cows, along with seven green ears of grain and others that were dry.",
+      "Joseph, peace be upon him, explained that seven years of cultivation would be followed by seven difficult years. He advised them to store most of the harvest in the ears and foretold a year of rain after the hard years."
+    ],
+    "keywords": ["king", "cows", "ears of grain", "Joseph", "Yusuf", "harvest", "seven years", "years of hardship"],
+    "labels": ["Qur’an 12:43", "Qur’an 12:47", "Qur’an 12:48", "Qur’an 12:49"]
+  },
+  "milk-knowledge": {
+    "title": "Milk in the Prophet’s dream",
+    "body": [
+      "The Prophet ﷺ dreamed that he drank from a cup of milk and gave what remained to Umar ibn al-Khattab, may Allah be pleased with him. When asked how he interpreted the dream, he answered that it represented knowledge."
+    ],
+    "keywords": ["milk", "cup of milk", "knowledge", "Umar", "Omar", "Prophet’s dream", "Prophetic interpretation"],
+    "labels": ["Sahih al-Bukhari 7006"]
+  },
+  "garments-faith": {
+    "title": "The different lengths of shirts in the Prophet’s dream",
+    "body": [
+      "The Prophet ﷺ saw people wearing shirts of different lengths in a dream. Umar ibn al-Khattab, may Allah be pleased with him, was wearing a shirt that trailed behind him. When asked how he interpreted the dream, the Prophet explained it as religion."
+    ],
+    "keywords": ["shirts", "garments", "clothing", "religion", "faith", "Umar", "Omar", "trailing shirt"],
+    "labels": ["Sahih al-Bukhari 7008"]
+  },
+  "waking-thoughts": {
+    "title": "Can a dream reflect something I have been thinking about?",
+    "body": [
+      "Yes. The hadith includes a kind of dream that reflects what occupies a person’s thoughts. If you spend time thinking about an upcoming appointment and then dream about it, your waking thoughts are a possible explanation."
+    ],
+    "keywords": ["waking thoughts", "preoccupation", "appointment", "everyday thoughts", "thinking", "self-talk", "daily life"],
+    "labels": ["Sahih Muslim 2263a"]
+  },
+  "who-to-tell": {
+    "title": "Who should I tell if I want my dream interpreted?",
+    "body": [
+      "If you want to share a dream you liked, tell someone you love. Keep a dream you disliked to yourself.",
+      "If you want to seek an interpretation, turn to someone who knows the subject and its evidence. Sheikh Ibn Baz advises that dream interpretation be undertaken with knowledge and insight."
+    ],
+    "keywords": ["who to tell", "share a dream", "good dream", "bad dream", "seek interpretation", "Ibn Baz", "qualified interpreter"],
+    "labels": ["Sahih al-Bukhari 7044", "Ibn Baz’s guidance on dream interpretation"]
+  },
+  "interpreting-symbols": {
+    "title": "Is one symbol enough to interpret my dream?",
+    "body": [
+      "The interpretations given in the examples about milk and shirts apply to those dreams. Read each account in full to understand the meaning given in it.",
+      "If you wish to ask about your own dream, consult someone who knows dream interpretation and its sources and can consider the whole account."
+    ],
+    "keywords": ["dream symbols", "meaning of milk", "meaning of clothes", "dream context", "personal dream", "interpretation", "Ibn Baz"],
+    "labels": ["Sahih al-Bukhari 7006", "Sahih al-Bukhari 7008", "Ibn Baz’s guidance on dream interpretation"]
+  }
+}

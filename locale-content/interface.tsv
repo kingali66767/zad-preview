@@ -172,3 +172,15 @@ share_item	نسخ رابط {name}	Copy link to {name}	{name} کا لنک کاپ�
 share_address	رابط المادة	Link to this item	اس مواد کا لنک	此条目的链接	Lien vers ce contenu
 share_copied	تم نسخ الرابط.	Link copied.	لنک کاپی ہو گیا۔	链接已复制。	Lien copié.
 share_manual	انسخ الرابط المحدد.	Copy the selected link.	منتخب لنک کاپی کریں۔	请复制已选中的链接。	Copiez le lien sélectionné.
+dreams	تفسير الأحلام	Dream interpretation	خوابوں کی تعبیر	梦境解读	Interprétation des rêves
+dreams_intro	تعرّف على آداب الرؤى والأحلام، واقرأ أمثلة موثّقة لتعبيرها من القرآن والسنة.	Learn how to respond to dreams and read documented interpretations from the Qur’an and Sunnah.	رؤیا اور خواب کے آداب جانیے اور قرآن و سنت سے تعبیر کی مستند مثالیں پڑھیے۔	了解如何对待梦境，并阅读《古兰经》和圣行中有据可查的解梦实例。	Découvrez comment réagir à un rêve et lisez des exemples d’interprétation tirés du Coran et de la Sunna.
+dreams_guide	آداب الرؤى والأحلام	How to respond to dreams	رؤیا اور خواب کے آداب	如何对待梦境	Comment réagir à un rêve
+dreams_examples	أمثلة من القرآن والسنة	Examples from the Qur’an and Sunnah	قرآن و سنت سے مثالیں	《古兰经》和圣行中的实例	Exemples du Coran et de la Sunna
+dreams_faq	أسئلة شائعة	Frequently asked questions	عام سوالات	常见问题	Questions fréquentes
+dreams_nav	موضوعات القسم	Topics in this section	اس شعبے کے موضوعات	本栏目主题	Thèmes de cette rubrique
+dreams_search	ابحث في القسم	Search this section	اس شعبے میں تلاش کریں	在本栏目中搜索	Rechercher dans cette rubrique
+dreams_placeholder	مثل اللبن أو الحلم المزعج	For example, milk or a troubling dream	مثلاً دودھ یا پریشان کن خواب	例如牛奶或令人不安的梦	Ex. lait ou rêve troublant
+dreams_submit	بحث	Search	تلاش کریں	搜索	Rechercher
+dreams_clear	مسح البحث	Clear search	تلاش مٹائیں	清除搜索	Effacer la recherche
+dreams_result	عدد النتائج {count}	Results ({count})	نتائج کی تعداد {count}	找到 {count} 条结果	Résultats ({count})
+dreams_empty	جرّب كلمة أخرى مثل اللبن أو الرؤيا الطيبة.	Try another term, such as milk or a pleasant dream.	دودھ یا اچھا خواب جیسا کوئی اور لفظ آزمائیں۔	试试其他词语，例如牛奶或好梦。	Essayez un autre terme, comme lait ou rêve agréable.

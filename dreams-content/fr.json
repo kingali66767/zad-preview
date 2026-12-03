@@ -1,0 +1,87 @@
+{
+  "dream-types": {
+    "title": "Quels types de rêves la Sunna mentionne-t-elle ?",
+    "body": [
+      "Le Prophète ﷺ a mentionné trois types de rêves. Le premier est un bon rêve qui apporte une bonne nouvelle de la part d’Allah. Le deuxième est un rêve par lequel Satan attriste la personne. Le troisième reflète les pensées qui l’occupent à l’état de veille."
+    ],
+    "keywords": ["types de rêves", "bon rêve", "rêve véridique", "cauchemar", "pensées", "Satan", "bonne annonce"],
+    "labels": ["Sahih Muslim, n° 2263a"]
+  },
+  "pleasant-dream": {
+    "title": "Que faire après un rêve agréable ?",
+    "body": [
+      "Louez Allah pour ce rêve. Si vous souhaitez le raconter, choisissez une personne que vous aimez. La première recommandation figure dans le hadith transmis par Abou Saïd al-Khoudri et la seconde dans celui d’Abou Qatada, qu’Allah les agrée."
+    ],
+    "keywords": ["rêve agréable", "bon rêve", "bonne annonce", "louer Allah", "raconter", "partager un rêve", "remercier Allah"],
+    "labels": ["Sahih al-Bukhari, n° 7045", "Sahih al-Bukhari, n° 7044"]
+  },
+  "disturbing-dream": {
+    "title": "Que faire après un rêve troublant ?",
+    "body": [
+      "Cherchez trois fois refuge auprès d’Allah contre Satan et cherchez aussi refuge contre le mal de ce que vous avez vu. Crachez légèrement trois fois sur votre gauche, puis changez de côté.",
+      "Gardez le rêve pour vous. Une autre version rapportée dans le Sahih de Muslim invite celui qui voit un rêve qui lui déplaît à se lever pour prier."
+    ],
+    "keywords": ["rêve troublant", "cauchemar", "mauvais rêve", "peur", "chercher refuge", "côté gauche", "prière", "rêve angoissant"],
+    "labels": ["Sahih Muslim, n° 2262", "Sahih al-Bukhari, n° 7044", "Sahih Muslim, n° 2263a"]
+  },
+  "joseph-stars": {
+    "title": "Les étoiles, le soleil et la lune dans le rêve de Joseph",
+    "body": [
+      "Joseph, que la paix soit sur lui, a dit à son père qu’il avait vu onze étoiles, le soleil et la lune se prosterner devant lui.",
+      "Plus tard, lorsque sa famille l’a rejoint et s’est prosternée devant lui, Joseph a dit à son père que son rêve s’était réalisé."
+    ],
+    "keywords": ["Joseph", "Youssouf", "onze étoiles", "soleil", "lune", "prosternation", "famille", "rêve dans le Coran"],
+    "labels": ["Coran 12:4", "Coran 12:100"]
+  },
+  "king-cows": {
+    "title": "Les vaches et les épis dans le rêve du roi",
+    "body": [
+      "Le roi a vu sept vaches maigres dévorer sept vaches grasses, ainsi que sept épis verts et d’autres desséchés.",
+      "Joseph, que la paix soit sur lui, a expliqué que sept années de culture seraient suivies de sept années difficiles. Il a conseillé de laisser l’essentiel de la récolte dans les épis et a annoncé une année de pluie après les années difficiles."
+    ],
+    "keywords": ["roi", "vaches", "épis", "Joseph", "Youssouf", "récolte", "sept années", "années difficiles"],
+    "labels": ["Coran 12:43", "Coran 12:47", "Coran 12:48", "Coran 12:49"]
+  },
+  "milk-knowledge": {
+    "title": "Le lait dans le rêve du Prophète",
+    "body": [
+      "Le Prophète ﷺ a rêvé qu’il buvait à une coupe de lait, puis qu’il donnait le reste à Umar ibn al-Khattab, qu’Allah l’agrée. Quand on lui a demandé comment il interprétait ce rêve, il a répondu que le lait représentait le savoir."
+    ],
+    "keywords": ["lait", "coupe de lait", "savoir", "connaissance", "Umar", "Omar", "rêve du Prophète", "interprétation prophétique"],
+    "labels": ["Sahih al-Bukhari, n° 7006"]
+  },
+  "garments-faith": {
+    "title": "Les tuniques de différentes longueurs dans le rêve du Prophète",
+    "body": [
+      "Le Prophète ﷺ a vu en rêve des personnes vêtues de tuniques de différentes longueurs. Celle d’Umar ibn al-Khattab, qu’Allah l’agrée, traînait derrière lui. Quand on l’a interrogé sur l’interprétation du rêve, le Prophète a répondu qu’il s’agissait de la religion."
+    ],
+    "keywords": ["tuniques", "chemises", "vêtements", "religion", "foi", "Umar", "Omar", "tunique longue"],
+    "labels": ["Sahih al-Bukhari, n° 7008"]
+  },
+  "waking-thoughts": {
+    "title": "Un rêve peut-il refléter ce qui occupe mes pensées ?",
+    "body": [
+      "Oui. Le hadith mentionne des rêves qui reflètent les pensées d’une personne. Si vous pensez beaucoup à un rendez-vous à venir et que vous en rêvez, vos préoccupations de la journée peuvent l’expliquer."
+    ],
+    "keywords": ["pensées", "préoccupations", "rendez-vous", "état de veille", "vie quotidienne", "réflexion", "rêve récurrent"],
+    "labels": ["Sahih Muslim, n° 2263a"]
+  },
+  "who-to-tell": {
+    "title": "À qui raconter mon rêve si je souhaite une interprétation ?",
+    "body": [
+      "Si vous souhaitez raconter un rêve qui vous a plu, choisissez une personne que vous aimez. Gardez pour vous un rêve qui vous a déplu.",
+      "Pour demander une interprétation, consultez une personne qui connaît le sujet et ses textes de référence. Le cheikh Ibn Baz recommande d’aborder l’interprétation avec savoir et discernement."
+    ],
+    "keywords": ["à qui raconter", "partager un rêve", "bon rêve", "mauvais rêve", "demander une interprétation", "Ibn Baz", "interprète"],
+    "labels": ["Sahih al-Bukhari, n° 7044", "Avis du cheikh Ibn Baz sur l’interprétation des rêves"]
+  },
+  "interpreting-symbols": {
+    "title": "Un seul symbole suffit-il pour interpréter mon rêve ?",
+    "body": [
+      "Les interprétations du lait et des tuniques s’appliquent aux rêves rapportés dans ces exemples. Lisez chaque récit dans son intégralité pour comprendre le sens qui lui a été donné.",
+      "Si vous souhaitez faire interpréter un rêve, adressez-vous à une personne qui connaît l’interprétation des rêves et ses textes de référence, et qui peut examiner l’ensemble de votre récit."
+    ],
+    "keywords": ["symboles", "signification du lait", "signification des vêtements", "contexte du rêve", "rêve personnel", "interprétation", "Ibn Baz"],
+    "labels": ["Sahih al-Bukhari, n° 7006", "Sahih al-Bukhari, n° 7008", "Avis du cheikh Ibn Baz sur l’interprétation des rêves"]
+  }
+}

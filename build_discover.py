@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from adhkar_counters import render_counters, validate_counters
 from competition_library import load_competition, render_competition
 from discover_audio import RECITATION_ORIGIN, render_prayer_audio, render_shahada_audio
+from dreams_library import load_dreams, render_dreams
 from quiz_library import load_quizzes, render_quizzes
 from sermon_library import read_sermon_library, render_sermon_detail, render_sermon_index
 
@@ -22,7 +23,7 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261203-1"
+REVISION = "20261203-2"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -41,6 +42,7 @@ SECTIONS = {
     "prayer": "مواقيت الصلاة",
     "worship": "الوضوء والصلاة",
     "adhkar": "الأذكار اليومية",
+    "dreams": "تفسير الأحلام",
     "reading": "خطة القراءة",
     "discover": "تعرّف على الإسلام",
     "sources": "مصادر المكتبة",
@@ -403,11 +405,14 @@ def render_adhkar_category(category, locale):
         chapter = (f'<p class="section-intro">{escape(labels["hisn_context"])} {source}</p>'
                    f'<details class="prayer-note hisn-review"><summary>{escape(labels["hisn_review_heading"])}</summary>'
                    f'<ul>{reviews}</ul></details>')
+    related = (f'<p class="section-intro">{link("../../dreams/", labels["dreams"])}</p>'
+               if category["slug"] == "sleep" else "")
     return f'''<section class="wrap adhkar-detail" id="adhkar-category" aria-labelledby="adhkar-heading">
 <a class="adhkar-back" href="../">{escape(labels["adhkar_all"])}</a>
 <h1 class="section-heading" id="adhkar-heading"><span class="section-icon">{icon(category["icon"])}</span>{escape(category["title"])}</h1>
 <p class="section-intro">{escape(category["intro"])}</p>
 {chapter}
+{related}
 <div class="cards adhkar-cards">
 {cards}
 </div>
@@ -470,7 +475,8 @@ def render_header(slug, base, root, route_path, locale, *, subsection=False):
     items = []
     for route in SECTIONS:
         shape = "" if slug == "home" else icon({"discover": "discover-islam", "military": "daily",
-                                                "khutbahs": "lessons", "competition": "occasions"}.get(route, route))
+                                                "khutbahs": "lessons", "competition": "occasions",
+                                                "dreams": "adhkar"}.get(route, route))
         selected = f' aria-current="{"location" if subsection else "page"}"' if route == slug else ""
         items.append(f'<a href="{base}{route}/" data-section-link="{route}"{selected}>{shape}<span>{escape(labels[route])}</span></a>')
     links = "\n".join(items)
@@ -510,10 +516,12 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
         style_files = (*style_files, "quiz.css")
     elif slug in {"competition", "occasions"}:
         style_files = (*style_files, "competition.css")
+    elif slug == "dreams":
+        style_files = (*style_files, "dreams.css")
     styles = "\n".join(f'<link rel="stylesheet" href="{assets}{name}?v={REVISION}">' for name in style_files)
     scripts = []
     if slug == "contact" or (slug in SECTIONS and slug not in TEMPLATED_SECTIONS
-                             and slug not in {"discover", "adhkar", "military", "khutbahs", "competition"}):
+                             and slug not in {"discover", "adhkar", "military", "khutbahs", "competition", "dreams"}):
         scripts.extend(("content.js", "library-content.js"))
     if locale != "ar":
         scripts.append(f"locales/{locale}.js")
@@ -522,6 +530,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
         scripts.append("quizzes.js")
     elif slug == "competition":
         scripts.append("competition.js")
+    elif slug == "dreams":
+        scripts.append("dreams.js")
     if slug in {"home", "prayer"}:
         scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js", "qibla.js"))
     if slug == "ask":
@@ -599,6 +609,7 @@ def main():
     if any(language not in languages for language in SITE_LANGUAGES):
         parser.error("Add a Discover Islam guide for every Zad language")
     adhkar = load_adhkar()
+    dreams = load_dreams(ROOT / "dreams-content", SITE_LANGUAGES)
     competition = load_competition(ROOT / "competition-content", SITE_LANGUAGES)
     quizzes = load_quizzes(ROOT / "quiz-content", SITE_LANGUAGES)
     weekly = load_weekly()
@@ -625,6 +636,8 @@ def main():
                 body = f'<h1 class="visually-hidden">{escape(labels[slug])}</h1>\n' + render_guide(languages, locale)
             elif slug == "adhkar":
                 body = render_adhkar_index(categories, locale)
+            elif slug == "dreams":
+                body = render_dreams(dreams[locale], labels, icon("adhkar"))
             elif slug == "military":
                 body = render_military(locale, military)
             elif slug == "khutbahs":

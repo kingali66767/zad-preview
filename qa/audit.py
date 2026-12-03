@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs"
 SECTIONS = ("military", "quran", "lessons", "khutbahs", "hadith", "faq", "ask", "media", "occasions", "competition", "belief", "seerah",
-            "worship", "adhkar", "reading", "prayer", "discover", "sources", "contact")
+            "worship", "adhkar", "dreams", "reading", "prayer", "discover", "sources", "contact")
 SAUDI_CITIES = ("riyadh", "mecca", "medina", "jeddah", "dammam", "khobar", "taif", "buraydah", "hail",
                 "tabuk", "abha", "jazan", "najran", "albaha", "sakaka", "arar", "hofuf")
 ADHKAR_CATEGORIES = ("morning", "evening", "after-prayer", "sleep", "waking", "home", "food",

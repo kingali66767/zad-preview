@@ -221,6 +221,43 @@ def verify_weekly_feature(page):
     expect(page.locator("main h1")).to_be_visible()
 
 
+def verify_dreams_search(page):
+    guide = page.locator("main #dreams")
+    cards = guide.locator(".dreams-card")
+    shown = cards.filter(visible=True)
+    search = guide.locator('input[type="search"]')
+    status = guide.locator(".dreams-status")
+    expect(guide.locator(".dreams-group")).to_have_count(3)
+    expect(shown).to_have_count(10)
+    expect(status).to_be_hidden()
+    without_overflow(page)
+
+    language = page.locator("html").get_attribute("lang")
+    keyword = {"ar": "حلمت بحليب", "en": "dreamed about milk", "ur": "خواب میں دودھ",
+               "zh": "梦见牛奶", "fr": "rêve de lait"}[language]
+    search.fill(keyword)
+    search.press("Enter")
+    milk = guide.locator("#material-dream-milk-knowledge")
+    expect(milk).to_be_visible()
+    expect(milk.locator('a[href="https://sunnah.com/bukhari:7006"]')).to_be_visible()
+    expect(milk.locator(".material-share-button")).to_be_visible()
+    expect(status).to_be_visible()
+    assert 0 < shown.count() < cards.count()
+    without_overflow(page)
+
+    search.fill("zrxxqqfzz")
+    expect(shown).to_have_count(0)
+    expect(status).to_be_visible()
+    expect(guide.locator(".dreams-jump")).to_be_hidden()
+    guide.locator('button[type="reset"]').click()
+    expect(search).to_have_value("")
+    expect(search).to_be_focused()
+    expect(shown).to_have_count(10)
+    expect(status).to_be_hidden()
+    guide.locator('a[href="#dreams-examples"]').click()
+    assert page.url.endswith("#dreams-examples")
+
+
 def verify_ramadan_competition(page):
     contest = page.locator("#ramadan-competition")
     menu = contest.locator('[data-screen="setup"]')
@@ -529,6 +566,8 @@ def public_cases(suite, browser, device):
               lambda: visit("", verify_weekly_feature, device=device))
     suite.run("عام | جولة رمضانية شاملة والاستئناف ومراجعة الإجابات",
               lambda: visit("competition", verify_ramadan_competition, device=device))
+    suite.run("عام | البحث في تفسير الأحلام وفتح الأدلة",
+              lambda: visit("dreams", verify_dreams_search, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
 
@@ -1013,6 +1052,7 @@ def local_cases(suite, browser, origin):
     run("تبدّل مادة زاد الأسبوع عند بداية الأسبوع بتوقيت السعودية",
         verify_weekly_feature, section="")
     run("المسابقة الرمضانية وحفظ الجولة ومراجعة النتيجة", verify_ramadan_competition, section="competition")
+    run("البحث المحلي في الرؤى والأحلام", verify_dreams_search, section="dreams")
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 
