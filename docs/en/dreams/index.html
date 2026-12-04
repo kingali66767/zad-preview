@@ -13,15 +13,15 @@
 <link rel="alternate" hreflang="ur" href="../../ur/dreams/">
 <link rel="alternate" hreflang="zh" href="../../zh/dreams/">
 <link rel="alternate" hreflang="fr" href="../../fr/dreams/">
-<link rel="stylesheet" href="../../assets/style.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/discover.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/section-icons.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/glass.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/sections.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/dreams.css?v=20261203-3">
-<script src="../../assets/locales/en.js?v=20261203-3" defer></script>
-<script src="../../assets/site.js?v=20261203-3" defer></script>
-<script src="../../assets/dreams.js?v=20261203-3" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/discover.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/section-icons.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/glass.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/sections.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/dreams.css?v=20261205-1">
+<script src="../../assets/locales/en.js?v=20261205-1" defer></script>
+<script src="../../assets/site.js?v=20261205-1" defer></script>
+<script src="../../assets/dreams.js?v=20261205-1" defer></script>
 </head>
 <body data-page="dreams">
 <a class="skip" href="#main">Skip to content</a>
@@ -71,12 +71,26 @@
 <span class="section-icon dreams-hero-icon" aria-hidden="true"><span class="zad-icon" data-icon="adhkar" aria-hidden="true"></span></span>
 </header>
 <form class="dreams-search" role="search" aria-label="Search this section" hidden>
-<label for="dreams-query">Search this section</label>
+<label for="dreams-query">Describe your dream or enter search terms</label>
 <div class="dreams-search-controls">
-<input id="dreams-query" type="search" maxlength="220" autocomplete="off" placeholder="For example, milk or a troubling dream" aria-describedby="dreams-search-help">
-<button class="button green" type="submit">Search</button>
+<textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="For example, I dreamed I was drinking milk with my brother" aria-describedby="dreams-search-help"></textarea>
+<button class="button green" type="submit">Show what the sources say</button>
 <button class="button outline" type="reset" hidden>Clear search</button>
 </div>
+<section class="dreams-answer" aria-labelledby="dreams-answer-title" hidden
+ data-prompt-title="Describe what you saw" data-prompt-body="Start with the detail you remember best, such as milk or shirts"
+ data-example="Closest sourced example" data-report="Sourced account related to your description" data-guidance="Guidance relevant to your description"
+ data-missing-title="We found no sourced interpretation matching this description" data-missing-body="Search for the detail you remember best, or choose guidance based on how you felt when you woke up">
+<h2 id="dreams-answer-title" tabindex="-1"></h2>
+<p class="dreams-provenance" data-answer-provenance hidden></p>
+<h3 data-answer-subject hidden></h3>
+<div data-answer-body></div>
+<p class="dreams-answer-note" data-answer-context hidden>The example explains the dream reported in the source, in its original context</p>
+<p class="dreams-answer-note" data-answer-other-source hidden>This reference appeared when the search was expanded to all sources</p>
+<div class="references dreams-answer-sources" data-answer-references hidden></div>
+<a class="button outline" data-answer-read hidden>Read the full entry</a>
+<div class="references dreams-answer-sources" data-answer-next hidden><a href="#material-dream-pleasant-dream">What should I do after a pleasant dream?</a> <a href="#material-dream-disturbing-dream">What should I do after a disturbing dream?</a> <a href="#material-dream-who-to-tell">Who should I tell if I want my dream interpreted?</a></div>
+</section>
 <p class="dreams-search-help" id="dreams-search-help">Enter a topic or a brief description. Each entry shows its attribution</p>
 <fieldset class="dreams-scope">
 <legend>Search scope</legend>
@@ -93,32 +107,32 @@
 <nav class="dreams-jump" aria-label="Topics in this section"><a href="#dreams-sirin">Ibn Sirin and the sources</a><a href="#dreams-guide">How to respond to dreams</a><a href="#dreams-examples">Examples from the Qur’an and Sunnah</a><a href="#dreams-faq">Frequently asked questions</a></nav>
 <section class="dreams-group" id="dreams-sirin" aria-labelledby="dreams-sirin-title">
 <h2 id="dreams-sirin-title">Ibn Sirin and the sources</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-ibn-sirin-daytime" data-share-title="Ibn Sirin on daytime dreams" data-keywords="Ibn Sirin Muhammad ibn Sirin daytime dream afternoon nap daytime sleep night dream Ibn Awn al-Bukhari">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-ibn-sirin-daytime" data-share-title="Ibn Sirin on daytime dreams" data-keywords="Ibn Sirin Muhammad ibn Sirin daytime dream afternoon nap daytime sleep night dream Ibn Awn al-Bukhari" data-answer-cues="[&quot;daytime dream&quot;,&quot;dream during the day&quot;,&quot;during a nap&quot;,&quot;after a daytime nap&quot;,&quot;afternoon dream&quot;]">
 <p class="dreams-provenance" data-source-kind="sirin">Report from Ibn Sirin</p>
 <h3>Ibn Sirin on daytime dreams</h3>
 <p>At the beginning of his chapter on daytime dreams, al-Bukhari records Ibn ‘Awn transmitting Ibn Sirin’s view that dreams during daytime sleep are like dreams during nighttime sleep.</p>
 <div class="references dreams-sources"><a href="https://www.islamweb.net/ar/library/content/0/6710/باب-الرؤيا-بالنهار">Sahih al-Bukhari, chapter on daytime dreams</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-waking" data-share-title="Ibn Sirin’s advice to someone who asks about a dream" data-keywords="Ibn Sirin Muhammad ibn Sirin waking life mindfulness of Allah worry about dreams advice about dreams Jarir ibn Hazim Abu Nuaym">
+<article class="card dreams-card" id="material-dream-ibn-sirin-waking" data-share-title="Ibn Sirin’s advice to someone who asks about a dream" data-keywords="Ibn Sirin Muhammad ibn Sirin waking life mindfulness of Allah worry about dreams advice about dreams Jarir ibn Hazim Abu Nuaym" data-answer-cues="[&quot;while awake&quot;,&quot;piety while awake&quot;]">
 <p class="dreams-provenance" data-source-kind="sirin">Report from Ibn Sirin</p>
 <h3>Ibn Sirin’s advice to someone who asks about a dream</h3>
 <p>Abu Nu‘aym reports through Jarir ibn Hazim that Ibn Sirin would advise people who asked him about dreams to be mindful of Allah while awake and take reassurance about what they had seen in their sleep.</p>
 <div class="references dreams-sources"><a href="https://islamweb.net/ar/library/content/131/656/اجتهاده-بالعبادة-وتذكيره-الناس-بالسوق">Abu Nu‘aym’s Hilyat al-Awliya, biographical entry for Ibn Sirin</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-prophet" data-share-title="What Ibn Sirin asked when someone reported seeing the Prophet ﷺ in a dream" data-keywords="Ibn Sirin seeing the Prophet in a dream Prophet Muhammad Prophetic appearance description Ibn Hajar Fath al-Bari Ayyub">
+<article class="card dreams-card" id="material-dream-ibn-sirin-prophet" data-share-title="What Ibn Sirin asked when someone reported seeing the Prophet ﷺ in a dream" data-keywords="Ibn Sirin seeing the Prophet in a dream Prophet Muhammad Prophetic appearance description Ibn Hajar Fath al-Bari Ayyub" data-answer-cues="[&quot;saw the prophet&quot;,&quot;see the prophet&quot;,&quot;seeing the prophet&quot;]">
 <p class="dreams-provenance" data-source-kind="sirin">Report from Ibn Sirin</p>
 <h3>What Ibn Sirin asked when someone reported seeing the Prophet ﷺ in a dream</h3>
 <p>Al-Bukhari records Ibn Sirin’s qualification about seeing the Prophet ﷺ in a dream, namely that the dreamer saw him in his actual appearance. Ibn Hajar cites a report from Ayyub, through a chain he deemed sound, stating that Ibn Sirin would ask people reporting such dreams to describe the person they saw.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:6993">Sahih al-Bukhari, Ibn Sirin’s note on hadith 6993</a> <a href="https://www.islamweb.net/ar/library/content/52/12813/باب-من-رأى-النبي-صلى-الله-عليه-وسلم-في-المنام">Ibn Hajar, Fath al-Bari, commentary on hadith 6993</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-fetters" data-share-title="Fetters in a dream and the attribution of the interpretation" data-keywords="Ibn Sirin fetters shackles chains steadfastness in religion attribution Ibn Sirin reports Abu Hurayrah">
+<article class="card dreams-card" id="material-dream-ibn-sirin-fetters" data-share-title="Fetters in a dream and the attribution of the interpretation" data-keywords="Ibn Sirin fetters shackles chains steadfastness in religion attribution Ibn Sirin reports Abu Hurayrah" data-answer-cues="[&quot;fetters&quot;,&quot;shackles&quot;,&quot;ankle chains&quot;,&quot;feet were tied&quot;,&quot;legs were bound&quot;,&quot;bound by chains&quot;,&quot;fetters in a dream&quot;]">
 <p class="dreams-provenance" data-source-kind="transmission">Attribution of the report</p>
 <h3>Fetters in a dream and the attribution of the interpretation</h3>
 <p>Reports about dreams contain a phrase linking fetters to steadfastness in religion. In one of Muslim’s narrations, the transmitter was unsure whether these words were part of the hadith or came from Ibn Sirin.</p>
 <p>After a report transmitted by Muhammad ibn Sirin from Abu Hurayrah, al-Bukhari notes that the expression was said. The two narrations show how the words were transmitted.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">Sahih Muslim 2263a</a> <a href="https://sunnah.com/bukhari:7017">Sahih al-Bukhari 7017</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-book" data-share-title="How well established is the attribution of the dream book to Ibn Sirin?" data-keywords="Ibn Sirin Ibn Sirin dream book dream dictionary authorship attributed work Ibn Baz Islamweb dream interpretation books">
+<article class="card dreams-card" id="material-dream-ibn-sirin-book" data-share-title="How well established is the attribution of the dream book to Ibn Sirin?" data-keywords="Ibn Sirin Ibn Sirin dream book dream dictionary authorship attributed work Ibn Baz Islamweb dream interpretation books" data-answer-cues="[&quot;ibn sirin dream book&quot;,&quot;ibn sirin’s dream book&quot;,&quot;book attributed to ibn sirin&quot;,&quot;book of dream interpretation&quot;,&quot;dream dictionary attribution&quot;,&quot;muntakhab al kalam&quot;]">
 <p class="dreams-provenance" data-source-kind="book">Attribution of the book</p>
 <h3>How well established is the attribution of the dream book to Ibn Sirin?</h3>
 <p>In its fatwa, Islamweb explains that the biographies it consulted yielded no evidence that Ibn Sirin wrote the book circulated under his name.</p>
@@ -127,19 +141,19 @@
 </article></div>
 </section><section class="dreams-group" id="dreams-guide" aria-labelledby="dreams-guide-title">
 <h2 id="dreams-guide-title">How to respond to dreams</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-dream-types" data-share-title="What kinds of dreams are mentioned in the Sunnah?" data-keywords="kinds of dreams true dream good dream nightmare waking thoughts Satan glad tidings">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-dream-types" data-share-title="What kinds of dreams are mentioned in the Sunnah?" data-keywords="kinds of dreams true dream good dream nightmare waking thoughts Satan glad tidings" data-answer-cues="[&quot;types of dreams&quot;,&quot;three kinds of dreams&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">Authentic hadith</p>
 <h3>What kinds of dreams are mentioned in the Sunnah?</h3>
 <p>The Prophet ﷺ mentioned three kinds of dreams. One is a good dream that brings glad tidings from Allah. Another is a distressing dream from Satan. The third reflects what a person has been thinking about while awake.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">Sahih Muslim 2263a</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-pleasant-dream" data-share-title="What should I do after a pleasant dream?" data-keywords="pleasant dream good dream glad tidings praise Allah tell someone share a dream thank Allah">
+<article class="card dreams-card" id="material-dream-pleasant-dream" data-share-title="What should I do after a pleasant dream?" data-keywords="pleasant dream good dream glad tidings praise Allah tell someone share a dream thank Allah" data-answer-cues="[&quot;pleasant dream&quot;,&quot;good dream&quot;,&quot;happy dream&quot;,&quot;cheerful dream&quot;,&quot;woke up happy&quot;,&quot;dream that made me happy&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">Authentic hadith</p>
 <h3>What should I do after a pleasant dream?</h3>
 <p>Praise Allah for the dream. If you wish to tell someone about it, choose a person you love. The first recommendation is in the hadith narrated by Abu Sa‘id al-Khudri and the second is in the hadith narrated by Abu Qatada, may Allah be pleased with them.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7045">Sahih al-Bukhari 7045</a> <a href="https://sunnah.com/bukhari:7044">Sahih al-Bukhari 7044</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-disturbing-dream" data-share-title="What should I do after a disturbing dream?" data-keywords="disturbing dream nightmare bad dream fear seek refuge left side pray troubling dream">
+<article class="card dreams-card" id="material-dream-disturbing-dream" data-share-title="What should I do after a disturbing dream?" data-keywords="disturbing dream nightmare bad dream fear seek refuge left side pray troubling dream" data-answer-cues="[&quot;nightmare&quot;,&quot;nightmares&quot;,&quot;disturbing dream&quot;,&quot;scary dream&quot;,&quot;frightening dream&quot;,&quot;woke up scared&quot;,&quot;woke up afraid&quot;,&quot;felt frightened&quot;,&quot;woke up terrified&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">Authentic hadith</p>
 <h3>What should I do after a disturbing dream?</h3>
 <p>Seek refuge with Allah from Satan three times. Seek His protection from the harm of what you saw. Spit lightly to your left three times and turn onto your other side.</p>
@@ -148,27 +162,27 @@
 </article></div>
 </section><section class="dreams-group" id="dreams-examples" aria-labelledby="dreams-examples-title">
 <h2 id="dreams-examples-title">Examples from the Qur’an and Sunnah</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-joseph-stars" data-share-title="Joseph’s dream of the stars, the sun and the moon" data-keywords="Joseph Yusuf eleven stars sun moon prostration family dream in the Qur’an">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-joseph-stars" data-share-title="Joseph’s dream of the stars, the sun and the moon" data-keywords="Joseph Yusuf eleven stars sun moon prostration family dream in the Qur’an" data-answer-cues="[&quot;sun and moon&quot;,&quot;sun moon and stars&quot;,&quot;eleven stars&quot;,&quot;eleven planets&quot;,&quot;stars bowing&quot;,&quot;joseph’s dream&quot;,&quot;joseph dream&quot;]">
 <p class="dreams-provenance" data-source-kind="quran">Qur’an</p>
 <h3>Joseph’s dream of the stars, the sun and the moon</h3>
 <p>Joseph, peace be upon him, told his father that he had seen eleven stars, the sun and the moon prostrating before him.</p>
 <p>Later, when his family gathered with him and fell before him in prostration, Joseph told his father that this was the fulfilment of his earlier dream.</p>
 <div class="references dreams-sources"><a href="https://quran.com/12/4">Qur’an 12:4</a> <a href="https://quran.com/12/100">Qur’an 12:100</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-king-cows" data-share-title="The king’s dream of the cows and ears of grain" data-keywords="king cows ears of grain Joseph Yusuf harvest seven years years of hardship">
+<article class="card dreams-card" id="material-dream-king-cows" data-share-title="The king’s dream of the cows and ears of grain" data-keywords="king cows ears of grain Joseph Yusuf harvest seven years years of hardship" data-answer-cues="[&quot;cow&quot;,&quot;cows&quot;,&quot;seven cows&quot;,&quot;fat cows&quot;,&quot;thin cows&quot;,&quot;ears of grain&quot;,&quot;ears of corn&quot;,&quot;king’s dream&quot;]">
 <p class="dreams-provenance" data-source-kind="quran">Qur’an</p>
 <h3>The king’s dream of the cows and ears of grain</h3>
 <p>The king saw seven lean cows eating seven fat cows, along with seven green ears of grain and others that were dry.</p>
 <p>Joseph, peace be upon him, explained that seven years of cultivation would be followed by seven difficult years. He advised them to store most of the harvest in the ears and foretold a year of rain after the hard years.</p>
 <div class="references dreams-sources"><a href="https://quran.com/12/43">Qur’an 12:43</a> <a href="https://quran.com/12/47">Qur’an 12:47</a> <a href="https://quran.com/12/48">Qur’an 12:48</a> <a href="https://quran.com/12/49">Qur’an 12:49</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-milk-knowledge" data-share-title="Milk in the Prophet’s dream" data-keywords="milk cup of milk knowledge Umar Omar Prophet’s dream Prophetic interpretation">
+<article class="card dreams-card" id="material-dream-milk-knowledge" data-share-title="Milk in the Prophet’s dream" data-keywords="milk cup of milk knowledge Umar Omar Prophet’s dream Prophetic interpretation" data-answer-cues="[&quot;milk&quot;,&quot;drinking milk&quot;,&quot;drank milk&quot;,&quot;a glass of milk&quot;,&quot;a cup of milk&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">Authentic hadith</p>
 <h3>Milk in the Prophet’s dream</h3>
 <p>The Prophet ﷺ dreamed that he drank from a cup of milk and gave what remained to Umar ibn al-Khattab, may Allah be pleased with him. When asked how he interpreted the dream, he answered that it represented knowledge.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7006">Sahih al-Bukhari 7006</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-garments-faith" data-share-title="The different lengths of shirts in the Prophet’s dream" data-keywords="shirts garments clothing religion faith Umar Omar trailing shirt">
+<article class="card dreams-card" id="material-dream-garments-faith" data-share-title="The different lengths of shirts in the Prophet’s dream" data-keywords="shirts garments clothing religion faith Umar Omar trailing shirt" data-answer-cues="[&quot;shirt&quot;,&quot;shirts&quot;,&quot;long shirt&quot;,&quot;wore a shirt&quot;,&quot;long garment&quot;,&quot;tunics&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">Authentic hadith</p>
 <h3>The different lengths of shirts in the Prophet’s dream</h3>
 <p>The Prophet ﷺ saw people wearing shirts of different lengths in a dream. Umar ibn al-Khattab, may Allah be pleased with him, was wearing a shirt that trailed behind him. When asked how he interpreted the dream, the Prophet explained it as religion.</p>
@@ -176,20 +190,20 @@
 </article></div>
 </section><section class="dreams-group" id="dreams-faq" aria-labelledby="dreams-faq-title">
 <h2 id="dreams-faq-title">Frequently asked questions</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-waking-thoughts" data-share-title="Can a dream reflect something I have been thinking about?" data-keywords="waking thoughts preoccupation appointment everyday thoughts thinking self-talk daily life">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-waking-thoughts" data-share-title="Can a dream reflect something I have been thinking about?" data-keywords="waking thoughts preoccupation appointment everyday thoughts thinking self-talk daily life" data-answer-cues="[&quot;thoughts before sleep&quot;,&quot;thoughts before bed&quot;,&quot;events of the day&quot;,&quot;something i was thinking about&quot;,&quot;on my mind before sleep&quot;,&quot;thoughts while awake&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">Authentic hadith</p>
 <h3>Can a dream reflect something I have been thinking about?</h3>
 <p>Yes. The hadith includes a kind of dream that reflects what occupies a person’s thoughts. If you spend time thinking about an upcoming appointment and then dream about it, your waking thoughts are a possible explanation.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">Sahih Muslim 2263a</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-who-to-tell" data-share-title="Who should I tell if I want my dream interpreted?" data-keywords="who to tell share a dream good dream bad dream seek interpretation Ibn Baz qualified interpreter">
+<article class="card dreams-card" id="material-dream-who-to-tell" data-share-title="Who should I tell if I want my dream interpreted?" data-keywords="who to tell share a dream good dream bad dream seek interpretation Ibn Baz qualified interpreter" data-answer-cues="[&quot;who to tell&quot;,&quot;tell someone my dream&quot;]">
 <p class="dreams-provenance" data-source-kind="guidance">Hadith and fatwa</p>
 <h3>Who should I tell if I want my dream interpreted?</h3>
 <p>If you want to share a dream you liked, tell someone you love. Keep a dream you disliked to yourself.</p>
 <p>If you want to seek an interpretation, turn to someone who knows the subject and its evidence. Sheikh Ibn Baz advises that dream interpretation be undertaken with knowledge and insight.</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7044">Sahih al-Bukhari 7044</a> <a href="https://binbaz.org.sa/fatwas/23379/%D9%85%D8%A7-%D8%A7%D9%84%D8%B0%D9%8A-%D9%8A%D8%B9%D8%AA%D9%85%D8%AF-%D8%B9%D9%84%D9%8A%D9%87-%D9%81%D9%8A-%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%88%D9%89">Ibn Baz’s guidance on dream interpretation</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-interpreting-symbols" data-share-title="Is one symbol enough to interpret my dream?" data-keywords="dream symbols meaning of milk meaning of clothes dream context personal dream interpretation Ibn Baz">
+<article class="card dreams-card" id="material-dream-interpreting-symbols" data-share-title="Is one symbol enough to interpret my dream?" data-keywords="dream symbols meaning of milk meaning of clothes dream context personal dream interpretation Ibn Baz" data-answer-cues="[&quot;single symbol&quot;,&quot;same symbol&quot;]">
 <p class="dreams-provenance" data-source-kind="guidance">Hadith and fatwa</p>
 <h3>Is one symbol enough to interpret my dream?</h3>
 <p>The interpretations given in the examples about milk and shirts apply to those dreams. Read each account in full to understand the meaning given in it.</p>

@@ -13,15 +13,15 @@
 <link rel="alternate" hreflang="ur" href="../../ur/dreams/">
 <link rel="alternate" hreflang="zh" href="../../zh/dreams/">
 <link rel="alternate" hreflang="fr" href="../../fr/dreams/">
-<link rel="stylesheet" href="../../assets/style.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/discover.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/section-icons.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/glass.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/sections.css?v=20261203-3">
-<link rel="stylesheet" href="../../assets/dreams.css?v=20261203-3">
-<script src="../../assets/locales/zh.js?v=20261203-3" defer></script>
-<script src="../../assets/site.js?v=20261203-3" defer></script>
-<script src="../../assets/dreams.js?v=20261203-3" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/discover.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/section-icons.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/glass.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/sections.css?v=20261205-1">
+<link rel="stylesheet" href="../../assets/dreams.css?v=20261205-1">
+<script src="../../assets/locales/zh.js?v=20261205-1" defer></script>
+<script src="../../assets/site.js?v=20261205-1" defer></script>
+<script src="../../assets/dreams.js?v=20261205-1" defer></script>
 </head>
 <body data-page="dreams">
 <a class="skip" href="#main">跳至内容</a>
@@ -71,12 +71,26 @@
 <span class="section-icon dreams-hero-icon" aria-hidden="true"><span class="zad-icon" data-icon="adhkar" aria-hidden="true"></span></span>
 </header>
 <form class="dreams-search" role="search" aria-label="在本栏目中搜索" hidden>
-<label for="dreams-query">在本栏目中搜索</label>
+<label for="dreams-query">描述你的梦境，或输入关键词</label>
 <div class="dreams-search-controls">
-<input id="dreams-query" type="search" maxlength="220" autocomplete="off" placeholder="例如牛奶或令人不安的梦" aria-describedby="dreams-search-help">
-<button class="button green" type="submit">搜索</button>
+<textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="例如，我梦见和哥哥一起喝牛奶" aria-describedby="dreams-search-help"></textarea>
+<button class="button green" type="submit">查看文献记载</button>
 <button class="button outline" type="reset" hidden>清除搜索</button>
 </div>
+<section class="dreams-answer" aria-labelledby="dreams-answer-title" hidden
+ data-prompt-title="描述你在梦中所见" data-prompt-body="先说你记得最清楚的细节，例如牛奶或衬衫"
+ data-example="最相关的有据可查实例" data-report="与描述相关的有据可查记载" data-guidance="与你的描述相关的建议"
+ data-missing-title="未找到与你的描述相符且有据可查的解读" data-missing-body="试着搜索你最记得的细节，或根据醒来时的感受选择相应建议">
+<h2 id="dreams-answer-title" tabindex="-1"></h2>
+<p class="dreams-provenance" data-answer-provenance hidden></p>
+<h3 data-answer-subject hidden></h3>
+<div data-answer-body></div>
+<p class="dreams-answer-note" data-answer-context hidden>这个实例解释的是原文记载的梦境，并保留其原有语境</p>
+<p class="dreams-answer-note" data-answer-other-source hidden>这条参考资料来自扩大到所有来源后的搜索结果</p>
+<div class="references dreams-answer-sources" data-answer-references hidden></div>
+<a class="button outline" data-answer-read hidden>阅读全文</a>
+<div class="references dreams-answer-sources" data-answer-next hidden><a href="#material-dream-pleasant-dream">做了好梦之后该怎么办？</a> <a href="#material-dream-disturbing-dream">做了令人不安的梦，醒来后该怎么办？</a> <a href="#material-dream-who-to-tell">如果我想请人解梦，可以向谁讲述我的梦？</a></div>
+</section>
 <p class="dreams-search-help" id="dreams-search-help">输入主题或简短描述。每条材料会注明其出处。</p>
 <fieldset class="dreams-scope">
 <legend>搜索范围</legend>
@@ -93,32 +107,32 @@
 <nav class="dreams-jump" aria-label="本栏目主题"><a href="#dreams-sirin">伊本·西林与文献来源</a><a href="#dreams-guide">如何对待梦境</a><a href="#dreams-examples">《古兰经》和圣行中的实例</a><a href="#dreams-faq">常见问题</a></nav>
 <section class="dreams-group" id="dreams-sirin" aria-labelledby="dreams-sirin-title">
 <h2 id="dreams-sirin-title">伊本·西林与文献来源</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-ibn-sirin-daytime" data-share-title="伊本·西林谈白天做的梦" data-keywords="伊本·西林 伊本西林 白天做梦 午睡 白天梦境 夜间做梦 伊本·奥恩 布哈里">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-ibn-sirin-daytime" data-share-title="伊本·西林谈白天做的梦" data-keywords="伊本·西林 伊本西林 白天做梦 午睡 白天梦境 夜间做梦 伊本·奥恩 布哈里" data-answer-cues="[&quot;白天做梦&quot;,&quot;白天的梦&quot;,&quot;午睡时做梦&quot;,&quot;午睡的梦&quot;,&quot;下午做梦&quot;]">
 <p class="dreams-provenance" data-source-kind="sirin">引自伊本·西林</p>
 <h3>伊本·西林谈白天做的梦</h3>
 <p>布哈里在白天梦境一章的开头，通过伊本·奥恩记载了伊本·西林的观点，即白天睡觉时做的梦与夜间睡觉时做的梦相似。</p>
 <div class="references dreams-sources"><a href="https://www.islamweb.net/ar/library/content/0/6710/باب-الرؤيا-بالنهار">《布哈里圣训实录》白天梦境一章</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-waking" data-share-title="伊本·西林给询问梦境之人的忠告" data-keywords="伊本·西林 伊本西林 清醒时 敬畏真主 担心做梦 梦境忠告 贾里尔 艾布·努艾姆">
+<article class="card dreams-card" id="material-dream-ibn-sirin-waking" data-share-title="伊本·西林给询问梦境之人的忠告" data-keywords="伊本·西林 伊本西林 清醒时 敬畏真主 担心做梦 梦境忠告 贾里尔 艾布·努艾姆" data-answer-cues="[&quot;清醒时敬畏&quot;,&quot;清醒时的行为&quot;]">
 <p class="dreams-provenance" data-source-kind="sirin">引自伊本·西林</p>
 <h3>伊本·西林给询问梦境之人的忠告</h3>
 <p>艾布·努艾姆通过贾里尔·本·哈齐姆记载，伊本·西林会劝询问自己梦境的人在清醒时敬畏真主，也会宽慰他们，使他们安心看待梦中所见。</p>
 <div class="references dreams-sources"><a href="https://islamweb.net/ar/library/content/131/656/اجتهاده-بالعبادة-وتذكيره-الناس-بالسوق">艾布·努艾姆《圣贤的装饰》伊本·西林传</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-prophet" data-share-title="有人说在梦中见到先知 ﷺ 时，伊本·西林会问什么？" data-keywords="伊本·西林 伊本西林 梦见先知 先知穆罕默德 先知的样貌 描述样貌 伊本·哈杰尔 布哈里圣训注释">
+<article class="card dreams-card" id="material-dream-ibn-sirin-prophet" data-share-title="有人说在梦中见到先知 ﷺ 时，伊本·西林会问什么？" data-keywords="伊本·西林 伊本西林 梦见先知 先知穆罕默德 先知的样貌 描述样貌 伊本·哈杰尔 布哈里圣训注释" data-answer-cues="[&quot;先知&quot;,&quot;看见使者&quot;]">
 <p class="dreams-provenance" data-source-kind="sirin">引自伊本·西林</p>
 <h3>有人说在梦中见到先知 ﷺ 时，伊本·西林会问什么？</h3>
 <p>布哈里记载，伊本·西林谈到在梦中见到先知 ﷺ 时，指出做梦的人所见应是先知本来的样貌。伊本·哈杰尔引述艾尤卜的传述，并认定该传承链可靠。传述提到，伊本·西林会请讲述这类梦的人描述梦中所见之人的样貌。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:6993">《布哈里圣训实录》第 6993 段后伊本·西林的说明</a> <a href="https://www.islamweb.net/ar/library/content/52/12813/باب-من-رأى-النبي-صلى-الله-عليه-وسلم-في-المنام">伊本·哈杰尔《فتح الباري》第 6993 段注释</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-fetters" data-share-title="梦见镣铐及相关解释的归属" data-keywords="伊本·西林 伊本西林 镣铐 脚镣 锁链 信仰坚定 言论归属 艾布·胡莱赖">
+<article class="card dreams-card" id="material-dream-ibn-sirin-fetters" data-share-title="梦见镣铐及相关解释的归属" data-keywords="伊本·西林 伊本西林 镣铐 脚镣 锁链 信仰坚定 言论归属 艾布·胡莱赖" data-answer-cues="[&quot;脚镣&quot;,&quot;镣铐&quot;,&quot;脚被绑住&quot;,&quot;双脚被链条锁住&quot;,&quot;腿被捆住&quot;]">
 <p class="dreams-provenance" data-source-kind="transmission">传述归属说明</p>
 <h3>梦见镣铐及相关解释的归属</h3>
 <p>关于梦境的记载中，有一句话将镣铐与信仰上的坚定联系起来。在穆斯林收录的一个传述中，传述者不确定这句话是圣训的一部分，还是伊本·西林的言论。</p>
 <p>布哈里在收录穆罕默德·伊本·西林传自艾布·胡莱赖的圣训后，也提到人们曾这样说。可以阅读这两处原文，了解这句话是怎样流传的。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">《穆斯林圣训实录》2263a</a> <a href="https://sunnah.com/bukhari:7017">《布哈里圣训实录》7017</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-ibn-sirin-book" data-share-title="署名伊本·西林的解梦书有可靠的作者依据吗？" data-keywords="伊本·西林 伊本西林 伊本西林解梦书 解梦词典 作者 书籍归属 伊本·巴兹 Islamweb">
+<article class="card dreams-card" id="material-dream-ibn-sirin-book" data-share-title="署名伊本·西林的解梦书有可靠的作者依据吗？" data-keywords="伊本·西林 伊本西林 伊本西林解梦书 解梦词典 作者 书籍归属 伊本·巴兹 Islamweb" data-answer-cues="[&quot;伊本西林解梦书&quot;,&quot;伊本·西林的解梦书&quot;,&quot;托名伊本·西林的书&quot;,&quot;解梦书的作者&quot;,&quot;梦境词典的作者&quot;]">
 <p class="dreams-provenance" data-source-kind="book">书籍作者归属考证</p>
 <h3>署名伊本·西林的解梦书有可靠的作者依据吗？</h3>
 <p>Islamweb 的教法问答说明，在其查阅的伊本·西林传记中，没有找到证据能确认这本以他名义流传的书是他所著。</p>
@@ -127,19 +141,19 @@
 </article></div>
 </section><section class="dreams-group" id="dreams-guide" aria-labelledby="dreams-guide-title">
 <h2 id="dreams-guide-title">如何对待梦境</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-dream-types" data-share-title="圣训中提到了哪几类梦境？" data-keywords="梦境类型 好梦 真实的梦 喜讯 噩梦 恶魔 日有所思 清醒时的想法">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-dream-types" data-share-title="圣训中提到了哪几类梦境？" data-keywords="梦境类型 好梦 真实的梦 喜讯 噩梦 恶魔 日有所思 清醒时的想法" data-answer-cues="[&quot;梦的种类&quot;,&quot;三类梦境&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">可靠圣训</p>
 <h3>圣训中提到了哪几类梦境？</h3>
 <p>先知 ﷺ 提到三类梦境。一类是来自真主的好梦，带来喜讯。一类是恶魔令人忧愁的梦。还有一类反映了人在清醒时心中所想的事。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">《穆斯林圣训实录》第2263a则</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-pleasant-dream" data-share-title="做了好梦之后该怎么办？" data-keywords="好梦 愉快的梦 喜讯 赞颂真主 感谢真主 分享梦境 告诉别人">
+<article class="card dreams-card" id="material-dream-pleasant-dream" data-share-title="做了好梦之后该怎么办？" data-keywords="好梦 愉快的梦 喜讯 赞颂真主 感谢真主 分享梦境 告诉别人" data-answer-cues="[&quot;好梦&quot;,&quot;愉快的梦&quot;,&quot;美梦&quot;,&quot;梦里很高兴&quot;,&quot;醒来很开心&quot;,&quot;醒来后心情愉快&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">可靠圣训</p>
 <h3>做了好梦之后该怎么办？</h3>
 <p>为这个梦赞颂真主。如果你愿意分享，可以告诉你所爱的人。赞颂真主的教导见于艾布·赛尔德·胡德里的传述，告诉所爱的人的教导见于艾布·盖塔代的传述。愿真主喜悦他们。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7045">《布哈里圣训实录》第7045则</a> <a href="https://sunnah.com/bukhari:7044">《布哈里圣训实录》第7044则</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-disturbing-dream" data-share-title="做了令人不安的梦，醒来后该怎么办？" data-keywords="令人不安的梦 噩梦 恶梦 害怕 求庇护 左边 侧卧 礼拜">
+<article class="card dreams-card" id="material-dream-disturbing-dream" data-share-title="做了令人不安的梦，醒来后该怎么办？" data-keywords="令人不安的梦 噩梦 恶梦 害怕 求庇护 左边 侧卧 礼拜" data-answer-cues="[&quot;噩梦&quot;,&quot;恶梦&quot;,&quot;令人不安的梦&quot;,&quot;恐怖的梦&quot;,&quot;醒来很害怕&quot;,&quot;吓醒&quot;,&quot;醒来感到恐惧&quot;,&quot;醒来心里不安&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">可靠圣训</p>
 <h3>做了令人不安的梦，醒来后该怎么办？</h3>
 <p>向真主求庇护三次，求免受恶魔的侵扰，也求免受梦中所见之害。向左轻啐三次，然后换一边侧卧。</p>
@@ -148,27 +162,27 @@
 </article></div>
 </section><section class="dreams-group" id="dreams-examples" aria-labelledby="dreams-examples-title">
 <h2 id="dreams-examples-title">《古兰经》和圣行中的实例</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-joseph-stars" data-share-title="优素福梦见星辰、太阳和月亮" data-keywords="优素福 雅尔孤白 十一颗星星 星辰 太阳 月亮 叩拜 家人 古兰经中的梦">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-joseph-stars" data-share-title="优素福梦见星辰、太阳和月亮" data-keywords="优素福 雅尔孤白 十一颗星星 星辰 太阳 月亮 叩拜 家人 古兰经中的梦" data-answer-cues="[&quot;太阳和月亮&quot;,&quot;太阳月亮和星星&quot;,&quot;十一颗星&quot;,&quot;十一颗星星&quot;,&quot;星星叩拜&quot;,&quot;优素福的梦&quot;,&quot;约瑟的梦&quot;]">
 <p class="dreams-provenance" data-source-kind="quran">《古兰经》</p>
 <h3>优素福梦见星辰、太阳和月亮</h3>
 <p>优素福（愿主赐他平安）告诉父亲，他梦见十一颗星星和太阳、月亮向他叩拜。</p>
 <p>后来，家人与他团聚并向他叩拜。优素福告诉父亲，这就是他先前所做之梦的应验。</p>
 <div class="references dreams-sources"><a href="https://quran.com/12/4">《古兰经》12:4</a> <a href="https://quran.com/12/100">《古兰经》12:100</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-king-cows" data-share-title="国王梦见牛和谷穗" data-keywords="国王 肥牛 瘦牛 牛 谷穗 丰收 优素福 七年 雨水">
+<article class="card dreams-card" id="material-dream-king-cows" data-share-title="国王梦见牛和谷穗" data-keywords="国王 肥牛 瘦牛 牛 谷穗 丰收 优素福 七年 雨水" data-answer-cues="[&quot;牛&quot;,&quot;母牛&quot;,&quot;七头牛&quot;,&quot;肥牛和瘦牛&quot;,&quot;麦穗&quot;,&quot;七穗麦子&quot;,&quot;国王的梦&quot;]">
 <p class="dreams-provenance" data-source-kind="quran">《古兰经》</p>
 <h3>国王梦见牛和谷穗</h3>
 <p>国王梦见七头瘦牛吃掉七头肥牛，并看见七支青绿的谷穗和另外一些干枯的谷穗。</p>
 <p>优素福（愿主赐他平安）解释说，七年的耕作之后会有七年艰难的岁月。他建议把大部分收成留在谷穗中保存，并预告艰难的岁月之后会迎来一个有雨水的年头。</p>
 <div class="references dreams-sources"><a href="https://quran.com/12/43">《古兰经》12:43</a> <a href="https://quran.com/12/47">《古兰经》12:47</a> <a href="https://quran.com/12/48">《古兰经》12:48</a> <a href="https://quran.com/12/49">《古兰经》12:49</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-milk-knowledge" data-share-title="先知梦中的牛奶与知识" data-keywords="牛奶 奶 一杯奶 知识 欧麦尔 先知的梦 梦境解读">
+<article class="card dreams-card" id="material-dream-milk-knowledge" data-share-title="先知梦中的牛奶与知识" data-keywords="牛奶 奶 一杯奶 知识 欧麦尔 先知的梦 梦境解读" data-answer-cues="[&quot;牛奶&quot;,&quot;喝牛奶&quot;,&quot;一杯牛奶&quot;,&quot;一碗牛奶&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">可靠圣训</p>
 <h3>先知梦中的牛奶与知识</h3>
 <p>先知 ﷺ 梦见自己喝了一杯奶中的一部分，把剩下的给了欧麦尔·本·哈塔卜（愿真主喜悦他）。有人问先知如何解释这个梦时，他回答说，这指的是知识。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7006">《布哈里圣训实录》第7006则</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-garments-faith" data-share-title="先知梦中的衣服与宗教" data-keywords="衣服 长衫 衣衫 长袍 宗教 信仰 欧麦尔 先知的梦">
+<article class="card dreams-card" id="material-dream-garments-faith" data-share-title="先知梦中的衣服与宗教" data-keywords="衣服 长衫 衣衫 长袍 宗教 信仰 欧麦尔 先知的梦" data-answer-cues="[&quot;衬衫&quot;,&quot;长衬衫&quot;,&quot;穿衬衫&quot;,&quot;长袍&quot;,&quot;衣袍&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">可靠圣训</p>
 <h3>先知梦中的衣服与宗教</h3>
 <p>先知 ﷺ 梦见人们穿着长短不一的衣服，其中欧麦尔·本·哈塔卜（愿真主喜悦他）的衣服长到拖在身后。有人问先知如何解释这个梦时，他回答说，这指的是宗教。</p>
@@ -176,20 +190,20 @@
 </article></div>
 </section><section class="dreams-group" id="dreams-faq" aria-labelledby="dreams-faq-title">
 <h2 id="dreams-faq-title">常见问题</h2>
-<div class="dreams-grid"><article class="card dreams-card" id="material-dream-waking-thoughts" data-share-title="梦境会反映我平时在想的事吗？" data-keywords="日有所思 想法 惦记 清醒时的想法 日常生活 约见 思考">
+<div class="dreams-grid"><article class="card dreams-card" id="material-dream-waking-thoughts" data-share-title="梦境会反映我平时在想的事吗？" data-keywords="日有所思 想法 惦记 清醒时的想法 日常生活 约见 思考" data-answer-cues="[&quot;日有所思&quot;,&quot;白天想过的事&quot;,&quot;睡前一直在想&quot;,&quot;睡觉前在想&quot;,&quot;白天的经历&quot;]">
 <p class="dreams-provenance" data-source-kind="hadith">可靠圣训</p>
 <h3>梦境会反映我平时在想的事吗？</h3>
 <p>会。圣训提到，有些梦反映了人心中所想的事。例如，你一直惦记即将到来的约见，后来又梦见这次约见，这可能来自你清醒时的想法。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/muslim:2263a">《穆斯林圣训实录》第2263a则</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-who-to-tell" data-share-title="如果我想请人解梦，可以向谁讲述我的梦？" data-keywords="告诉谁 讲述梦境 分享梦境 好梦 坏梦 请人解梦 伊本·巴兹">
+<article class="card dreams-card" id="material-dream-who-to-tell" data-share-title="如果我想请人解梦，可以向谁讲述我的梦？" data-keywords="告诉谁 讲述梦境 分享梦境 好梦 坏梦 请人解梦 伊本·巴兹" data-answer-cues="[&quot;该告诉谁&quot;,&quot;跟谁说梦境&quot;]">
 <p class="dreams-provenance" data-source-kind="guidance">圣训与教法解答</p>
 <h3>如果我想请人解梦，可以向谁讲述我的梦？</h3>
 <p>如果想讲述自己喜欢的梦，可以告诉所爱的人。把不喜欢的梦留给自己。</p>
 <p>如果想请人解梦，请找熟悉这门学问、理解其依据的人。伊本·巴兹教长指出，解梦需要知识和见识。</p>
 <div class="references dreams-sources"><a href="https://sunnah.com/bukhari:7044">《布哈里圣训实录》第7044则</a> <a href="https://binbaz.org.sa/fatwas/23379/%D9%85%D8%A7-%D8%A7%D9%84%D8%B0%D9%8A-%D9%8A%D8%B9%D8%AA%D9%85%D8%AF-%D8%B9%D9%84%D9%8A%D9%87-%D9%81%D9%8A-%D8%AA%D9%81%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%88%D9%89">伊本·巴兹教长关于解梦依据的答复</a></div>
 </article>
-<article class="card dreams-card" id="material-dream-interpreting-symbols" data-share-title="只看一个象征，就能解释我的梦吗？" data-keywords="梦境象征 象征含义 牛奶的含义 衣服的含义 梦境语境 梦境解读 伊本·巴兹">
+<article class="card dreams-card" id="material-dream-interpreting-symbols" data-share-title="只看一个象征，就能解释我的梦吗？" data-keywords="梦境象征 象征含义 牛奶的含义 衣服的含义 梦境语境 梦境解读 伊本·巴兹" data-answer-cues="[&quot;单一象征&quot;,&quot;同一符号&quot;]">
 <p class="dreams-provenance" data-source-kind="guidance">圣训与教法解答</p>
 <h3>只看一个象征，就能解释我的梦吗？</h3>
 <p>牛奶和衣服实例中的解释针对各自叙述的梦。请先读完每个实例，以理解梦境在原本的语境中是怎样得到解释的。</p>

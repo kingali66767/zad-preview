@@ -14,6 +14,7 @@ EXAMPLE_QUERIES = {"daytime": "sirin", "book": "sirin", "milk": "all", "disturbi
 
 def load_dreams(directory, locales):
     original = json.loads((directory / "ar.json").read_text(encoding="utf-8"))
+    answer_cues = json.loads((directory / "answer-cues.json").read_text(encoding="utf-8"))
     ids = set()
     groups = set()
     kinds = {}
@@ -45,6 +46,9 @@ def load_dreams(directory, locales):
 
     result = {}
     for locale in locales:
+        cues = answer_cues[locale]
+        if not cues.keys() <= ids:
+            raise ValueError(f"{locale}: a dreams answer points to a missing entry")
         translations = ({item["id"]: item for item in original} if locale == "ar"
                         else json.loads((directory / f"{locale}.json").read_text(encoding="utf-8")))
         if translations.keys() != ids:
@@ -54,6 +58,9 @@ def load_dreams(directory, locales):
             ident = item["id"]
             translated = translations[ident]
             title, body, keywords = (translated[key] for key in ("title", "body", "keywords"))
+            phrases = cues.get(ident, [])
+            if not isinstance(phrases, list) or not all(isinstance(phrase, str) and phrase.strip() for phrase in phrases):
+                raise ValueError(f"{locale}: invalid answer phrases for {ident}")
             labels = [name for name, _ in item["links"]] if locale == "ar" else translated["labels"]
             for parts in (body, keywords, labels):
                 if (not isinstance(parts, list) or not parts
@@ -65,6 +72,7 @@ def load_dreams(directory, locales):
                 "id": ident, "group": item["group"], "title": title, "body": body, "keywords": keywords,
                 "links": [(label, source[1]) for label, source in zip(labels, item["links"], strict=True)],
                 "kind": kinds[ident],
+                "answer_cues": phrases,
             })
         result[locale] = localized
     return result
@@ -76,7 +84,8 @@ def render_dream_card(item, labels):
     paragraphs = "\n".join(f"<p>{escape(text)}</p>" for text in item["body"])
     sources = " ".join(f'<a href="{escape(href)}">{escape(label)}</a>' for label, href in item["links"])
     kind = item["kind"]
-    return f'''<article class="card dreams-card" id="material-dream-{item['id']}" data-share-title="{title}" data-keywords="{keywords}">
+    cues = escape(json.dumps(item["answer_cues"], ensure_ascii=False, separators=(",", ":")))
+    return f'''<article class="card dreams-card" id="material-dream-{item['id']}" data-share-title="{title}" data-keywords="{keywords}" data-answer-cues="{cues}">
 <p class="dreams-provenance" data-source-kind="{kind}">{labels[f'dreams_provenance_{kind}']}</p>
 <h3>{title}</h3>
 {paragraphs}
@@ -101,18 +110,37 @@ def render_dreams(items, labels, icon):
         f'<button class="dreams-example-query" type="button" data-scope="{scope}">{t[f"dreams_try_{name}"]}</button>'
         for name, scope in EXAMPLE_QUERIES.items()
     )
+    safe_links = {item["id"]: item["title"] for item in items}
+    next_steps = " ".join(
+        f'<a href="#material-dream-{ident}">{escape(safe_links[ident])}</a>'
+        for ident in ("pleasant-dream", "disturbing-dream", "who-to-tell")
+    )
     return f'''<section class="wrap dreams" id="dreams" aria-labelledby="dreams-heading">
 <header class="dreams-hero">
 <div><h1 id="dreams-heading">{t['dreams']}</h1><p>{t['dreams_intro']}</p></div>
 <span class="section-icon dreams-hero-icon" aria-hidden="true">{icon}</span>
 </header>
 <form class="dreams-search" role="search" aria-label="{t['dreams_search']}" hidden>
-<label for="dreams-query">{t['dreams_search']}</label>
+<label for="dreams-query">{t['dreams_response_input']}</label>
 <div class="dreams-search-controls">
-<input id="dreams-query" type="search" maxlength="220" autocomplete="off" placeholder="{t['dreams_placeholder']}" aria-describedby="dreams-search-help">
-<button class="button green" type="submit">{t['dreams_submit']}</button>
+<textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="{t['dreams_response_placeholder']}" aria-describedby="dreams-search-help"></textarea>
+<button class="button green" type="submit">{t['dreams_response_submit']}</button>
 <button class="button outline" type="reset" hidden>{t['dreams_clear']}</button>
 </div>
+<section class="dreams-answer" aria-labelledby="dreams-answer-title" hidden
+ data-prompt-title="{t['dreams_response_prompt_title']}" data-prompt-body="{t['dreams_response_prompt_body']}"
+ data-example="{t['dreams_response_example']}" data-report="{t['dreams_response_report']}" data-guidance="{t['dreams_response_guidance']}"
+ data-missing-title="{t['dreams_response_missing_title']}" data-missing-body="{t['dreams_response_missing_body']}">
+<h2 id="dreams-answer-title" tabindex="-1"></h2>
+<p class="dreams-provenance" data-answer-provenance hidden></p>
+<h3 data-answer-subject hidden></h3>
+<div data-answer-body></div>
+<p class="dreams-answer-note" data-answer-context hidden>{t['dreams_response_context']}</p>
+<p class="dreams-answer-note" data-answer-other-source hidden>{t['dreams_response_other_source']}</p>
+<div class="references dreams-answer-sources" data-answer-references hidden></div>
+<a class="button outline" data-answer-read hidden>{t['dreams_response_read']}</a>
+<div class="references dreams-answer-sources" data-answer-next hidden>{next_steps}</div>
+</section>
 <p class="dreams-search-help" id="dreams-search-help">{t['dreams_search_help']}</p>
 <fieldset class="dreams-scope">
 <legend>{t['dreams_scope']}</legend>

@@ -1,0 +1,553 @@
+{
+  "ar": {
+    "milk-knowledge": [
+      "حليب",
+      "لبن",
+      "شرب الحليب",
+      "قدح اللبن",
+      "كوب حليب",
+      "شربت حليب",
+      "شربت لبن",
+      "كاسة حليب",
+      "كباية حليب"
+    ],
+    "garments-faith": [
+      "قميص",
+      "قمصان",
+      "ثوب",
+      "ثياب",
+      "قميص طويل",
+      "لبست قميص",
+      "لبست ثوب"
+    ],
+    "joseph-stars": [
+      "الشمس والقمر",
+      "الشمس والقمر والنجوم",
+      "أحد عشر كوكبًا",
+      "إحدى عشرة نجمة",
+      "الكواكب تسجد",
+      "رؤيا يوسف"
+    ],
+    "king-cows": [
+      "بقر",
+      "بقرة",
+      "بقرات",
+      "سبع بقرات",
+      "سنابل",
+      "سبع سنابل",
+      "بقرات سمان",
+      "بقرات عجاف",
+      "رؤيا الملك"
+    ],
+    "disturbing-dream": [
+      "كابوس",
+      "كوابيس",
+      "حلم مزعج",
+      "حلم مخيف",
+      "رؤيا مكروهة",
+      "قمت مفزوع",
+      "صحيت مفزوع",
+      "صحيت خايف",
+      "كنت خايف",
+      "حسيت بخوف",
+      "صحيت مرعوب",
+      "استيقظت خائف",
+      "خفت من الحلم",
+      "خفت",
+      "خايف",
+      "خايفة",
+      "مرعوب",
+      "مفزوع"
+    ],
+    "pleasant-dream": [
+      "رؤيا طيبة",
+      "حلم مفرح",
+      "رؤيا سارة",
+      "حلم جميل",
+      "صحيت فرحان",
+      "صحيت مبسوط",
+      "استيقظت مسرورًا",
+      "فرحت بالرؤيا"
+    ],
+    "waking-thoughts": [
+      "حديث النفس",
+      "كنت أفكر فيه",
+      "كنت أفكر فيها",
+      "شغل بالي قبل النوم",
+      "أفكر فيه قبل النوم",
+      "أحداث اليوم",
+      "تكرر ما شغلني"
+    ],
+    "ibn-sirin-daytime": [
+      "القيلولة",
+      "قيلولة",
+      "رؤيا النهار",
+      "حلم النهار",
+      "نوم الظهر",
+      "حلم العصر",
+      "رؤيا الصباح",
+      "الصبح",
+      "حلم الصبح",
+      "رؤيا الصبح"
+    ],
+    "ibn-sirin-fetters": [
+      "القيد",
+      "القيود",
+      "قيد القدم",
+      "ربط الرجلين",
+      "رجولي مقيدة",
+      "كنت مقيّد",
+      "ثبات في الدين",
+      "أغلال"
+    ],
+    "ibn-sirin-book": [
+      "كتاب ابن سيرين",
+      "كتاب تفسير الأحلام",
+      "الكتاب المنسوب لابن سيرين",
+      "منتخب الكلام",
+      "معجم الأحلام",
+      "نسبة كتاب تفسير الأحلام"
+    ],
+    "ibn-sirin-waking": [
+      "تقوى الله في اليقظة",
+      "اتق الله في اليقظة",
+      "اليقظة"
+    ],
+    "ibn-sirin-prophet": [
+      "رأيت النبي",
+      "رؤية النبي",
+      "رؤيا الرسول",
+      "رأيت الرسول"
+    ],
+    "dream-types": [
+      "أنواع الرؤى",
+      "أنواع الأحلام",
+      "الرؤيا الصالحة وحديث النفس"
+    ],
+    "who-to-tell": [
+      "لمن أحكي",
+      "أحكي رؤياي",
+      "أخبر أحدًا بالحلم",
+      "أقص رؤياي"
+    ],
+    "interpreting-symbols": [
+      "رمز واحد",
+      "تشابه الرموز",
+      "تعبير نفس الرمز"
+    ]
+  },
+  "en": {
+    "milk-knowledge": [
+      "milk",
+      "drinking milk",
+      "drank milk",
+      "a glass of milk",
+      "a cup of milk"
+    ],
+    "garments-faith": [
+      "shirt",
+      "shirts",
+      "long shirt",
+      "wore a shirt",
+      "long garment",
+      "tunics"
+    ],
+    "joseph-stars": [
+      "sun and moon",
+      "sun moon and stars",
+      "eleven stars",
+      "eleven planets",
+      "stars bowing",
+      "joseph’s dream",
+      "joseph dream"
+    ],
+    "king-cows": [
+      "cow",
+      "cows",
+      "seven cows",
+      "fat cows",
+      "thin cows",
+      "ears of grain",
+      "ears of corn",
+      "king’s dream"
+    ],
+    "disturbing-dream": [
+      "nightmare",
+      "nightmares",
+      "disturbing dream",
+      "scary dream",
+      "frightening dream",
+      "woke up scared",
+      "woke up afraid",
+      "felt frightened",
+      "woke up terrified"
+    ],
+    "pleasant-dream": [
+      "pleasant dream",
+      "good dream",
+      "happy dream",
+      "cheerful dream",
+      "woke up happy",
+      "dream that made me happy"
+    ],
+    "waking-thoughts": [
+      "thoughts before sleep",
+      "thoughts before bed",
+      "events of the day",
+      "something i was thinking about",
+      "on my mind before sleep",
+      "thoughts while awake"
+    ],
+    "ibn-sirin-daytime": [
+      "daytime dream",
+      "dream during the day",
+      "during a nap",
+      "after a daytime nap",
+      "afternoon dream"
+    ],
+    "ibn-sirin-fetters": [
+      "fetters",
+      "shackles",
+      "ankle chains",
+      "feet were tied",
+      "legs were bound",
+      "bound by chains",
+      "fetters in a dream"
+    ],
+    "ibn-sirin-book": [
+      "ibn sirin dream book",
+      "ibn sirin’s dream book",
+      "book attributed to ibn sirin",
+      "book of dream interpretation",
+      "dream dictionary attribution",
+      "muntakhab al kalam"
+    ],
+    "ibn-sirin-waking": [
+      "while awake",
+      "piety while awake"
+    ],
+    "ibn-sirin-prophet": [
+      "saw the prophet",
+      "see the prophet",
+      "seeing the prophet"
+    ],
+    "dream-types": [
+      "types of dreams",
+      "three kinds of dreams"
+    ],
+    "who-to-tell": [
+      "who to tell",
+      "tell someone my dream"
+    ],
+    "interpreting-symbols": [
+      "single symbol",
+      "same symbol"
+    ]
+  },
+  "ur": {
+    "milk-knowledge": [
+      "دودھ",
+      "دودھ پیا",
+      "دودھ پی رہا تھا",
+      "دودھ پی رہی تھی",
+      "دودھ کا پیالہ",
+      "ایک گلاس دودھ"
+    ],
+    "garments-faith": [
+      "قمیص",
+      "قمیصیں",
+      "لمبی قمیص",
+      "قمیص پہنی",
+      "لمبا لباس",
+      "کرتا"
+    ],
+    "joseph-stars": [
+      "سورج اور چاند",
+      "سورج چاند اور ستارے",
+      "گیارہ ستارے",
+      "ستاروں کا سجدہ",
+      "یوسف کا خواب",
+      "حضرت یوسف کی رؤیا"
+    ],
+    "king-cows": [
+      "گائے",
+      "گائیں",
+      "سات گائیں",
+      "موٹی گائیں",
+      "دبلی گائیں",
+      "اناج کی بالیاں",
+      "سات بالیاں",
+      "بادشاہ کا خواب"
+    ],
+    "disturbing-dream": [
+      "پریشان کن خواب",
+      "ڈراؤنا خواب",
+      "خوفناک خواب",
+      "ڈراونا خواب",
+      "خوف زدہ ہو کر جاگا",
+      "ڈر کے جاگا",
+      "گھبرا کر اٹھی",
+      "جاگ کر خوف محسوس ہوا"
+    ],
+    "pleasant-dream": [
+      "اچھا خواب",
+      "خوش گوار خواب",
+      "خوش کن خواب",
+      "خوبصورت خواب",
+      "خوش ہو کر جاگا",
+      "جاگ کر خوشی ہوئی"
+    ],
+    "waking-thoughts": [
+      "حدیث نفس",
+      "سونے سے پہلے سوچ رہا تھا",
+      "سونے سے پہلے سوچ رہی تھی",
+      "دن کے واقعات",
+      "ذہن میں چل رہا تھا",
+      "جاگتے ہوئے خیال"
+    ],
+    "ibn-sirin-daytime": [
+      "دن کا خواب",
+      "دن میں خواب",
+      "دوپہر کا خواب",
+      "دوپہر کی نیند",
+      "قيلولہ",
+      "قیلولہ"
+    ],
+    "ibn-sirin-fetters": [
+      "بیڑیاں",
+      "پیروں کی زنجیر",
+      "پاؤں میں بیڑیاں",
+      "پاؤں بندھے تھے",
+      "ٹانگیں بندھی تھیں"
+    ],
+    "ibn-sirin-book": [
+      "ابن سیرین کی کتاب",
+      "خوابوں کی تعبیر کی کتاب",
+      "ابن سیرین سے منسوب کتاب",
+      "کتاب کی نسبت",
+      "منتخب الکلام"
+    ],
+    "ibn-sirin-waking": [
+      "بیداری میں تقویٰ",
+      "بیداری"
+    ],
+    "ibn-sirin-prophet": [
+      "نبی کو دیکھا",
+      "رسول کو خواب میں دیکھا"
+    ],
+    "dream-types": [
+      "خوابوں کی اقسام",
+      "تین قسم کے خواب"
+    ],
+    "who-to-tell": [
+      "خواب کس کو بتاؤں",
+      "اپنا خواب کس سے کہوں"
+    ],
+    "interpreting-symbols": [
+      "ایک علامت",
+      "ایک ہی علامت"
+    ]
+  },
+  "zh": {
+    "milk-knowledge": [
+      "牛奶",
+      "喝牛奶",
+      "一杯牛奶",
+      "一碗牛奶"
+    ],
+    "garments-faith": [
+      "衬衫",
+      "长衬衫",
+      "穿衬衫",
+      "长袍",
+      "衣袍"
+    ],
+    "joseph-stars": [
+      "太阳和月亮",
+      "太阳月亮和星星",
+      "十一颗星",
+      "十一颗星星",
+      "星星叩拜",
+      "优素福的梦",
+      "约瑟的梦"
+    ],
+    "king-cows": [
+      "牛",
+      "母牛",
+      "七头牛",
+      "肥牛和瘦牛",
+      "麦穗",
+      "七穗麦子",
+      "国王的梦"
+    ],
+    "disturbing-dream": [
+      "噩梦",
+      "恶梦",
+      "令人不安的梦",
+      "恐怖的梦",
+      "醒来很害怕",
+      "吓醒",
+      "醒来感到恐惧",
+      "醒来心里不安"
+    ],
+    "pleasant-dream": [
+      "好梦",
+      "愉快的梦",
+      "美梦",
+      "梦里很高兴",
+      "醒来很开心",
+      "醒来后心情愉快"
+    ],
+    "waking-thoughts": [
+      "日有所思",
+      "白天想过的事",
+      "睡前一直在想",
+      "睡觉前在想",
+      "白天的经历"
+    ],
+    "ibn-sirin-daytime": [
+      "白天做梦",
+      "白天的梦",
+      "午睡时做梦",
+      "午睡的梦",
+      "下午做梦"
+    ],
+    "ibn-sirin-fetters": [
+      "脚镣",
+      "镣铐",
+      "脚被绑住",
+      "双脚被链条锁住",
+      "腿被捆住"
+    ],
+    "ibn-sirin-book": [
+      "伊本西林解梦书",
+      "伊本·西林的解梦书",
+      "托名伊本·西林的书",
+      "解梦书的作者",
+      "梦境词典的作者"
+    ],
+    "ibn-sirin-waking": [
+      "清醒时敬畏",
+      "清醒时的行为"
+    ],
+    "ibn-sirin-prophet": [
+      "先知",
+      "看见使者"
+    ],
+    "dream-types": [
+      "梦的种类",
+      "三类梦境"
+    ],
+    "who-to-tell": [
+      "该告诉谁",
+      "跟谁说梦境"
+    ],
+    "interpreting-symbols": [
+      "单一象征",
+      "同一符号"
+    ]
+  },
+  "fr": {
+    "milk-knowledge": [
+      "lait",
+      "boire du lait",
+      "buvais du lait",
+      "un verre de lait",
+      "une coupe de lait"
+    ],
+    "garments-faith": [
+      "chemise",
+      "chemises",
+      "longue chemise",
+      "portais une chemise",
+      "tunique",
+      "long vêtement"
+    ],
+    "joseph-stars": [
+      "soleil et lune",
+      "soleil et la lune",
+      "soleil lune et étoiles",
+      "onze étoiles",
+      "étoiles se prosternent",
+      "rêve de Joseph",
+      "rêve de Youssouf"
+    ],
+    "king-cows": [
+      "vache",
+      "vaches",
+      "sept vaches",
+      "vaches grasses",
+      "vaches maigres",
+      "épis",
+      "sept épis",
+      "rêve du roi"
+    ],
+    "disturbing-dream": [
+      "cauchemar",
+      "cauchemars",
+      "rêve troublant",
+      "rêve effrayant",
+      "réveil dans la peur",
+      "réveillé avec la peur",
+      "réveillée avec la peur",
+      "réveillé en sursaut",
+      "réveillée en sursaut"
+    ],
+    "pleasant-dream": [
+      "beau rêve",
+      "rêve agréable",
+      "rêve joyeux",
+      "réveillé heureux",
+      "réveillée heureuse",
+      "joie au réveil"
+    ],
+    "waking-thoughts": [
+      "pensées avant de dormir",
+      "événements de la journée",
+      "pensais avant de m’endormir",
+      "préoccupations de la journée",
+      "pensées de la veille"
+    ],
+    "ibn-sirin-daytime": [
+      "rêve de jour",
+      "rêve en journée",
+      "rêve pendant la sieste",
+      "pendant la sieste",
+      "rêve de l’après-midi"
+    ],
+    "ibn-sirin-fetters": [
+      "fers aux pieds",
+      "entraves aux pieds",
+      "pieds attachés",
+      "chevilles enchaînées",
+      "pieds enchaînés"
+    ],
+    "ibn-sirin-book": [
+      "livre des rêves d’Ibn Sirin",
+      "ouvrage attribué à Ibn Sirin",
+      "livre attribué à Ibn Sirin",
+      "livre d’interprétation des rêves",
+      "attribution du livre des rêves"
+    ],
+    "ibn-sirin-waking": [
+      "piété à l’éveil",
+      "pendant l’éveil"
+    ],
+    "ibn-sirin-prophet": [
+      "vu le Prophète",
+      "voir le Prophète"
+    ],
+    "dream-types": [
+      "types de rêves",
+      "trois sortes de rêves"
+    ],
+    "who-to-tell": [
+      "à qui raconter",
+      "à qui parler de mon rêve"
+    ],
+    "interpreting-symbols": [
+      "un seul symbole",
+      "le même symbole"
+    ]
+  }
+}

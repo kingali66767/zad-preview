@@ -72,8 +72,8 @@
   gap: 8px;
 }
 
-.dreams-search-controls input[type="search"] {
-  flex: 1 1 17rem;
+.dreams-search-controls textarea {
+  flex: 1 1 100%;
   min-inline-size: 0;
   min-block-size: 48px;
   padding: 7px 12px;
@@ -82,9 +82,10 @@
   background: var(--white);
   color: var(--ink);
   font: inherit;
+  resize: vertical;
 }
 
-.dreams-search-controls input::placeholder {
+.dreams-search-controls textarea::placeholder {
   color: var(--muted);
   opacity: 1;
 }
@@ -206,7 +207,6 @@
 @media (max-width: 32rem) {
   .dreams-hero { grid-template-columns: minmax(0, 1fr); }
   .dreams-hero .dreams-hero-icon { grid-row: 1; }
-  .dreams-search-controls input[type="search"] { flex-basis: 100%; }
   .dreams-search-controls .button { flex: 1 1 auto; }
 }
 
@@ -304,7 +304,7 @@
 
 .dreams-alternative { margin-block-start: 6px; }
 
-.dreams-card .dreams-provenance {
+.dreams :is(.dreams-card, .dreams-answer) .dreams-provenance {
   align-self: flex-start;
   max-inline-size: 100%;
   margin-block: 0 7px;
@@ -317,6 +317,29 @@
   font-weight: 700;
   line-height: 1.55;
 }
+
+.dreams-answer {
+  margin-block-start: 16px;
+  padding: clamp(14px, 3vw, 25px);
+  border: 1px solid var(--dreams-soft-line);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.dreams-answer h2 {
+  margin-block: 0 .65rem;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  scroll-margin-block-start: 7rem;
+}
+
+.dreams-answer h3 { margin-block: 3px .5rem; }
+.dreams-answer .dreams-provenance { display: inline-block; }
+.dreams-answer p { margin-block-end: .7rem; }
+.dreams-answer-note { color: var(--muted); font-size: .95rem; }
+.dreams-answer-sources { margin-block: .5rem; }
+.dreams-answer-sources a { padding-block: 7px; min-block-size: 44px; }
+.dreams-answer [data-answer-read] { min-block-size: 44px; margin-block-start: .3rem; }
 
 .dreams-provenance[data-source-kind="sirin"] {
   border-color: var(--accent);
