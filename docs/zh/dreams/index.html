@@ -6,22 +6,22 @@
 <meta name="description" content="Zad 为沙特阿拉伯国防部军官和士兵提供伊斯兰学习资料，包括《古兰经》、可靠圣训和礼拜时间。">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action https://app.turath.io; object-src 'none'">
 <title>梦境解读 | Zad</title>
 <link rel="alternate" hreflang="ar" href="../../dreams/">
 <link rel="alternate" hreflang="en" href="../../en/dreams/">
 <link rel="alternate" hreflang="ur" href="../../ur/dreams/">
 <link rel="alternate" hreflang="zh" href="../../zh/dreams/">
 <link rel="alternate" hreflang="fr" href="../../fr/dreams/">
-<link rel="stylesheet" href="../../assets/style.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/discover.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/section-icons.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/glass.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/sections.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/dreams.css?v=20261205-1">
-<script src="../../assets/locales/zh.js?v=20261205-1" defer></script>
-<script src="../../assets/site.js?v=20261205-1" defer></script>
-<script src="../../assets/dreams.js?v=20261205-1" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/discover.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/section-icons.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/glass.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/sections.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/dreams.css?v=20261205-2">
+<script src="../../assets/locales/zh.js?v=20261205-2" defer></script>
+<script src="../../assets/site.js?v=20261205-2" defer></script>
+<script src="../../assets/dreams.js?v=20261205-2" defer></script>
 </head>
 <body data-page="dreams">
 <a class="skip" href="#main">跳至内容</a>
@@ -70,7 +70,23 @@
 <div><h1 id="dreams-heading">梦境解读</h1><p>了解如何对待梦境，并阅读《古兰经》和圣行中有据可查的解梦实例。</p></div>
 <span class="section-icon dreams-hero-icon" aria-hidden="true"><span class="zad-icon" data-icon="adhkar" aria-hidden="true"></span></span>
 </header>
+<section id="dreams-book-search" class="dreams-book-search" aria-labelledby="dreams-book-heading">
+<h2 id="dreams-book-heading">搜索传为伊本·西林所著的解梦书</h2>
+<p class="dreams-book-intro">在 Turath 图书馆直接搜索《解梦选编》的阿拉伯语全文。</p>
+<form action="https://app.turath.io/search" method="get" role="search" aria-labelledby="dreams-book-heading">
+<label for="dreams-book-query">阿拉伯语关键词</label>
+<div class="dreams-search-controls">
+<input type="search" name="q" id="dreams-book-query" required pattern=".*\S.*" maxlength="80" autocomplete="off" dir="auto" placeholder="例如 سقوط الأسنان" aria-describedby="dreams-book-help">
+<input type="hidden" name="book" value="21615">
+<button class="button green" type="submit">在 Turath 搜索</button>
+</div>
+<p class="dreams-search-help" id="dreams-book-help">用一两个词输入梦中最明显的象征或细节。提交后，关键词将发往 Turath，结果会在该网站以阿拉伯语显示。</p>
+</form>
+<div class="dreams-book-examples"><span>试试搜索</span> <a href="https://app.turath.io/search?q=%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%AA&amp;book=21615" lang="ar" dir="rtl">الثعبان (الحيات)</a><a href="https://app.turath.io/search?q=%D8%B3%D9%82%D9%88%D8%B7+%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86&amp;book=21615" lang="ar" dir="rtl">سقوط الأسنان</a><a href="https://app.turath.io/search?q=%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86&amp;book=21615" lang="ar" dir="rtl">الطيران</a></div>
+<p class="dreams-book-attribution">Turath 的书目说明，该书归于伊本·西林名下的说法缺乏依据。请结合历史语境阅读相关段落。 <a href="https://turath.io/book/21615">打开书籍目录</a></p>
+</section>
 <form class="dreams-search" role="search" aria-label="在本栏目中搜索" hidden>
+<h2>搜索 Zad 指南</h2>
 <label for="dreams-query">描述你的梦境，或输入关键词</label>
 <div class="dreams-search-controls">
 <textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="例如，我梦见和哥哥一起喝牛奶" aria-describedby="dreams-search-help"></textarea>

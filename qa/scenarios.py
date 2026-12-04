@@ -228,7 +228,7 @@ def verify_dreams_search(page):
     search = guide.locator("#dreams-query")
     status = guide.locator(".dreams-status")
     answer = guide.locator(".dreams-answer")
-    submit = guide.locator('button[type="submit"]')
+    submit = guide.locator('.dreams-search button[type="submit"]')
     expect(guide.locator(".dreams-group")).to_have_count(4)
     expect(shown).to_have_count(15)
     expect(status).to_be_hidden()
@@ -305,6 +305,37 @@ def verify_dreams_search(page):
     expect(status).to_be_hidden()
     guide.locator('a[href="#dreams-examples"]').click()
     assert page.url.endswith("#dreams-examples")
+
+
+def verify_dreams_book_search(page):
+    start = page.url
+    provider = "https://app.turath.io/search"
+    requests = []
+
+    def respond(route):
+        query = urlsplit(route.request.url)
+        requests.append((route.request.method, query.path, parse_qs(query.query)))
+        route.fulfill(status=200, content_type="text/html", body="<title>Turath search fixture</title>")
+
+    page.route(f"{provider}?*", respond)
+    search = page.locator("#dreams-book-search")
+    field = search.get_by_role("searchbox")
+    submit = search.get_by_role("button")
+    expect(search).to_be_visible()
+    without_overflow(page)
+    field.fill("   ")
+    assert not field.evaluate("field => field.validity.valid")
+    submit.click()
+    assert page.url == start and not requests
+    field.fill("سقوط الأسنان")
+    field.press("Enter")
+    page.wait_for_url(f"{provider}?*")
+    assert requests == [("GET", "/search", {"q": ["سقوط الأسنان"], "book": ["21615"]})]
+
+    page.goto(start, wait_until="domcontentloaded")
+    search.get_by_role("link", name="الثعبان (الحيات)").click()
+    page.wait_for_url(f"{provider}?*")
+    assert requests[-1] == ("GET", "/search", {"q": ["الحيات"], "book": ["21615"]})
 
 
 def verify_ramadan_competition(page):
@@ -617,6 +648,8 @@ def public_cases(suite, browser, device):
               lambda: visit("competition", verify_ramadan_competition, device=device))
     suite.run("عام | البحث في تفسير الأحلام وفتح الأدلة",
               lambda: visit("dreams", verify_dreams_search, device=device))
+    suite.run("عام | إرسال البحث إلى كتاب الأحلام في تراث",
+              lambda: visit("dreams", verify_dreams_book_search, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
 
@@ -1102,6 +1135,7 @@ def local_cases(suite, browser, origin):
         verify_weekly_feature, section="")
     run("المسابقة الرمضانية وحفظ الجولة ومراجعة النتيجة", verify_ramadan_competition, section="competition")
     run("البحث المحلي في الرؤى والأحلام", verify_dreams_search, section="dreams")
+    run("إرسال البحث إلى كتاب الأحلام في تراث", verify_dreams_book_search, section="dreams")
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 

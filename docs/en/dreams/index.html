@@ -6,22 +6,22 @@
 <meta name="description" content="Zad provides Islamic learning resources for Saudi Ministry of Defense officers and enlisted personnel, including the Qur’an, authentic hadith, and prayer times.">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action https://app.turath.io; object-src 'none'">
 <title>Dream interpretation | Zad</title>
 <link rel="alternate" hreflang="ar" href="../../dreams/">
 <link rel="alternate" hreflang="en" href="../../en/dreams/">
 <link rel="alternate" hreflang="ur" href="../../ur/dreams/">
 <link rel="alternate" hreflang="zh" href="../../zh/dreams/">
 <link rel="alternate" hreflang="fr" href="../../fr/dreams/">
-<link rel="stylesheet" href="../../assets/style.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/discover.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/section-icons.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/glass.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/sections.css?v=20261205-1">
-<link rel="stylesheet" href="../../assets/dreams.css?v=20261205-1">
-<script src="../../assets/locales/en.js?v=20261205-1" defer></script>
-<script src="../../assets/site.js?v=20261205-1" defer></script>
-<script src="../../assets/dreams.js?v=20261205-1" defer></script>
+<link rel="stylesheet" href="../../assets/style.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/discover.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/section-icons.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/glass.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/sections.css?v=20261205-2">
+<link rel="stylesheet" href="../../assets/dreams.css?v=20261205-2">
+<script src="../../assets/locales/en.js?v=20261205-2" defer></script>
+<script src="../../assets/site.js?v=20261205-2" defer></script>
+<script src="../../assets/dreams.js?v=20261205-2" defer></script>
 </head>
 <body data-page="dreams">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +70,23 @@
 <div><h1 id="dreams-heading">Dream interpretation</h1><p>Learn how to respond to dreams and read documented interpretations from the Qur’an and Sunnah.</p></div>
 <span class="section-icon dreams-hero-icon" aria-hidden="true"><span class="zad-icon" data-icon="adhkar" aria-hidden="true"></span></span>
 </header>
+<section id="dreams-book-search" class="dreams-book-search" aria-labelledby="dreams-book-heading">
+<h2 id="dreams-book-heading">Search the dream book attributed to Ibn Sirin</h2>
+<p class="dreams-book-intro">Search the full Arabic text of Muntakhab al-Kalām fī Tafsīr al-Aḥlām directly on Turath Library.</p>
+<form action="https://app.turath.io/search" method="get" role="search" aria-labelledby="dreams-book-heading">
+<label for="dreams-book-query">Arabic search terms</label>
+<div class="dreams-search-controls">
+<input type="search" name="q" id="dreams-book-query" required pattern=".*\S.*" maxlength="80" autocomplete="off" dir="auto" placeholder="For example, سقوط الأسنان" aria-describedby="dreams-book-help">
+<input type="hidden" name="book" value="21615">
+<button class="button green" type="submit">Search on Turath</button>
+</div>
+<p class="dreams-search-help" id="dreams-book-help">Enter a symbol or detail in one or two words. Your keywords are sent to Turath, where the results appear in Arabic.</p>
+</form>
+<div class="dreams-book-examples"><span>Try searching for</span> <a href="https://app.turath.io/search?q=%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%AA&amp;book=21615" lang="ar" dir="rtl">الثعبان (الحيات)</a><a href="https://app.turath.io/search?q=%D8%B3%D9%82%D9%88%D8%B7+%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86&amp;book=21615" lang="ar" dir="rtl">سقوط الأسنان</a><a href="https://app.turath.io/search?q=%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86&amp;book=21615" lang="ar" dir="rtl">الطيران</a></div>
+<p class="dreams-book-attribution">Turath’s catalog says the book’s attribution to Ibn Sirin is unsubstantiated. Read its passages in their historical context. <a href="https://turath.io/book/21615">Open the table of contents</a></p>
+</section>
 <form class="dreams-search" role="search" aria-label="Search this section" hidden>
+<h2>Search Zad’s guide</h2>
 <label for="dreams-query">Describe your dream or enter search terms</label>
 <div class="dreams-search-controls">
 <textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="For example, I dreamed I was drinking milk with my brother" aria-describedby="dreams-search-help"></textarea>

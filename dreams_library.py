@@ -3,13 +3,22 @@
 import json
 import re
 from html import escape
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 
 GROUPS = ("sirin", "guide", "examples", "faq")
 ENTRY_ID = re.compile(r"[a-z]+(?:-[a-z]+)+")
 SIRIN_KINDS = {"sirin", "transmission", "book"}
 EXAMPLE_QUERIES = {"daytime": "sirin", "book": "sirin", "milk": "all", "disturbing": "all"}
+DREAM_SEARCH_ORIGIN = "https://app.turath.io"
+DREAM_SEARCH_URL = f"{DREAM_SEARCH_ORIGIN}/search"
+DREAM_BOOK_ID = "21615"
+DREAM_BOOK_URL = f"https://turath.io/book/{DREAM_BOOK_ID}"
+DREAM_BOOK_QUERIES = (
+    ("الحيات", "الثعبان (الحيات)"),
+    ("سقوط الأسنان", "سقوط الأسنان"),
+    ("الطيران", "الطيران"),
+)
 
 
 def load_dreams(directory, locales):
@@ -93,6 +102,28 @@ def render_dream_card(item, labels):
 </article>'''
 
 
+def render_book_search(labels):
+    example_links = []
+    for query, title in DREAM_BOOK_QUERIES:
+        href = f"{DREAM_SEARCH_URL}?{urlencode({'q': query, 'book': DREAM_BOOK_ID})}"
+        example_links.append(f'<a href="{escape(href)}" lang="ar" dir="rtl">{escape(title)}</a>')
+    return f'''<section id="dreams-book-search" class="dreams-book-search" aria-labelledby="dreams-book-heading">
+<h2 id="dreams-book-heading">{labels['dreams_book_heading']}</h2>
+<p class="dreams-book-intro">{labels['dreams_book_intro']}</p>
+<form action="{DREAM_SEARCH_URL}" method="get" role="search" aria-labelledby="dreams-book-heading">
+<label for="dreams-book-query">{labels['dreams_book_keywords']}</label>
+<div class="dreams-search-controls">
+<input type="search" name="q" id="dreams-book-query" required pattern=".*\\S.*" maxlength="80" autocomplete="off" dir="auto" placeholder="{labels['dreams_book_placeholder']}" aria-describedby="dreams-book-help">
+<input type="hidden" name="book" value="{DREAM_BOOK_ID}">
+<button class="button green" type="submit">{labels['dreams_book_submit']}</button>
+</div>
+<p class="dreams-search-help" id="dreams-book-help">{labels['dreams_book_help']}</p>
+</form>
+<div class="dreams-book-examples"><span>{labels['dreams_suggestions']}</span> {''.join(example_links)}</div>
+<p class="dreams-book-attribution">{labels['dreams_book_attribution']} <a href="{DREAM_BOOK_URL}">{labels['dreams_book_read']}</a></p>
+</section>'''
+
+
 def render_dreams(items, labels, icon):
     t = {key: escape(value) for key, value in labels.items() if key.startswith("dreams")}
     sections = []
@@ -120,7 +151,9 @@ def render_dreams(items, labels, icon):
 <div><h1 id="dreams-heading">{t['dreams']}</h1><p>{t['dreams_intro']}</p></div>
 <span class="section-icon dreams-hero-icon" aria-hidden="true">{icon}</span>
 </header>
+{render_book_search(t)}
 <form class="dreams-search" role="search" aria-label="{t['dreams_search']}" hidden>
+<h2>{t['dreams_zad_heading']}</h2>
 <label for="dreams-query">{t['dreams_response_input']}</label>
 <div class="dreams-search-controls">
 <textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="{t['dreams_response_placeholder']}" aria-describedby="dreams-search-help"></textarea>

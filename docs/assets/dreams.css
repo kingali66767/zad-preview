@@ -48,7 +48,8 @@
 
 .dreams-hero-icon .zad-icon { --zad-icon-size: clamp(1.25rem, 3.4vw, 2rem); }
 
-.dreams-search {
+.dreams-search,
+.dreams-book-search {
   display: block;
   margin-block-start: clamp(16px, 3vw, 26px);
   padding: clamp(14px, 2.7vw, 24px);
@@ -58,7 +59,23 @@
   box-shadow: var(--glass-rim);
 }
 
-.dreams-search > label {
+.dreams-book-search {
+  border-color: var(--dreams-gold-border);
+  scroll-margin-block-start: 6rem;
+}
+
+.dreams :is(.dreams-book-search, .dreams-search) > h2 {
+  margin-block: 0 6px;
+  color: var(--brand-dark);
+  font-size: clamp(1.28rem, 3vw, 1.78rem);
+  line-height: 1.4;
+}
+
+.dreams-book-intro { margin-block: 0 14px; }
+.dreams-book-search form { display: block; }
+
+.dreams-search > label,
+.dreams-book-search label {
   display: block;
   margin-block-end: 6px;
   color: var(--ink);
@@ -72,8 +89,7 @@
   gap: 8px;
 }
 
-.dreams-search-controls textarea {
-  flex: 1 1 100%;
+.dreams-search-controls :is(textarea, input[type="search"]) {
   min-inline-size: 0;
   min-block-size: 48px;
   padding: 7px 12px;
@@ -82,10 +98,16 @@
   background: var(--white);
   color: var(--ink);
   font: inherit;
+}
+
+.dreams-search-controls textarea {
+  flex: 1 1 100%;
   resize: vertical;
 }
 
-.dreams-search-controls textarea::placeholder {
+.dreams-search-controls input[type="search"] { flex: 1 1 16rem; }
+
+.dreams-search-controls :is(textarea, input[type="search"])::placeholder {
   color: var(--muted);
   opacity: 1;
 }
@@ -103,6 +125,37 @@
 }
 
 .dreams-search-controls .outline { background: var(--white); }
+
+.dreams-book-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-block: 10px;
+}
+
+.dreams-book-examples a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--dreams-soft-line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--accent);
+}
+
+.dreams-book-examples a:is(:hover, :focus-visible) { background: var(--green-tint); }
+
+.dreams-book-attribution {
+  margin: 0;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--dreams-soft-line);
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.dreams-book-attribution a { color: var(--accent); }
 
 .dreams-status {
   margin: 0;
@@ -212,7 +265,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .dreams-hero { background: var(--dreams-cream); }
-  .dreams :is(.dreams-search, .dreams-card) { background: var(--white); }
+  .dreams :is(.dreams-book-search, .dreams-search, .dreams-card) { background: var(--white); }
 }
 
 .dreams-search-help {
