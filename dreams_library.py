@@ -12,8 +12,10 @@ SIRIN_KINDS = {"sirin", "transmission", "book"}
 EXAMPLE_QUERIES = {"daytime": "sirin", "book": "sirin", "milk": "all", "disturbing": "all"}
 DREAM_SEARCH_ORIGIN = "https://app.turath.io"
 DREAM_SEARCH_URL = f"{DREAM_SEARCH_ORIGIN}/search"
+DREAM_BOOK_FILES_ORIGIN = "https://files.turath.io"
 DREAM_BOOK_ID = "21615"
 DREAM_BOOK_URL = f"https://turath.io/book/{DREAM_BOOK_ID}"
+DREAM_BOOK_SOURCE = f"{DREAM_BOOK_FILES_ORIGIN}/books-v3/{DREAM_BOOK_ID}.json"
 DREAM_BOOK_QUERIES = (
     ("الحيات", "الثعبان (الحيات)"),
     ("سقوط الأسنان", "سقوط الأسنان"),
@@ -106,20 +108,28 @@ def render_book_search(labels):
     example_links = []
     for query, title in DREAM_BOOK_QUERIES:
         href = f"{DREAM_SEARCH_URL}?{urlencode({'q': query, 'book': DREAM_BOOK_ID})}"
-        example_links.append(f'<a href="{escape(href)}" lang="ar" dir="rtl">{escape(title)}</a>')
-    return f'''<section id="dreams-book-search" class="dreams-book-search" aria-labelledby="dreams-book-heading">
+        example_links.append(f'<a href="{escape(href)}" data-book-query="{escape(query)}" lang="ar" dir="rtl">{escape(title)}</a>')
+    return f'''<section id="dreams-book-search" class="dreams-book-search" aria-labelledby="dreams-book-heading"
+ data-book-source="{DREAM_BOOK_SOURCE}" data-book-page="{DREAM_BOOK_URL}"
+ data-book-loading="{labels['dreams_book_loading']}" data-book-no-results="{labels['dreams_book_no_results']}"
+ data-book-error="{labels['dreams_book_error']}" data-book-found="{labels['dreams_book_found']}"
+ data-book-partial="{labels['dreams_book_partial']}" data-book-page-label="{labels['dreams_book_page_label']}"
+ data-book-text-only="{labels['dreams_book_text_only']}">
 <h2 id="dreams-book-heading">{labels['dreams_book_heading']}</h2>
 <p class="dreams-book-intro">{labels['dreams_book_intro']}</p>
 <form action="{DREAM_SEARCH_URL}" method="get" role="search" aria-labelledby="dreams-book-heading">
 <label for="dreams-book-query">{labels['dreams_book_keywords']}</label>
 <div class="dreams-search-controls">
-<input type="search" name="q" id="dreams-book-query" required pattern=".*\\S.*" maxlength="80" autocomplete="off" dir="auto" placeholder="{labels['dreams_book_placeholder']}" aria-describedby="dreams-book-help">
+<input type="search" name="q" id="dreams-book-query" required pattern=".*\\S.*" maxlength="240" autocomplete="off" dir="auto" placeholder="{labels['dreams_book_placeholder']}" aria-describedby="dreams-book-help">
 <input type="hidden" name="book" value="{DREAM_BOOK_ID}">
 <button class="button green" type="submit">{labels['dreams_book_submit']}</button>
 </div>
 <p class="dreams-search-help" id="dreams-book-help">{labels['dreams_book_help']}</p>
 </form>
 <div class="dreams-book-examples"><span>{labels['dreams_suggestions']}</span> {''.join(example_links)}</div>
+<p id="dreams-book-status" role="status" hidden></p>
+<div id="dreams-book-results" hidden></div>
+<p class="dreams-book-external"><a href="{DREAM_SEARCH_URL}?book={DREAM_BOOK_ID}" data-book-external>{labels['dreams_book_external']}</a></p>
 <p class="dreams-book-attribution">{labels['dreams_book_attribution']} <a href="{DREAM_BOOK_URL}">{labels['dreams_book_read']}</a></p>
 </section>'''
 
@@ -152,8 +162,9 @@ def render_dreams(items, labels, icon):
 <span class="section-icon dreams-hero-icon" aria-hidden="true">{icon}</span>
 </header>
 {render_book_search(t)}
+<details class="dreams-guide-search">
+<summary>{t['dreams_zad_heading']}</summary>
 <form class="dreams-search" role="search" aria-label="{t['dreams_search']}" hidden>
-<h2>{t['dreams_zad_heading']}</h2>
 <label for="dreams-query">{t['dreams_response_input']}</label>
 <div class="dreams-search-controls">
 <textarea id="dreams-query" rows="3" maxlength="600" autocomplete="off" dir="auto" placeholder="{t['dreams_response_placeholder']}" aria-describedby="dreams-search-help"></textarea>
@@ -184,6 +195,7 @@ def render_dreams(items, labels, icon):
 <p class="dreams-status" role="status" data-count="{t['dreams_result']}" data-empty="{t['dreams_empty']}" data-empty-sirin="{t['dreams_empty_sirin']}" data-related="{t['dreams_related']}" hidden></p>
 <button class="button outline dreams-alternative" type="button" data-search-all hidden>{t['dreams_search_all']}</button>
 </form>
+</details>
 <nav class="dreams-jump" aria-label="{t['dreams_nav']}">{"".join(jumps)}</nav>
 {"".join(sections)}
 </section>'''

@@ -223,6 +223,7 @@ def verify_weekly_feature(page):
 
 def verify_dreams_search(page):
     guide = page.locator("main #dreams")
+    guide.locator(".dreams-guide-search > summary").click()
     cards = guide.locator(".dreams-card")
     shown = cards.filter(visible=True)
     search = guide.locator("#dreams-query")
@@ -309,33 +310,87 @@ def verify_dreams_search(page):
 
 def verify_dreams_book_search(page):
     start = page.url
-    provider = "https://app.turath.io/search"
+    book_file = "https://files.turath.io/books-v3/21615.json"
+    book_page = "https://turath.io/book/21615"
     requests = []
+    pages = [
+        {"text": '<span data-type="title" id=toc-1>باب الأسنان</span>\nورد في سقوط الأسنان وفيمن رأى أسنانه تسقط.'},
+        {"text": '<span data-type="title" id=toc-2>باب الحيات</span>\nومن رأى حية تمشي خلفه. '
+                 '<img src="invalid" onerror="window.dreamsInjected=true">'},
+        {"text": '<span data-type="title" id=toc-3>باب الطيران</span>\nورأى كأنه يطير بين السماء والأرض.'},
+        {"text": '<span data-type="title" id=toc-4>باب البحر</span>\nفإن غرق في البحر أو سبح فيه.'},
+        {"text": 'ورأى رجلًا يهرب، ثم قال للسائل لدغته حية في تلك الرجل.'},
+    ]
 
     def respond(route):
-        query = urlsplit(route.request.url)
-        requests.append((route.request.method, query.path, parse_qs(query.query)))
-        route.fulfill(status=200, content_type="text/html", body="<title>Turath search fixture</title>")
+        requests.append((route.request.method, route.request.url, route.request.post_data))
+        route.fulfill(headers={"Access-Control-Allow-Origin": "*"}, json={"pages": pages})
 
-    page.route(f"{provider}?*", respond)
+    page.route(re.compile(re.escape(book_file) + r"(?:\?.*)?$"), respond)
     search = page.locator("#dreams-book-search")
     field = search.get_by_role("searchbox")
-    submit = search.get_by_role("button")
+    submit = search.locator('button[type="submit"]')
+    results = search.locator("#dreams-book-results")
+    status = search.locator("#dreams-book-status")
     expect(search).to_be_visible()
     without_overflow(page)
     field.fill("   ")
     assert not field.evaluate("field => field.validity.valid")
     submit.click()
     assert page.url == start and not requests
+    field.fill("حلمت إن أسناني طاحت")
+    field.press("Enter")
+    expect(results.locator(f'a[href="{book_page}?page=1"]')).to_be_visible()
+    expect(results.locator("blockquote").first).to_contain_text("سقوط الأسنان")
+    assert page.url == start and requests == [("GET", book_file, None)]
+
+    field.fill("شفت ثعبان يطاردني")
+    submit.click()
+    expect(results.locator(f'a[href="{book_page}?page=2"]')).to_be_visible()
+    expect(results.locator("blockquote").first).to_contain_text("حية تمشي خلفه")
+    expect(results.locator(f'a[href="{book_page}?page=5"]')).to_have_count(0)
+    expect(results.locator("img, script, [onerror]")).to_have_count(0)
+    assert page.evaluate("window.dreamsInjected") is None
+
+    search.locator('a[data-book-query="الحيات"]').click()
+    expect(results.locator(f'a[href="{book_page}?page=2"]')).to_be_visible()
+    expect(results.locator(f'a[href="{book_page}?page=1"]')).to_have_count(0)
+    assert page.url == start and len(requests) == 1
+
+    for phrase in ("حلمت ضاع جوالي", "zrxxqqfzz"):
+        field.fill(phrase)
+        field.press("Enter")
+        expect(results.locator("article")).to_have_count(0)
+        expect(status).to_be_visible()
+    assert page.url == start and len(requests) == 1
+    without_overflow(page)
+
+
+def verify_dreams_book_unavailable(page):
+    start = page.url
+    downloads = []
+    external = []
+
+    def deny_book(route):
+        downloads.append(route.request.url)
+        route.abort()
+
+    def external_search(route):
+        external.append((route.request.method, parse_qs(urlsplit(route.request.url).query)))
+        route.fulfill(content_type="text/html", body="<title>Turath search fixture</title>")
+
+    page.route("https://files.turath.io/books-v3/21615.json", deny_book)
+    page.route("https://app.turath.io/search?*", external_search)
+    search = page.locator("#dreams-book-search")
+    field = search.get_by_role("searchbox")
     field.fill("سقوط الأسنان")
     field.press("Enter")
-    page.wait_for_url(f"{provider}?*")
-    assert requests == [("GET", "/search", {"q": ["سقوط الأسنان"], "book": ["21615"]})]
-
-    page.goto(start, wait_until="domcontentloaded")
-    search.get_by_role("link", name="الثعبان (الحيات)").click()
-    page.wait_for_url(f"{provider}?*")
-    assert requests[-1] == ("GET", "/search", {"q": ["الحيات"], "book": ["21615"]})
+    expect(search.locator("#dreams-book-status")).to_contain_text("تعذّر")
+    expect(search.locator("#dreams-book-results article")).to_have_count(0)
+    assert downloads and not external and page.url == start
+    search.locator("a[data-book-external]").click()
+    page.wait_for_url("https://app.turath.io/search?*")
+    assert external == [("GET", {"book": ["21615"], "q": ["سقوط الأسنان"]})]
 
 
 def verify_ramadan_competition(page):
@@ -648,7 +703,7 @@ def public_cases(suite, browser, device):
               lambda: visit("competition", verify_ramadan_competition, device=device))
     suite.run("عام | البحث في تفسير الأحلام وفتح الأدلة",
               lambda: visit("dreams", verify_dreams_search, device=device))
-    suite.run("عام | إرسال البحث إلى كتاب الأحلام في تراث",
+    suite.run("عام | البحث من زاد في كتاب الأحلام في تراث",
               lambda: visit("dreams", verify_dreams_book_search, device=device))
     suite.run("عام | اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن",
               lambda: visit("", ask_entry_points, device=device))
@@ -1135,7 +1190,8 @@ def local_cases(suite, browser, origin):
         verify_weekly_feature, section="")
     run("المسابقة الرمضانية وحفظ الجولة ومراجعة النتيجة", verify_ramadan_competition, section="competition")
     run("البحث المحلي في الرؤى والأحلام", verify_dreams_search, section="dreams")
-    run("إرسال البحث إلى كتاب الأحلام في تراث", verify_dreams_book_search, section="dreams")
+    run("البحث من زاد في كتاب الأحلام في تراث", verify_dreams_book_search, section="dreams")
+    run("تعذّر تحميل نص كتاب الأحلام وإتاحة الانتقال الاختياري", verify_dreams_book_unavailable, section="dreams")
     run("اسأل زاد عبر قائمة الرئيسية وأيقونة صفحة القرآن", ask_entry_points, section="")
     run("دعم روابط الواجهة القديمة للجولة والأسئلة والدليل", legacy_home_links, section="")
 

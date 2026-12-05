@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from adhkar_counters import render_counters, validate_counters
 from competition_library import load_competition, render_competition
 from discover_audio import RECITATION_ORIGIN, render_prayer_audio, render_shahada_audio
-from dreams_library import DREAM_SEARCH_ORIGIN, load_dreams, render_dreams
+from dreams_library import DREAM_BOOK_FILES_ORIGIN, DREAM_SEARCH_ORIGIN, load_dreams, render_dreams
 from quiz_library import load_quizzes, render_quizzes
 from sermon_library import read_sermon_library, render_sermon_detail, render_sermon_index
 
@@ -23,7 +23,7 @@ ARABIC_SHAHADA = (
     "وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
 )
 CONVERSION_GUIDE = "https://www.islamreligion.com/articles/204/how-to-convert-to-islam-and-become-muslim"
-REVISION = "20261205-2"
+REVISION = "20261205-3"
 # Set an HTTPS /ask endpoint only after authorizing the Responses API costs.
 ASK_AGENT_ENDPOINT = ""
 SECTIONS = {
@@ -531,7 +531,7 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     elif slug == "competition":
         scripts.append("competition.js")
     elif slug == "dreams":
-        scripts.append("dreams.js")
+        scripts.extend(("dreams.js", "dreams-book.js"))
     if slug in {"home", "prayer"}:
         scripts.extend(("locale-services.js", "saudi-places.js", "prayer.js", "qibla.js"))
     if slug == "ask":
@@ -545,6 +545,8 @@ def render_page(slug, body, *, locale="ar", subsection_slug=None, subsection_tit
     scripts_markup = "\n".join(script_tags)
     capabilities = "connect-src https://api.aladhan.com; " if slug in {"home", "prayer"} else ""
     form_destination = DREAM_SEARCH_ORIGIN if slug == "dreams" else "'none'"
+    if slug == "dreams":
+        capabilities += f"connect-src {DREAM_BOOK_FILES_ORIGIN}; "
     if slug == "discover":
         capabilities += f"media-src 'self' {RECITATION_ORIGIN}; "
     ask_connections = "https://binbaz.org.sa"
